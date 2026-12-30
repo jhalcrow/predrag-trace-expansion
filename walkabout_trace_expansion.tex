@@ -8,23 +8,23 @@
 % Companion to Lippolis, Choi, and Cvitanovic, arXiv:2612.43561 (Sect. II).
 %
 % Macros follow ChaosBook / siminos/coupled/defsCML.tex conventions.
-% Figures are provided as standalone SVG files in figs/*.svg.
-% Compile with: pdflatex --shell-escape walkabout_trace_expansion.tex
-%   (requires Inkscape for the svg package), or convert figs/*.svg to PDF
-%   via `inkscape --export-type=pdf figs/*.svg` and swap \includesvg -> \includegraphics.
+% Figures are provided as standalone SVG files in figs/*.svg, together with
+% vector PDFs in figs/*.pdf so standard pdflatex/xelatex/lualatex/tectonic
+% compile cleanly without --shell-escape or Inkscape.
+% Compile with: pdflatex walkabout_trace_expansion.tex  (or tectonic)
 % =============================================================================
 
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=1in]{geometry}
+\usepackage[top=0.82in,bottom=0.82in,left=1in,right=1in]{geometry}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{float}
 \usepackage[normalem]{ulem}
 \usepackage{hyperref}
-\usepackage[inkscapearea=page]{svg} % For direct SVG inclusion; or use \includegraphics with PDF
 
 \hypersetup{
   colorlinks=true,
@@ -120,9 +120,9 @@ $\diag_z^{-1}$, as restored on Page~2; see also Sect.~\ref{sec:verification} reg
 summing over all $\vol_{\Bcell{A}}$ distinct sites within $\Bcell{A}$.)}
 
 For reaction--diffusion systems, the hopping vertex is
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \includesvg[width=0.72\textwidth]{figs/fig1_vertex}
+  \includegraphics[width=0.64\textwidth]{figs/fig1_vertex.pdf}
   \caption{Page~1: The reaction--diffusion hopping vertex $\Hops = \frac{a}{2}(\shift_1+\shift_1^{-1})-\shift_2$,
   showing spatial hops left ($L$) and right ($R$), and the unidirectional forward step up in time ($U$, dashed red).}
   \label{fig:vertex}
@@ -139,7 +139,7 @@ hopping left ($L$) and then stepping up in time ($U$) reaches node $UL$ at site 
 
 \begin{figure}[htbp]
   \centering
-  \includesvg[width=0.95\textwidth]{figs/fig2_rooted_tree}
+  \includegraphics[width=0.95\textwidth]{figs/fig2_rooted_tree.pdf}
   \caption{Page~2: Rooted directed ternary tree generating all $3^h$ walks on the infinite
   square spacetime lattice $\mathbb{Z}^2$. Left-going solid black arrows denote $\shift_1^{-1}$
   (drawn reversed against the $\shift_1$ orientation), downward dashed red arrows denote
@@ -151,7 +151,7 @@ Here vertices are (in general) diagonal matrix blocks, but for a scalar field th
 are just real numbers, and links are lattice hops (Fig.~\ref{fig:feynman}):
 \begin{figure}[htbp]
   \centering
-  \includesvg[width=0.82\textwidth]{figs/fig2b_feynman_rules}
+  \includegraphics[width=0.82\textwidth]{figs/fig2b_feynman_rules.pdf}
   \caption{Page~2: Diagrammatic rules for diagonal site vertices ($\diag_{00}^{-1}$,
   $\diag_{-1,1}^{-1}$, \dots) and directed lattice-hop links ($\frac{a}{2}\shift_1$ and $-\shift_2$).}
   \label{fig:feynman}
@@ -171,7 +171,7 @@ walks (see \emph{ChaosBook}) of $1$ or $2$ hops (Fig.~\ref{fig:folded}).
 
 \begin{figure}[htbp]
   \centering
-  \includesvg[width=0.64\textwidth]{figs/fig3a_folded_sketch}
+  \includegraphics[width=0.64\textwidth]{figs/fig3a_folded_sketch.pdf}
   \caption{Page~3: Handwritten sketch folding the $L$, $R$, and $U$ branches back onto the
   origin site $00$. (See Sect.~\ref{sec:verification} and Fig.~\ref{fig:corrected} for the
   corrected folded graphs on $\mathbb{Z}^2$, $\BravCell{2}{1}{0}$, and $\BravCell{2}{1}{1}$.)}
@@ -182,7 +182,7 @@ walks (see \emph{ChaosBook}) of $1$ or $2$ hops (Fig.~\ref{fig:folded}).
 There is one, time-like, one-hop walk (rooted at $00$):
 \begin{equation}
   \Tr\big(\Diag^{-1}\Hops\big)
-  \;=\; \vcenter{\hbox{\includesvg[height=3.4em]{figs/fig3b_one_hop}}}
+  \;=\; \vcenter{\hbox{\includegraphics[height=3.0em,trim=20 6 20 6,clip]{figs/fig3b_one_hop.pdf}}}
   \;=\; -\diag_{00} \qquad
   \text{\textit{(intended: $-\diag_{00}^{-1}$; cf.\ Sect.~\ref{sec:verification})}} \,.
   \label{eq:p3-onehop}
@@ -194,7 +194,7 @@ There is one, time-like, one-hop walk (rooted at $00$):
 Page~4 sketches six two-hop diagrams rooted at $00$ (Fig.~\ref{fig:twohop}):
 \begin{figure}[htbp]
   \centering
-  \includesvg[width=0.80\textwidth]{figs/fig4_two_hop_walks}
+  \includegraphics[width=0.80\textwidth]{figs/fig4_two_hop_walks.pdf}
   \caption{Page~4: The six two-hop walk diagrams as sketched in the caf\'e notes.}
   \label{fig:twohop}
 \end{figure}
@@ -262,8 +262,8 @@ step $-\shift_2$.
 
 The single most important distinction is between:
 \begin{itemize}
-  \item \textbf{Infinite spacetime $\mathbb{Z}^2$} (integrating over the first Brillouin zone $\mathcal{B}$,
-  Eq.~(20) of \texttt{arXiv:2612.43561}), which yields the true spatiotemporal stability exponent $\Lyap_c$; and
+  \item \textbf{Infinite spacetime $\mathbb{Z}^2$} (integrating over the first Brillouin zone $\mathcal{B}$;
+  see Eq.~(20) of \texttt{arXiv:2612.43561}), which yields the true spatiotemporal stability exponent $\Lyap_c$; and
   \item \textbf{Finite torus $\mathbb{Z}^2 / \lattice_{\Bcell{A}}$} (identifying sites $\mod L, \mod T$,
   i.e.\ restricting perturbations to the $\mathbf{k}=0$ periodic subspace), which yields the periodic
   orbit Jacobian $\frac{1}{\vol_{\Bcell{A}}}\ln|\Det\jMorb_{\Bcell{A}}| \neq \Lyap_c$.
@@ -340,25 +340,27 @@ walks from $(0,0)$ lands.
   \caption{All $3^2=9$ two-hop walks starting from $z_0=(0,0)$ (written right-to-left: $UL$ means $L$ then $U$).}
   \label{tab:ninewalks}
   \vspace{4pt}
-  \begin{tabular}{@{}ccccccc@{}}
+  {\small\renewcommand{\arraystretch}{1.28}
+  \setlength{\tabcolsep}{5.5pt}
+  \begin{tabular}{@{}cccccc@{}}
     \toprule
     Walk & Endpoint $(\Delta n, \Delta\zeit)$ & Hop weight &
       Closed on $\mathbb{Z}^2$? &
       Closed on $\BravCell{2}{1}{0}$? &
       Closed on $\BravCell{2}{1}{1}$? \\
     \midrule
-    $RL$ & $(0, 0)$  & $+\frac{a^2}{4}$ & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
-    $LR$ & $(0, 0)$  & $+\frac{a^2}{4}$ & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
-    $LL$ & $(-2, 0)$ & $+\frac{a^2}{4}$ & No           & \textbf{Yes} & \textbf{Yes} \\
-    $RR$ & $(+2, 0)$ & $+\frac{a^2}{4}$ & No           & \textbf{Yes} & \textbf{Yes} \\
-    $UU$ & $(0, +2)$ & $+1$             & No           & \textbf{Yes} & \textbf{Yes} \\
+    $RL$ & $(0, 0)$  & $+a^2/4$ & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
+    $LR$ & $(0, 0)$  & $+a^2/4$ & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
+    $LL$ & $(-2, 0)$ & $+a^2/4$ & No           & \textbf{Yes} & \textbf{Yes} \\
+    $RR$ & $(+2, 0)$ & $+a^2/4$ & No           & \textbf{Yes} & \textbf{Yes} \\
+    $UU$ & $(0, +2)$ & $+1$     & No           & \textbf{Yes} & \textbf{Yes} \\
     \midrule
-    $UL$ & $(-1, +1)$ & $-\frac{a}{2}$  & No           & No           & \textbf{Yes} \\
-    $LU$ & $(-1, +1)$ & $-\frac{a}{2}$  & No           & No           & \textbf{Yes} \\
-    $UR$ & $(+1, +1)$ & $-\frac{a}{2}$  & No           & No           & \textbf{Yes} \\
-    $RU$ & $(+1, +1)$ & $-\frac{a}{2}$  & No           & No           & \textbf{Yes} \\
+    $UL$ & $(-1, +1)$ & $-a/2$  & No           & No           & \textbf{Yes} \\
+    $LU$ & $(-1, +1)$ & $-a/2$  & No           & No           & \textbf{Yes} \\
+    $UR$ & $(+1, +1)$ & $-a/2$  & No           & No           & \textbf{Yes} \\
+    $RU$ & $(+1, +1)$ & $-a/2$  & No           & No           & \textbf{Yes} \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table}
 
 \begin{itemize}
@@ -391,7 +393,7 @@ Figure~\ref{fig:corrected} summarizes all three cases side by side.
 
 \begin{figure}[htbp]
   \centering
-  \includesvg[width=\textwidth]{figs/fig5_corrected_walks}
+  \includegraphics[width=\textwidth]{figs/fig5_corrected_walks.pdf}
   \caption{Comparison of closed lattice walks for (a) infinite spacetime $\mathbb{Z}^2$
   (Brillouin-zone trace giving $\Lyap_c$ for both $\BravCell{2}{1}{0}$ and $\BravCell{2}{1}{1}$),
   (b) the finite $\BravCell{2}{1}{0}$ torus ($\mathbf{k}=0$, $S=0$), and

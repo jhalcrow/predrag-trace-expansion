@@ -6,12 +6,13 @@ covering the diagrammatic trace expansion of the spatiotemporal stability expone
 
 ## Contents
 
+- **[`walkabout_trace_expansion.pdf`](walkabout_trace_expansion.pdf)** — Compiled LaTeX PDF (with embedded vector figures).
 - **[`walkabout_trace_expansion.tex`](walkabout_trace_expansion.tex)** — Standalone LaTeX document using `ChaosBook` / `defsCML.tex` macros:
   - **Section 1:** Faithful transcription of Pages 1–4 of the handwritten notes (including marginal queries).
   - **Section 2:** Resolution of the marginal queries and mathematical verification comparing closed lattice walks on infinite spacetime $\mathbb{Z}^2$ (Brillouin-zone stability exponent $\lambda_c$), the finite $[2\!\times\!1]_0$ torus, and the finite checkerboard $[2\!\times\!1]_1$ torus.
 - **[`index.html`](index.html)** — Browser-rendered view with MathJax and embedded SVG figures, live at **[https://jhalcrow.github.io/predrag-trace-expansion/](https://jhalcrow.github.io/predrag-trace-expansion/)**.
 - **[`generate_svgs.py`](generate_svgs.py)** — Pure-Python script that regenerates all SVG figures cleanly from scratch.
-- **`figs/`** — Standalone publication-quality SVG figures:
+- **`figs/`** — Standalone publication-quality SVG figures (plus vector PDF counterparts `figs/*.pdf` for zero-dependency LaTeX builds):
   - [`fig1_vertex.svg`](figs/fig1_vertex.svg) — Page 1: Reaction–diffusion hopping vertex $\mathcal{K} = \frac{a}{2}(\mathsf{r}_1 + \mathsf{r}_1^{-1}) - \mathsf{r}_2$
   - [`fig2_rooted_tree.svg`](figs/fig2_rooted_tree.svg) — Page 2: Rooted directed ternary walk tree ($3^h$ walks)
   - [`fig2b_feynman_rules.svg`](figs/fig2b_feynman_rules.svg) — Page 2: Diagrammatic rules for diagonal site vertices and directed links
@@ -30,10 +31,10 @@ covering the diagrammatic trace expansion of the spatiotemporal stability expone
 
 ## Building the LaTeX PDF
 
-With TeX Live and Inkscape installed:
+With TeX Live, MiKTeX, or Tectonic installed (no `--shell-escape` or Inkscape required, since vector PDFs live alongside the SVGs in `figs/`):
 
 ```bash
-pdflatex --shell-escape walkabout_trace_expansion.tex
+pdflatex walkabout_trace_expansion.tex
+# or:
+tectonic walkabout_trace_expansion.tex
 ```
-
-Or convert SVGs to PDFs first (`inkscape --export-type=pdf figs/*.svg`) and swap `\includesvg` for `\includegraphics`.

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walkabout on a Square Lattice — Typeset Notes &amp; SVG Figures</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        macros: {
+          jMorb: '\\mathcal{J}',
+          Diag: '\\mathcal{D}',
+          Hops: '\\mathcal{K}',
+          diag: 'd',
+          shift: '\\mathsf{r}',
+          Bcell: ['\\mathbb{#1}', 1],
+          lattice: '\\mathcal{L}',
+          vol: 'N',
+          BravCell: ['[#1\\!\\times\\!#2]_{#3}', 3],
+          Tr: '\\mathrm{Tr}\\,',
+          Det: '\\mathrm{Det}\\,',
+          Lyap: '\\lambda',
+          ssp: '\\phi',
+          Xx: '\\mathsf{\\Phi}'
+        }
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --ink: #1b1f24;
+      --muted: #57606a;
+      --red: #c62828;
+      --border: #d0d7de;
+      --bg: #ffffff;
+      --soft: #f6f8fa;
+    }
+    body {
+      font-family: 'STIX Two Text', 'Cambria', Georgia, 'Times New Roman', serif;
+      color: var(--ink);
+      background: #f0f2f5;
+      margin: 0;
+      padding: 2rem 1rem;
+      line-height: 1.65;
+    }
+    article {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 3rem 3.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    header {
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    h1 { font-size: 2rem; margin: 0 0 0.3rem; }
+    .subtitle { font-size: 1.15rem; color: var(--muted); margin: 0 0 0.7rem; }
+    .meta { font-size: 0.95rem; color: var(--muted); }
+    h2 {
+      margin-top: 2.4rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.38rem;
+    }
+    h3 { margin-top: 1.6rem; font-size: 1.12rem; color: #24292f; }
+    .margin-note {
+      color: var(--red);
+      font-style: italic;
+      font-size: 0.92em;
+    }
+    .callout {
+      background: var(--soft);
+      border-left: 4px solid #1f4e79;
+      padding: 0.9rem 1.2rem;
+      margin: 1.2rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    figure {
+      margin: 1.6rem 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+    }
+    figcaption {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      text-align: left;
+    }
+    .inline-eq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 1.1rem 0;
+      flex-wrap: wrap;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 0.5rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    th {
+      background: var(--soft);
+      border-top: 2px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+    }
+    tr:last-child td { border-bottom: 2px solid var(--ink); }
+    .yes { font-weight: 700; color: #1b5e20; }
+    .no { color: var(--muted); }
+    code {
+      font-family: Consolas, Menlo, monospace;
+      font-size: 0.9em;
+      background: var(--soft);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+<article>
+  <header>
+    <h1>Walkabout on a Square Lattice</h1>
+    <p class="subtitle">Trace Expansion of the Spatiotemporal Stability Exponent for Reaction&ndash;Diffusion Coupled Map Lattices</p>
+    <p class="meta">Predrag Cvitanovi&#263; &middot; Handwritten caf&eacute; notes (2026-12-30) &middot; Typeset with SVG figures &amp; companion verification for <code>arXiv:2612.43561</code> (Sect. II)</p>
+  </header>
+
+  <div class="callout">
+    <strong>Context:</strong> Diagrammatic loop expansion of the spatiotemporal stability exponent
+    $$\Lyap - \Lyap_0 = \frac{1}{\vol_{\Bcell{A}}}\!\left(\ln|\Det\jMorb| - \ln|\Det\Diag|\right) = -\frac{1}{\vol_{\Bcell{A}}}\sum_{\ell\ge 1}\frac{1}{\ell}\,\Tr(\Diag^{-1}\Hops)^\ell$$
+    for $\jMorb = \Diag - \Hops$, with $\Diag_{z'z} = \diag_z\delta_{z'z}$, $\diag_{nt} = -(1-a)f'(\ssp_{nt})$, and $\Hops = \tfrac{a}{2}(\shift_1 + \shift_1^{-1}) - \shift_2$.
+  </div>
+
+  <h2>1. Faithful Transcription of Pages 1&ndash;4</h2>
+
+  <h3>Page 1: Walkabout on a square lattice</h3>
+  <p><em>Note (top right):</em> For now, include quadratic terms into the diagonal part; will replace by lattice propagators later.</p>
+  <p>
+    A walk can start at any lattice site $z = nt$. By translation invariance, they are all equivalent
+    <span class="margin-note">[? <s>surely wrong</s> &rarr; within a primitive cell]</span>,
+    so in $\Tr\,\Diag^{-1}\Hops$, replace them by a rooted tree:
+    $$\underbrace{V_{\Bcell{A}}}_{\text{volume of }\Bcell{A}}\;\underbrace{\diag_{00}}_{\text{start all walks at }z=00}\,.$$
+  </p>
+  <p>For reaction&ndash;diffusion systems, the vertex is:</p>
+  <figure>
+    <img src="figs/fig1_vertex.svg" alt="Hopping vertex K" style="max-width:560px;" />
+    <figcaption><strong>Figure 1 (Page 1).</strong> The reaction&ndash;diffusion hopping vertex $\Hops = \frac{a}{2}(\shift_1+\shift_1^{-1})-\shift_2$: hop left ($L$), hop right ($R$), and step up in time ($U$, crimson dashed).</figcaption>
+  </figure>
+
+  <h3>Page 2: Rooted directed tree &amp; diagrammatic rules</h3>
+  <p>
+    All walks in the $\infty$ square spacetime lattice are generated by the rooted directed tree
+    <span class="margin-note">(not sure about this $\diag_{00}$ root)</span>,
+    with $\#\text{walks} = 3^h$:
+  </p>
+  <figure>
+    <img src="figs/fig2_rooted_tree.svg" alt="Rooted directed ternary walk tree" />
+    <figcaption><strong>Figure 2 (Page 2).</strong> Rooted directed ternary tree generating all $3^h$ lattice walks. Left branches show reversed arrows ($\shift_1^{-1}$), middle crimson dashed branches show $-\shift_2$, right branches show $\shift_1$.</figcaption>
+  </figure>
+  <p>Here vertices are (in general) diagonal matrix blocks, but here just real numbers, and links are hops:</p>
+  <figure>
+    <img src="figs/fig2b_feynman_rules.svg" alt="Diagrammatic rules for vertices and links" style="max-width:660px;" />
+    <figcaption><strong>Figure 3 (Page 2 bottom).</strong> Diagrammatic rules: site vertices ($\diag_{00}^{-1}$, $\diag_{-1,1}^{-1}$, &hellip;) and hopping links ($\frac{a}{2}\shift_1$, $-\shift_2$).</figcaption>
+  </figure>
+
+  <h3>Page 3: Folding onto the $\BravCell{2}{1}{0}$ Bravais lattice</h3>
+  <p>
+    Steady state&mdash;all fields the same constant value&mdash;is too simple to illustrate $\Tr(\Diag^{-1}\Hops)^\ell$ as a sum over rooted walks over a primitive cell $\Bcell{A}$, so let's do Bravais lattice $\lattice_{\Bcell{A}} = \BravCell{2}{1}{0}$ ($L=2, T=1, S=0$) and identify lattice sites $\bmod\,L, \bmod\,T$. That ties the tree branches into closed walks (see <em>ChaosBook</em>) of 1 or 2 hops:
+  </p>
+  <figure>
+    <img src="figs/fig3a_folded_sketch.svg" alt="Page 3 folded graph sketch" style="max-width:500px;" />
+    <figcaption><strong>Figure 4 (Page 3).</strong> Handwritten folded graph sketch tying branches back to $00$ (see Section 2 &amp; Figure 6 for the exact folded graphs on $\mathbb{Z}^2$, $\BravCell{2}{1}{0}$, and $\BravCell{2}{1}{1}$).</figcaption>
+  </figure>
+  <p>There is one, time-like, walk:</p>
+  <div class="inline-eq">
+    <span>$\Tr(\Diag^{-1}\Hops) =$</span>
+    <img src="figs/fig3b_one_hop.svg" alt="One-hop time-like self-loop" style="height:64px;" />
+    <span>$= -\diag_{00}$</span>
+    <span class="margin-note">(intended: $-\diag_{00}^{-1}$; see Sect. 2)</span>
+  </div>
+
+  <h3>Page 4: Two-hop walks (as sketched in the caf&eacute; notes)</h3>
+  <p>There are 6 two-hop walks sketched on Page 4:</p>
+  <figure>
+    <img src="figs/fig4_two_hop_walks.svg" alt="Page 4 six two-hop diagrams" style="max-width:620px;" />
+    <figcaption><strong>Figure 5 (Page 4).</strong> Six two-hop walk diagrams as sketched in the caf&eacute; notes.</figcaption>
+  </figure>
+  <p>
+    $$\begin{aligned}
+      \Tr(\Diag^{-1}\Hops)^2
+      &\overset{\text{(caf&eacute;)}}{=}
+        \left(\frac{a}{2}\right)^2 \diag_{00}\diag_{-1,0} + \left(\frac{a}{2}\right)^2 \diag_{00}\diag_{10} \\
+      &\quad - \frac{a}{2}\diag_{00}\diag_{-1,1} - \frac{a}{2}\diag_{00}\diag_{11}
+             - \frac{a}{2}\diag_{00}\diag_{11} - \frac{a}{2}\diag_{00}\diag_{-1,1} \\[6pt]
+      \text{modulo }LT:\quad
+      &= \frac{a^2}{2}\diag_{00}\diag_{10} - a\,\diag_{00}\diag_{10} - a\,\diag_{00}\diag_{10} \\
+      &= a\,\diag_{00}\diag_{10}\!\left(\frac{a}{2} - 1 - 1\right) \\
+      &= (a^2/2 - 2)\,\diag_{00}\diag_{10} \quad \color{#c62828}{\text{[typo: } a^2/2 - 2a\text{]}}.
+    \end{aligned}$$
+  </p>
+
+  <h2>2. Companion Verification &amp; Answers to Marginal Queries</h2>
+  <ol>
+    <li><strong>Your red-ink marginal query (<em>&ldquo;within a primitive cell&rdquo;</em> / <em>&ldquo;not sure about this $\diag_{00}$ root&rdquo;</em>) was right!</strong>
+      On a non-constant periodic state ($\diag_{00} \ne \diag_{10}$), translation invariance holds across copies of $\Bcell{A}$, not between distinct sites inside $\Bcell{A}$. You must sum over all $\vol_{\Bcell{A}} = LT$ distinct roots $z_0 \in \Bcell{A}$ and divide by $\vol_{\Bcell{A}}$, with inverse weights $\diag_z^{-1}$ (as on Page 2).</li>
+    <li><strong>Infinite spacetime $\mathbb{Z}^2$ (Brillouin zone) vs. finite $\BravCell{2}{1}{0}$ torus:</strong>
+      Because $\Hops = \frac{a}{2}(\shift_1+\shift_1^{-1})-\shift_2$ steps only <em>forward</em> in time ($\Delta t = +1$, no $\shift_2^{-1}$), <strong>no walk containing a temporal step $U$ can ever close on infinite $\mathbb{Z}^2$!</strong>
+      Only purely spatial even-length closed walks ($\ell = 2m$) survive in the perturbative trace expansion for $\Lyap$:
+      $$\Lyap - \Lyap_0 = -\sum_{m=1}^{\infty} \frac{1}{2m}\binom{2m}{m}\left(\frac{a^2}{4\,\diag_{00}\diag_{10}}\right)^m = \ln\!\left(\frac{1 + \sqrt{1 - a^2/(\diag_{00}\diag_{10})}}{2}\right),$$
+      matching Eq. (69) of <code>arXiv:2612.43561</code> identically (12-digit match at $a=0.1$: $\Lyap = 0.899615656515$ already by $\ell=6$).</li>
+    <li><strong>Why the four mixed $UL, LU, UR, RU$ walks did not close on $\BravCell{2}{1}{0}$ (they close on the checkerboard $\BravCell{2}{1}{1}$!):</strong></li>
+  </ol>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Walk</th>
+        <th>Endpoint $(\Delta n, \Delta t)$</th>
+        <th>Hop weight</th>
+        <th>Closed on $\mathbb{Z}^2$?</th>
+        <th>Closed on $\BravCell{2}{1}{0}$?</th>
+        <th>Closed on $\BravCell{2}{1}{1}$?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>$RL$</td><td>$(0, 0)$</td><td>$+a^2/4$</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>$LR$</td><td>$(0, 0)$</td><td>$+a^2/4$</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>$LL$</td><td>$(-2, 0)$</td><td>$+a^2/4$</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>$RR$</td><td>$(+2, 0)$</td><td>$+a^2/4$</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>$UU$</td><td>$(0, +2)$</td><td>$+1$</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>$UL$</td><td>$(-1, +1)$</td><td>$-a/2$</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>$LU$</td><td>$(-1, +1)$</td><td>$-a/2$</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>$UR$</td><td>$(+1, +1)$</td><td>$-a/2$</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>$RU$</td><td>$(+1, +1)$</td><td>$-a/2$</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="figs/fig5_corrected_walks.svg" alt="Comparison of infinite Z^2, [2x1]_0 torus, and [2x1]_1 checkerboard torus" />
+    <figcaption><strong>Figure 6 (Companion verification).</strong> Side-by-side comparison of closed lattice walks on (a) infinite spacetime $\mathbb{Z}^2$ (true Brillouin-zone stability exponent $\Lyap_c$), (b) the finite $\BravCell{2}{1}{0}$ torus ($\mathbf{k}=0$, $S=0$), and (c) the finite checkerboard $\BravCell{2}{1}{1}$ torus ($\mathbf{k}=0$, $S=1$).</figcaption>
+  </figure>
+</article>
+</body>
+</html>

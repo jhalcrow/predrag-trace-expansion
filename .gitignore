@@ -1,0 +1,12 @@
+# Downloaded reference files (handwritten scans & arXiv paper)
+source/
+preview_pngs/
+preview.html
+__pycache__/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+svg-inkscape/

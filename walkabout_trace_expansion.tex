@@ -1,0 +1,402 @@
+% !TEX program = lualatex
+% =============================================================================
+% Walkabout on a Square Lattice: Trace Expansion of the Spatiotemporal
+% Stability Exponent for Reaction-Diffusion Coupled Map Lattices
+%
+% Typeset from Predrag Cvitanovic's handwritten notes (2026-12-30),
+% https://chaosbook.blogspot.com/2026/12/oh-lord-wont-you-buy-me-robot-of-my-own.html
+% Companion to Lippolis, Choi, and Cvitanovic, arXiv:2612.43561 (Sect. II).
+%
+% Macros follow ChaosBook / siminos/coupled/defsCML.tex conventions.
+% Figures are provided as standalone SVG files in figs/*.svg.
+% Compile with: pdflatex --shell-escape walkabout_trace_expansion.tex
+%   (requires Inkscape for the svg package), or convert figs/*.svg to PDF
+%   via `inkscape --export-type=pdf figs/*.svg` and swap \includesvg -> \includegraphics.
+% =============================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[normalem]{ulem}
+\usepackage{hyperref}
+\usepackage[inkscapearea=page]{svg} % For direct SVG inclusion; or use \includegraphics with PDF
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black
+}
+
+% --- ChaosBook / defsCML.tex macros -----------------------------------------
+\newcommand{\jMorb}{\ensuremath{\mathcal{J}}}
+\newcommand{\Diag}{\ensuremath{\mathcal{D}}}
+\newcommand{\Hops}{\ensuremath{\mathcal{K}}}
+\newcommand{\diag}{\ensuremath{d}}
+\newcommand{\shift}{\ensuremath{\mathsf{r}}}
+\newcommand{\Bcell}[1]{\ensuremath{\mathbb{#1}}}
+\newcommand{\lattice}{\ensuremath{\mathcal{L}}}
+\newcommand{\vol}{\ensuremath{N}}
+\newcommand{\BravCell}[3]{\ensuremath{[#1\!\times\!#2]_{#3}}}
+\newcommand{\Tr}{\mathrm{Tr}\,}
+\newcommand{\Det}{\mathrm{Det}\,}
+\newcommand{\Lyap}{\ensuremath{\lambda}}
+\newcommand{\ssp}{\ensuremath{\phi}}
+\newcommand{\Xx}{\ensuremath{\mathsf{\Phi}}}
+\newcommand{\zeit}{\ensuremath{t}}
+\newcommand{\id}{\mathbf{1}}
+\renewcommand{\mod}{\,\mathrm{mod}\,}
+
+\definecolor{pcRed}{HTML}{C62828}
+\definecolor{noteBg}{HTML}{F6F8FA}
+\definecolor{noteBorder}{HTML}{D0D7DE}
+
+\newcommand{\PCmargin}[1]{{\color{pcRed}\footnotesize\textit{[#1]}}}
+
+\title{\textbf{Walkabout on a Square Lattice}\\[4pt]
+\large Trace Expansion of the Spatiotemporal Stability Exponent\\
+for Reaction--Diffusion Coupled Map Lattices}
+\author{Predrag Cvitanovi\'c\\[2pt]
+\small Handwritten caf\'e notes (2026-12-30), typeset with SVG figures and companion verification}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+\textit{Context:} These notes work out the diagrammatic trace (loop) expansion of the
+spatiotemporal stability exponent, Eq.~(10) of Lippolis, Choi, and Cvitanovi\'c
+(\href{https://arxiv.org/abs/2612.43561}{\texttt{arXiv:2612.43561}}, Sect.~II,
+\emph{Deterministic Field Theory}),
+\begin{equation}
+  \Lyap - \Lyap_0
+  \;=\; \frac{1}{\vol_{\Bcell{A}}}\Big(\ln|\Det\jMorb| - \ln|\Det\Diag|\Big)
+  \;=\; -\frac{1}{\vol_{\Bcell{A}}} \sum_{\ell \ge 1} \frac{1}{\ell}\,
+        \Tr\!\big(\Diag^{-1}\Hops\big)^\ell \,,
+  \label{eq:loopExpand}
+\end{equation}
+for the reaction--diffusion coupled map lattice orbit Jacobian operator
+$\jMorb = \Diag - \Hops$, with local diagonal stretching factors
+$\Diag_{z'z} = \diag_z\,\delta_{z'z}$, $\diag_{n\zeit} = -(1-a)f'(\ssp_{n\zeit})$,
+and off-diagonal hopping operator
+\begin{equation}
+  \Hops \;=\; \frac{a}{2}\big(\shift_1 + \shift_1^{-1}\big) - \shift_2 \,.
+  \label{eq:hoppingOp}
+\end{equation}
+Section~\ref{sec:transcription} is a faithful \LaTeX\ transcription of Pages~1--4 of the
+handwritten notes (including marginal queries in red).
+Section~\ref{sec:verification} answers the marginal queries, verifies the combinatorics
+and algebra, and reconciles the trace expansion on the infinite spacetime lattice
+$\mathbb{Z}^2$ against the finite-torus ($\mathbf{k}=0$) calculation and the exact
+Brillouin-zone integral of \texttt{arXiv:2612.43561}.
+
+% =============================================================================
+\section{Faithful Transcription of the 2026-12-30 Notes (Pages 1--4)}
+\label{sec:transcription}
+% =============================================================================
+
+\subsection*{Page 1: Walkabout on a square lattice}
+
+\begin{quote}
+\small\emph{Note (top right):} For now, include quadratic terms into the diagonal part;
+will replace by lattice propagators later.
+\end{quote}
+
+A walk can start at any lattice site $z = n\zeit$. By translation invariance,
+they are all equivalent \PCmargin{? \sout{surely wrong} $\to$ within a primitive cell},
+so in $\Tr\,\Diag^{-1}\Hops$, replace them by a rooted tree:
+\begin{equation}
+  \underbrace{V_{\Bcell{A}}}_{\text{volume of }\Bcell{A}}\;
+  \underbrace{\diag_{00}}_{\text{start all walks at } z=00} \,.
+  \label{eq:p1-root}
+\end{equation}
+\textit{(Note: in the operator expansion $\Tr(\Diag^{-1}\Hops)^\ell$, each site contributes
+$\diag_z^{-1}$, as restored on Page~2; see also Sect.~\ref{sec:verification} regarding
+summing over all $\vol_{\Bcell{A}}$ distinct sites within $\Bcell{A}$.)}
+
+For reaction--diffusion systems, the hopping vertex is
+\begin{figure}[htbp]
+  \centering
+  \includesvg[width=0.72\textwidth]{figs/fig1_vertex}
+  \caption{Page~1: The reaction--diffusion hopping vertex $\Hops = \frac{a}{2}(\shift_1+\shift_1^{-1})-\shift_2$,
+  showing spatial hops left ($L$) and right ($R$), and the unidirectional forward step up in time ($U$, dashed red).}
+  \label{fig:vertex}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\subsection*{Page 2: Rooted directed tree and diagrammatic rules}
+
+All walks in the infinite square spacetime lattice $\mathbb{Z}^2$ are generated by the
+rooted directed ternary tree shown in Fig.~\ref{fig:tree}, with $\#\text{walks} = 3^h$
+after $h$ hops. \PCmargin{Margin query: ``(not sure about this $\diag_{00}$ root)''.}
+Note that steps are composed right-to-left as operators: starting from the root ($z=00$),
+hopping left ($L$) and then stepping up in time ($U$) reaches node $UL$ at site $z=(-1,1)$.
+
+\begin{figure}[htbp]
+  \centering
+  \includesvg[width=0.95\textwidth]{figs/fig2_rooted_tree}
+  \caption{Page~2: Rooted directed ternary tree generating all $3^h$ walks on the infinite
+  square spacetime lattice $\mathbb{Z}^2$. Left-going solid black arrows denote $\shift_1^{-1}$
+  (drawn reversed against the $\shift_1$ orientation), downward dashed red arrows denote
+  $-\shift_2$, and right-going solid black arrows denote $\shift_1$.}
+  \label{fig:tree}
+\end{figure}
+
+Here vertices are (in general) diagonal matrix blocks, but for a scalar field theory they
+are just real numbers, and links are lattice hops (Fig.~\ref{fig:feynman}):
+\begin{figure}[htbp]
+  \centering
+  \includesvg[width=0.82\textwidth]{figs/fig2b_feynman_rules}
+  \caption{Page~2: Diagrammatic rules for diagonal site vertices ($\diag_{00}^{-1}$,
+  $\diag_{-1,1}^{-1}$, \dots) and directed lattice-hop links ($\frac{a}{2}\shift_1$ and $-\shift_2$).}
+  \label{fig:feynman}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\subsection*{Page 3: Folding onto the $\BravCell{2}{1}{0}$ Bravais lattice}
+
+A steady state---all fields having the same constant value---is too simple to illustrate
+$\Tr(\Diag^{-1}\Hops)^\ell$ as a sum over rooted walks over a primitive cell $\Bcell{A}$,
+so consider the Bravais lattice
+\begin{equation}
+  \lattice_{\Bcell{A}} = \BravCell{2}{1}{0} \,, \qquad L = 2,\; T = 1,\; S = 0 \,,
+\end{equation}
+and identify lattice sites $\mod L$, $\mod T$. That ties the tree branches into closed
+walks (see \emph{ChaosBook}) of $1$ or $2$ hops (Fig.~\ref{fig:folded}).
+
+\begin{figure}[htbp]
+  \centering
+  \includesvg[width=0.64\textwidth]{figs/fig3a_folded_sketch}
+  \caption{Page~3: Handwritten sketch folding the $L$, $R$, and $U$ branches back onto the
+  origin site $00$. (See Sect.~\ref{sec:verification} and Fig.~\ref{fig:corrected} for the
+  corrected folded graphs on $\mathbb{Z}^2$, $\BravCell{2}{1}{0}$, and $\BravCell{2}{1}{1}$.)}
+  \label{fig:folded}
+\end{figure}
+
+\noindent
+There is one, time-like, one-hop walk (rooted at $00$):
+\begin{equation}
+  \Tr\big(\Diag^{-1}\Hops\big)
+  \;=\; \vcenter{\hbox{\includesvg[height=3.4em]{figs/fig3b_one_hop}}}
+  \;=\; -\diag_{00} \qquad
+  \text{\textit{(intended: $-\diag_{00}^{-1}$; cf.\ Sect.~\ref{sec:verification})}} \,.
+  \label{eq:p3-onehop}
+\end{equation}
+
+% -----------------------------------------------------------------------------
+\subsection*{Page 4: Two-hop walks (as sketched in the caf\'e notes)}
+
+Page~4 sketches six two-hop diagrams rooted at $00$ (Fig.~\ref{fig:twohop}):
+\begin{figure}[htbp]
+  \centering
+  \includesvg[width=0.80\textwidth]{figs/fig4_two_hop_walks}
+  \caption{Page~4: The six two-hop walk diagrams as sketched in the caf\'e notes.}
+  \label{fig:twohop}
+\end{figure}
+
+\noindent
+Writing out the six terms verbatim as on Page~4 (dropping the inverse exponents
+$\diag_z^{-1} \to \diag_z$):
+\begin{align}
+  \Tr\big(\Diag^{-1}\Hops\big)^2
+  &\overset{\text{(caf\'e)}}{=}
+      \left(\frac{a}{2}\right)^2 \diag_{00}\diag_{-1,0}
+    + \left(\frac{a}{2}\right)^2 \diag_{00}\diag_{10} \nonumber\\
+  &\quad
+    - \frac{a}{2}\,\diag_{00}\diag_{-1,1}
+    - \frac{a}{2}\,\diag_{00}\diag_{11} \nonumber\\
+  &\quad
+    - \frac{a}{2}\,\diag_{00}\diag_{11}
+    - \frac{a}{2}\,\diag_{00}\diag_{-1,1} \,.
+  \label{eq:p4-raw}
+\end{align}
+Reducing site indices modulo $L=2$, $T=1$ ($\diag_{-1,0}=\diag_{10}=\diag_{-1,1}=\diag_{11}$):
+\begin{align}
+  \text{modulo } LT: \quad
+  &= \frac{a^2}{2}\,\diag_{00}\diag_{10} - a\,\diag_{00}\diag_{10} - a\,\diag_{00}\diag_{10} \nonumber\\
+  &= a\,\diag_{00}\diag_{10}\!\left(\frac{a}{2} - 1 - 1\right) \nonumber\\
+  &= \big(a^2/2 - 2\big)\,\diag_{00}\diag_{10}
+     \quad\text{\PCmargin{typo: $a(a/2-2) = a^2/2 - 2a$}} \,.
+  \label{eq:p4-mod}
+\end{align}
+
+% =============================================================================
+\section{Companion Verification \& Answers to Marginal Queries}
+\label{sec:verification}
+% =============================================================================
+
+Checking the caf\'e calculation directly against the exact operator $\jMorb = \Diag - \Hops$
+and the Brillouin-zone integral of \texttt{arXiv:2612.43561} resolves both of Predrag's
+marginal queries and uncovers a striking physical consequence of the unidirectional time
+step $-\shift_2$.
+
+\subsection{Resolution of the Page 1--2 marginal queries}
+\begin{enumerate}
+  \item \textbf{Summing over the primitive cell (\emph{``within a primitive cell''} / \emph{``not sure about this $\diag_{00}$ root''}):}
+  Your red-ink instinct on Page~1 was spot on! A periodic state $\Xx_c$ on Bravais lattice
+  $\lattice_{\Bcell{A}}$ is invariant under lattice translations $\mathbf{r} \in \lattice_{\Bcell{A}}$,
+  \emph{not} under translations between distinct sites inside $\Bcell{A}$ (for $\BravCell{2}{1}{0}$,
+  $\diag_{00} \neq \diag_{10}$). Therefore, in the per-site trace expansion~\eqref{eq:loopExpand},
+  one does \emph{not} multiply a single root $\diag_{00}^{-1}$ by $\vol_{\Bcell{A}}$; instead,
+  one \textbf{sums over all $\vol_{\Bcell{A}} = LT$ distinct root sites $z_0 \in \Bcell{A}$}
+  and divides by $\vol_{\Bcell{A}}$:
+  \begin{equation}
+    \frac{1}{\vol_{\Bcell{A}}}\,\Tr_{\Bcell{A}}\!\big(\Diag^{-1}\Hops\big)^\ell
+    \;=\; \frac{1}{\vol_{\Bcell{A}}} \sum_{z_0 \in \Bcell{A}}
+          \big[(\Diag^{-1}\Hops)^\ell\big]_{z_0, z_0} \,.
+  \end{equation}
+  \textit{(Side note on \texttt{arXiv:2612.43561}: Eq.~(10) drops the explicit $1/\vol_{\Bcell{A}}$
+  factor on the final trace-sum line, though the text on p.~3 notes the per-unit-volume normalization.)}
+
+  \item \textbf{Inverse site weights:}
+  Each visited site contributes $\diag_z^{-1}$ (as written on Page~2), rather than $\diag_z$
+  (as slipped in on Pages~1, 3, and~4).
+\end{enumerate}
+
+\subsection{Infinite spacetime $\mathbb{Z}^2$ vs.\ finite $\BravCell{2}{1}{0}$ torus: why temporal hops drop out of $\Lyap$}
+
+The single most important distinction is between:
+\begin{itemize}
+  \item \textbf{Infinite spacetime $\mathbb{Z}^2$} (integrating over the first Brillouin zone $\mathcal{B}$,
+  Eq.~(20) of \texttt{arXiv:2612.43561}), which yields the true spatiotemporal stability exponent $\Lyap_c$; and
+  \item \textbf{Finite torus $\mathbb{Z}^2 / \lattice_{\Bcell{A}}$} (identifying sites $\mod L, \mod T$,
+  i.e.\ restricting perturbations to the $\mathbf{k}=0$ periodic subspace), which yields the periodic
+  orbit Jacobian $\frac{1}{\vol_{\Bcell{A}}}\ln|\Det\jMorb_{\Bcell{A}}| \neq \Lyap_c$.
+\end{itemize}
+
+For $\BravCell{2}{1}{0}$, the Bloch-decomposed operator $\tilde{M}(k_1,k_2) = \tilde{\Diag}^{-1}\tilde{\Hops}(k_1,k_2)$
+in the two-site primitive-cell basis $\{00, 10\}$ is (setting $z_1 = e^{ik_1}$, $z_2 = e^{ik_2}$):
+\begin{equation}
+  \tilde{M}(z_1, z_2) \;=\;
+  \begin{pmatrix}
+    -\dfrac{z_2}{\diag_{00}} & \dfrac{a}{2\,\diag_{00}}\big(z_1 + z_1^{-1}\big) \\[10pt]
+    \dfrac{a}{2\,\diag_{10}}\big(z_1 + z_1^{-1}\big) & -\dfrac{z_2}{\diag_{10}}
+  \end{pmatrix} \,.
+  \label{eq:blochM}
+\end{equation}
+Integrating $\Tr\,\tilde{M}(z_1,z_2)^\ell$ over the Brillouin zone selects the constant
+term $[z_1^0 z_2^0]\,\Tr\,\tilde{M}^\ell$, i.e.\ walks whose net displacement on
+\emph{infinite} $\mathbb{Z}^2$ is $(\Delta n, \Delta \zeit) = (0,0)$.
+
+\medskip
+\noindent
+\textbf{Key theorem (vanishing of temporal hops on $\mathbb{Z}^2$):}
+Because $\Hops = \frac{a}{2}(\shift_1 + \shift_1^{-1}) - \shift_2$ steps \emph{only forward}
+in time ($\Delta \zeit = +1$, with no $\shift_2^{-1}$), every walk containing one or more
+$U$-steps has net displacement $\Delta\zeit \ge 1 > 0$ and can \textbf{never close on $\mathbb{Z}^2$}.
+Consequently, throughout the convergent perturbative regime of~\eqref{eq:loopExpand},
+\emph{all temporal $U$-hops drop out identically from $\Lyap - \Lyap_0$!}
+Only purely spatial even-length closed walks ($\ell = 2m$) survive:
+\begin{itemize}
+  \item $\ell = 1$: $\Tr_{\Bcell{A}}(\Diag^{-1}\Hops) = 0$.
+  \item $\ell = 2$: from each root ($00$ and $10$), only the two spatial back-and-forth walks
+  $RL$ and $LR$ close, each of weight $(a/2)^2 \diag_{00}^{-1}\diag_{10}^{-1}$, giving
+  \begin{equation}
+    \frac{1}{2}\,\Tr_{\Bcell{A}}\!\big(\Diag^{-1}\Hops\big)^2
+    \;=\; \frac{1}{2}\left(\frac{a^2}{2\,\diag_{00}\diag_{10}} + \frac{a^2}{2\,\diag_{00}\diag_{10}}\right)
+    \;=\; \frac{a^2}{2\,\diag_{00}\diag_{10}} \,.
+  \end{equation}
+  \item General $\ell = 2m$: there are $\binom{2m}{m}$ balanced $L/R$ spatial walks from each site,
+  giving the exact all-orders resummation
+  \begin{equation}
+    \Lyap - \Lyap_0
+    \;=\; -\sum_{m=1}^{\infty} \frac{1}{2m}\binom{2m}{m}
+          \left(\frac{a^2}{4\,\diag_{00}\diag_{10}}\right)^{\!m}
+    \;=\; \ln\!\left(\frac{1 + \sqrt{1 - \dfrac{a^2}{\diag_{00}\diag_{10}}}}{2}\right) \,.
+    \label{eq:exactResum}
+  \end{equation}
+\end{itemize}
+This reproduces the exact Brillouin-zone integral of Sect.~VI.A, Eq.~(69) of
+\texttt{arXiv:2612.43561} identically! Diagrammatically, the vanishing of all $U$-walks on
+$\mathbb{Z}^2$ is the exact loop-expansion counterpart of Jensen's formula in $z_2 = e^{ik_2}$:
+temporal hops do not affect $\Lyap$ until a root of $\Det\tilde{\jMorb}(k_1,z_2)=0$ crosses
+the unit circle $|z_2|=1$ (the non-perturbative stability-change thresholds in
+\texttt{arXiv:2612.43561}).
+
+\emph{Numerical check} (Ulam map $\BravCell{2}{1}{0}$ at $a = 0.1$, where
+$\ssp_{00} = 1.05349511$, $\ssp_{10} = -0.44238400$, $\diag_{00}\diag_{10} = -6.04$):
+\begin{align*}
+  \Lyap_{\text{exact}}^{\text{(2D BZ)}} &= 0.899615656515 \,, &
+  \Lyap_0 + \text{Eq.}~\eqref{eq:exactResum} &= 0.899615656515 \,, \\
+  \Lyap_{\text{trace}}(\ell\le 2) &= 0.899615913258 \,, &
+  \Lyap_{\text{trace}}(\ell\le 6) &= 0.899615656515 \,,
+\end{align*}
+agreeing to all 12 digits by $\ell=6$, whereas the finite $\BravCell{2}{1}{0}$ torus gives
+$\frac{1}{2}\ln|\det\jMorb_{\BravCell{2}{1}{0}}| = 0.990500734433 \neq \Lyap_{\text{exact}}$.
+
+\subsection{Complete census of all $3^2 = 9$ two-hop walks: $\BravCell{2}{1}{0}$ vs.\ $\BravCell{2}{1}{1}$}
+
+Why did the four mixed spatial--temporal walks ($UL$, $LU$, $UR$, $RU$) appear on
+Pages~3--4? Table~\ref{tab:ninewalks} tracks where every one of the $3^2 = 9$ two-hop
+walks from $(0,0)$ lands.
+
+\begin{table}[htbp]
+  \centering
+  \caption{All $3^2=9$ two-hop walks starting from $z_0=(0,0)$ (written right-to-left: $UL$ means $L$ then $U$).}
+  \label{tab:ninewalks}
+  \vspace{4pt}
+  \begin{tabular}{@{}ccccccc@{}}
+    \toprule
+    Walk & Endpoint $(\Delta n, \Delta\zeit)$ & Hop weight &
+      Closed on $\mathbb{Z}^2$? &
+      Closed on $\BravCell{2}{1}{0}$? &
+      Closed on $\BravCell{2}{1}{1}$? \\
+    \midrule
+    $RL$ & $(0, 0)$  & $+\frac{a^2}{4}$ & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
+    $LR$ & $(0, 0)$  & $+\frac{a^2}{4}$ & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
+    $LL$ & $(-2, 0)$ & $+\frac{a^2}{4}$ & No           & \textbf{Yes} & \textbf{Yes} \\
+    $RR$ & $(+2, 0)$ & $+\frac{a^2}{4}$ & No           & \textbf{Yes} & \textbf{Yes} \\
+    $UU$ & $(0, +2)$ & $+1$             & No           & \textbf{Yes} & \textbf{Yes} \\
+    \midrule
+    $UL$ & $(-1, +1)$ & $-\frac{a}{2}$  & No           & No           & \textbf{Yes} \\
+    $LU$ & $(-1, +1)$ & $-\frac{a}{2}$  & No           & No           & \textbf{Yes} \\
+    $UR$ & $(+1, +1)$ & $-\frac{a}{2}$  & No           & No           & \textbf{Yes} \\
+    $RU$ & $(+1, +1)$ & $-\frac{a}{2}$  & No           & No           & \textbf{Yes} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item On the \textbf{finite $\BravCell{2}{1}{0}$ torus} ($L=2, T=1, S=0$), $U$ maps
+  $(n,\zeit) \mapsto (n,\zeit+1) \equiv (n,\zeit)$, so $U$ is a \emph{self-loop} at both
+  $00$ and $10$---it never connects $L$ or $R$ back to $00$! Hence the four mixed walks
+  $UL, LU, UR, RU$ all end at $(\pm 1, 1) \equiv (1,0) \neq (0,0)$ and do \emph{not} close.
+  Instead, the two spatial winding walks $LL, RR$ and the double self-loop $UU$ close,
+  giving (summing over both roots $00$ and $10$):
+  \begin{equation}
+    \Tr_{\BravCell{2}{1}{0}}\!\big(\Diag^{-1}\Hops\big)
+      = -\left(\frac{1}{\diag_{00}} + \frac{1}{\diag_{10}}\right),
+    \qquad
+    \Tr_{\BravCell{2}{1}{0}}\!\big(\Diag^{-1}\Hops\big)^2
+      = \frac{2a^2}{\diag_{00}\diag_{10}} + \frac{1}{\diag_{00}^2} + \frac{1}{\diag_{10}^2} \,.
+  \end{equation}
+  \item On the \textbf{finite checkerboard $\BravCell{2}{1}{1}$ torus} ($L=2, T=1, S=1$),
+  the relative-periodic shift $(n+1,\zeit+1) \equiv (n,\zeit)$ causes $U$ to flip parity
+  $00 \leftrightarrow 10$. Now there are \emph{no} 1-hop self-loops ($\Tr_{\BravCell{2}{1}{1}} = 0$),
+  and \emph{all 9} two-hop walks from each site close---including $UL, LU, UR, RU$, as well as
+  $LL, RR, UU$---giving
+  \begin{equation}
+    \Tr_{\BravCell{2}{1}{1}}\!\big(\Diag^{-1}\Hops\big) = 0 \,,
+    \qquad
+    \Tr_{\BravCell{2}{1}{1}}\!\big(\Diag^{-1}\Hops\big)^2
+      = \frac{2(a-1)^2}{\diag_{00}\diag_{10}} \,.
+  \end{equation}
+\end{itemize}
+Figure~\ref{fig:corrected} summarizes all three cases side by side.
+
+\begin{figure}[htbp]
+  \centering
+  \includesvg[width=\textwidth]{figs/fig5_corrected_walks}
+  \caption{Comparison of closed lattice walks for (a) infinite spacetime $\mathbb{Z}^2$
+  (Brillouin-zone trace giving $\Lyap_c$ for both $\BravCell{2}{1}{0}$ and $\BravCell{2}{1}{1}$),
+  (b) the finite $\BravCell{2}{1}{0}$ torus ($\mathbf{k}=0$, $S=0$), and
+  (c) the finite checkerboard $\BravCell{2}{1}{1}$ torus ($\mathbf{k}=0$, $S=1$).}
+  \label{fig:corrected}
+\end{figure}
+
+\end{document}

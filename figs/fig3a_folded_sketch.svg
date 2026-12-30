@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 210" width="540" height="210" role="img" aria-label="Folded directed graph sketched on Page 3">
+  <defs>
+    <!-- Crisp open-chevron / dart arrowheads placed mid-edge or at endpoints -->
+    <pattern id="rootHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <rect width="5" height="5" fill="#dfc774"/>
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#b59a3e" stroke-width="1.1" stroke-opacity="0.55"/>
+    </pattern>
+  </defs>
+  <path d="M 258.00 75.00 Q 182.50 14.00 107.00 75.00" fill="none" stroke="#1b1f24" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="175.60,44.50 188.48,49.56 185.49,44.50 188.48,39.44" fill="#1b1f24"/>
+  <path d="M 433.00 75.00 Q 357.50 14.00 282.00 75.00" fill="none" stroke="#1b1f24" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="350.60,44.50 363.48,49.56 360.49,44.50 363.48,39.44" fill="#1b1f24"/>
+  <line x1="116.00" y1="92.00" x2="249.00" y2="92.00" stroke="#1b1f24" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="189.40,92.00 176.52,86.94 179.51,92.00 176.52,97.06" fill="#1b1f24"/>
+  <line x1="291.00" y1="92.00" x2="424.00" y2="92.00" stroke="#1b1f24" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="364.40,92.00 351.52,86.94 354.51,92.00 351.52,97.06" fill="#1b1f24"/>
+  <path d="M 107.00 109.00 Q 182.50 170.00 258.00 109.00" fill="none" stroke="#c62828" stroke-width="2.2" stroke-dasharray="6.5,4.8" stroke-linecap="round"/>
+  <polygon points="189.40,139.50 176.52,134.44 179.51,139.50 176.52,144.56" fill="#c62828"/>
+  <path d="M 433.00 109.00 Q 357.50 170.00 282.00 109.00" fill="none" stroke="#c62828" stroke-width="2.2" stroke-dasharray="6.5,4.8" stroke-linecap="round"/>
+  <polygon points="350.60,139.50 363.48,144.56 360.49,139.50 363.48,134.44" fill="#c62828"/>
+  <path d="M 279.86 110.54 C 308.00 177.00, 232.00 177.00, 260.14 110.54" fill="none" stroke="#c62828" stroke-width="2.2" stroke-dasharray="6.0,4.5" stroke-linecap="round"/>
+  <polygon points="263.40,160.39 275.72,165.23 272.86,160.39 275.72,155.55" fill="#c62828"/>
+  <circle cx="95.00" cy="92.00" r="21.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.3"/>
+  <text x="95.00" y="99.14" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="21" font-style="italic" fill="#1b1f24">L</text>
+  <circle cx="270.00" cy="92.00" r="21.00" fill="url(#rootHatch)" stroke="#1b1f24" stroke-width="2.4"/>
+  <circle cx="445.00" cy="92.00" r="21.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.3"/>
+  <text x="445.00" y="99.14" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="21" font-style="italic" fill="#1b1f24">R</text>
+</svg>

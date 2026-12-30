@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 275" width="640" height="275" role="img" aria-label="Reaction-diffusion hopping vertex K: hop left L, hop right R, step up in time U">
+  <defs>
+    <!-- Crisp open-chevron / dart arrowheads placed mid-edge or at endpoints -->
+    <pattern id="rootHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <rect width="5" height="5" fill="#dfc774"/>
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#b59a3e" stroke-width="1.1" stroke-opacity="0.55"/>
+    </pattern>
+  </defs>
+  <text x="92" y="98" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="31" fill="#1b1f24">&#x1D4A6;</text>
+  <text x="130" y="96" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="26" fill="#1b1f24">=</text>
+  <line x1="309.00" y1="88.00" x2="211.00" y2="88.00" stroke="#1b1f24" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="252.80,88.00 266.24,93.28 263.12,88.00 266.24,82.72" fill="#1b1f24"/>
+  <line x1="351.00" y1="88.00" x2="449.00" y2="88.00" stroke="#1b1f24" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="407.20,88.00 393.76,82.72 396.88,88.00 393.76,93.28" fill="#1b1f24"/>
+  <line x1="330.00" y1="109.00" x2="330.00" y2="179.00" stroke="#c62828" stroke-width="2.4" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
+  <polygon points="330.00,152.60 335.28,139.16 330.00,142.28 324.72,139.16" fill="#c62828"/>
+  <circle cx="330.00" cy="88.00" r="21.00" fill="url(#rootHatch)" stroke="#1b1f24" stroke-width="2.4"/>
+  <circle cx="190.00" cy="88.00" r="21.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.3"/>
+  <text x="190.00" y="95.14" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="21" font-style="italic" fill="#1b1f24">L</text>
+  <circle cx="470.00" cy="88.00" r="21.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.3"/>
+  <text x="470.00" y="95.14" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="21" font-style="italic" fill="#1b1f24">R</text>
+  <circle cx="330.00" cy="200.00" r="21.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.3"/>
+  <text x="330.00" y="207.14" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="21" font-style="italic" fill="#1b1f24">U</text>
+  <text x="190" y="136" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="19" fill="#1b1f24">hop left</text>
+  <text x="190" y="158" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="15" fill="#57606a">(<tspan font-style="italic">a</tspan>/2)&#x2009;<tspan font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="600">r</tspan><tspan dy="4" font-size="11">1</tspan><tspan dy="-9" dx="-4" font-size="11">&#x2212;1</tspan></text>
+  <text x="555" y="94" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="19" fill="#1b1f24">hop right</text>
+  <text x="555" y="116" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="15" fill="#57606a">(<tspan font-style="italic">a</tspan>/2)&#x2009;<tspan font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="600">r</tspan><tspan dy="4" font-size="11">1</tspan></text>
+  <text x="330" y="248" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="19" fill="#1b1f24">step up in time</text>
+  <text x="354" y="149.0" text-anchor="start" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="16" fill="#c62828">&#x2212;&#x2009;<tspan font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="600">r</tspan><tspan dy="4" font-size="11">2</tspan></text>
+  <text x="330" y="56" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="15" fill="#57606a"><tspan font-style="italic">z</tspan> = 00</text>
+</svg>

@@ -14,11 +14,40 @@
 % Compile with: pdflatex walkabout_trace_expansion.tex  (or tectonic)
 % =============================================================================
 
+% arara: pdflatex : { synctex: yes }
+% arara: bibtex
+% arara: pdflatex : { synctex: yes }
+
+% To be incorporated into  arXiv:2612.43561v2
+% Title:  {A spatiotemporal theory of coupled map lattices}
+% Authors:  Domenico Lippolis, Brendon Choi and Predrag Cvitanovi{\'c}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newif\ifboyscout\boyscouttrue          %% comments     %%
+\newif\ifsubmission\submissionfalse     %% internal     %%
+\newif\ifblog\blogfalse %% section shared with blogCats %%
+% Toggle between draft, submission, and public versions
+%  \boyscoutfalse                         % for webpages, arXiv; search for 'arXiv'
+%  \submissiontrue                        % for the journal, while editing
+%  \boyscoutfalse\submissiontrue          % for the journal
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% web, BibTex name:      LiChCv26.pdf  \cite{LiChCv26}
+
+% for arXiv. submission, delete 
+%	\input{../spatiotemp/chapter/LiChCv26blog},  \ifboyscout\color{blue} segments
+
+% PC + JH	    LiChCv26 version	 3.0            2026-12-31
+% PC + DL		LiChCv26 arXiv1       2.0            2026-12-27
+% Predrag		LiChCv26 version	  1.0            2026-02-24
+
+
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[top=0.82in,bottom=0.82in,left=1in,right=1in]{geometry}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
+	\graphicspath{{figs/}}
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{array}
@@ -32,45 +61,35 @@
   urlcolor=blue!60!black,
   citecolor=blue!60!black
 }
-
 % --- ChaosBook / defsCML.tex macros -----------------------------------------
-\newcommand{\jMorb}{\ensuremath{\mathcal{J}}}
-\newcommand{\Diag}{\ensuremath{\mathcal{D}}}
-\newcommand{\Hops}{\ensuremath{\mathcal{K}}}
-\newcommand{\diag}{\ensuremath{d}}
-\newcommand{\shift}{\ensuremath{\mathsf{r}}}
-\newcommand{\Bcell}[1]{\ensuremath{\mathbb{#1}}}
-\newcommand{\lattice}{\ensuremath{\mathcal{L}}}
-\newcommand{\vol}{\ensuremath{N}}
-\newcommand{\BravCell}[3]{\ensuremath{[#1\!\times\!#2]_{#3}}}
-\newcommand{\Tr}{\mathrm{Tr}\,}
-\newcommand{\Det}{\mathrm{Det}\,}
-\newcommand{\Lyap}{\ensuremath{\lambda}}
-\newcommand{\ssp}{\ensuremath{\phi}}
-\newcommand{\Xx}{\ensuremath{\mathsf{\Phi}}}
-\newcommand{\zeit}{\ensuremath{t}}
-\newcommand{\id}{\mathbf{1}}
-\renewcommand{\mod}{\,\mathrm{mod}\,}
+\input{inputs/biblatex}
+\addbibresource{bibtex/siminos.bib}
+\input{defsCML}      % arXiv:2612.43561 version
+
+\newcommand{\RM}{Companion}
+% \newcommand{\RM}{Robotic Master}
+\newcommand{\PCmargin}[1]{{\color{pcRed}\footnotesize\textit{[#1]}}}
 
 \definecolor{pcRed}{HTML}{C62828}
 \definecolor{noteBg}{HTML}{F6F8FA}
 \definecolor{noteBorder}{HTML}{D0D7DE}
 
-\newcommand{\PCmargin}[1]{{\color{pcRed}\footnotesize\textit{[#1]}}}
 
 \title{\textbf{Walkabout on a Square Lattice}\\[4pt]
-\large Trace Expansion of the Spatiotemporal Stability Exponent\\
-for Reaction--Diffusion Coupled Map Lattices}
-\author{Predrag Cvitanovi\'c\\[2pt]
-\small Handwritten caf\'e notes (2026-12-30), typeset with SVG figures and companion verification}
-\date{December 30, 2026}
+\large Trace expansion of the {\spt} {\stabexp}}
+	%for Reaction--Diffusion Coupled Map Lattices}
+\author{Predrag Cvitanovi\'c, Jonathan Hallcrow and  {\RM}}
+	% \\[2pt]
+	% \small Handwritten caf\'e notes (2026-12-30), typeset with SVG figures and companion verification}
+\date{December 31, 2026}
 
 \begin{document}
 \maketitle
 
-\noindent
+\begin{quote}
+	\noindent
 \textit{Context:} These notes work out the diagrammatic trace (loop) expansion of the
-spatiotemporal stability exponent, Eq.~(10) of Lippolis, Choi, and Cvitanovi\'c
+spatiotemporal stability exponent, Eq.~(10) of Lippolis, Choi, and Cvitanovi\'c\rf{LiChCv26}
 (\href{https://arxiv.org/abs/2612.43561}{\texttt{arXiv:2612.43561}}, Sect.~II,
 \emph{Deterministic Field Theory}),
 \begin{equation}
@@ -88,19 +107,139 @@ and off-diagonal hopping operator
   \Hops \;=\; \frac{a}{2}\big(\shift_1 + \shift_1^{-1}\big) - \shift_2 \,.
   \label{eq:hoppingOp}
 \end{equation}
-Section~\ref{sec:transcription} is a faithful \LaTeX\ transcription of Pages~1--4 of the
-handwritten notes (including marginal queries in red).
-Section~\ref{sec:verification} answers the marginal queries, verifies the combinatorics
+
+\end{quote}
+\refSect{sec:RM} is a running dialog with our  {\RM}.
+\refSect{sec:transcription} was initially a faithful \LaTeX\ transcription of Pages~1--4 of 
+Predrag's
+handwritten notes (including marginal queries in red), edited since.
+\refSect{sec:verification} answers the marginal queries, verifies the combinatorics
 and algebra, and reconciles the trace expansion on the infinite spacetime lattice
-$\mathbb{Z}^2$ against the finite-torus ($\mathbf{k}=0$) calculation and the exact
-Brillouin-zone integral of \texttt{arXiv:2612.43561}.
+$\integers^2$ against the finite-torus ($\mathbf{k}=0$) calculation and the exact
+Brillouin-zone integral of  \arXiv{2612.43561}.
 
 % =============================================================================
-\section{Faithful Transcription of the 2026-12-30 Notes (Pages 1--4)}
+\section{Chit-chat with our {\RM}}
+\label{sec:RM}
+% =============================================================================
+To our  {\RM}:
+Predrag will be adding new queries here, removing ones that have been dealt with.
+
+Please keep editing this file,  \texttt{walkabout\_trace\_expansion.tex}, so we do not
+get multiple master *.tex files.
+
+
+\begin{description}
+	
+	\item[2026-12-30 Predrag to our  {\RM}]
+Wow, your work of 2026-12-30 is beautiful! Thank you so much!!!
+
+	\item[2026-12-30 Predrag to Jonathan]
+I've actually worked very hard on condensing the {\dft} to a few pages in \arXiv{2612.43561},
+so I could ask you
+to do the thing that would be original, and a great contribution to our 
+coming SIAM minisymposium. 
+
+\begin{quote}
+	Compute the  {\spt} {\stabexp} of a 3{D} {\NS} {\spt} {\lst} from your thesis.
+\end{quote} 
+
+We have to do it - as you discretize, our paper 
+has it basically set up for you, modulo some thinking of going from 
+a scalar {\dft} to a 3{D} velocity, multi-component field over a {\pcell}.
+Lasagna is almost there (listen to Matt Golden in 
+\HREF{https://chaosbook.blogspot.com/2026/12/variational-pos-for-2d-kolmogorov.html}
+{Variational POs for 2D Kolmogorov}); to implement 
+a variational Newton search in fictitious time he has to, I believe,
+compute an approximate {\jacobianOrb}. 
+Getting it done first (we did not do it for 1+1{D} {\KS}: I did not dare tell Matt Gudorf about me having introduced
+{\spt} {\Hilldet}s,or he would have never finished his thesis), 
+and in 1+3{D} would be sweet. You could tell corporate that Google is now 
+killing engineering / physics.
+
+	\item[2026-12-30 Predrag to Jonathan]
+Is the thing you got going with  our {\RM} a strictly monogamous affair, or
+you can include collaborators in live prompting?
+
+	\item[2026-12-30 Predrag to Jonathan]
+Can you add to this GitHub \\
+"Brandon H Choi" <fnsnad@gmail.com>\\
+Domenico Lippolis <domenicuzzo@gmail.com>
+?
+
+
+	\item[2026-12-30 Predrag to our  {\RM}]
+How do I cite correctly your contributions to the project in the next version,
+ \arXiv{2612.43561v2}?
+
+	\item[2026-12-30 Predrag to our  {\RM}] Regarding \refSect{sec:timeHops} here:
+I do not believe the temporal hops drop out of $\Lyap$.
+The $\BravCell{2}{1}{0}$ example is misleading, as it is a time {\steady}, 
+so no periodicity in the time direction.
+
+So I do  not agree with your  \reftab{tab:ninewalks}. As the fields over the {\Blatt} are time-steady,
+$\ssp_{n\zeit}=\ssp_{n0}$, how do you get $\Delta\zeit=2$? Are you mistaking the dancer for the floor,
+\ie, {\fconf} for {\Blatt}? Takes years to deprogram other graduate students from thinking that (x,y,z) in
+Lorenz system are `coordinates'. They are fields. 
+A {\steady} retains the same, fixed-point in {\statesp} value, no matter what 
+{\Blatt} sub-lattice you look at. {\Lsts} are periodic values of {fields}, any {\lst} brings its
+own {\Blatt}, over a discrete lattice or a continuous space. Not the other way around.
+
+How would you explain this to a student?
+
+(to Jonathan: this is like Sara arguing with Googlette of Google Maps which is the best way to go)
+
+Read 
+Cvitanovi\'c,  Gaspard \& Schreiber\rf{CGS92}, \arXiv{chao-dyn/9312003},
+Cvitanovi\'c, Eckmann \& Gaspard\rf{LorentzDiff}, \arXiv{chao-dyn/9312003},
+Artuso \& Cvitanovi{\'c}\rf{CBdiffusion} (\HREF{https://chaosbook.org/chapters/ChaosBook.pdf\#chapter.24}{link here}),
+  and
+Artuso \& Cvitanovi{\'c}\rf{CBappendDiff} (\HREF{https://chaosbook.org/chapters/ChaosBook.pdf\#appendix.X}{link here}),
+and then we can discuss. 
+
+Above papers were written as discrete integer time between bounces evolution, 
+with only spatial coordinates reduced to a {\pcell}, but I expect that 
+the reduction to {\pcell} in the present, {\spt} case works the same way:
+A {\pcell} {\po} is called \emph{standing}
+if it is also {\po} of the infinite {\Blatt},  and it
+is called \emph{running} if it corresponds to a lattice translation in 
+ the infinite {\Blatt}.
+
+	\item[2026-12-30 Predrag to our  {\RM}]
+Instruct me how to set up email alerts for updates on this and
+other of my personal GitHub repositories.
+
+	\item[2026-12-30 Predrag to our  {\RM}]
+I've moved the *.svg to figSrc/inkscape/ . 
+Keep fix all broken links on GitHub and in the *.tex files, if there are any.
+
+	\item[2026-12-30 Predrag to our  {\RM}]
+I did not move them using git mv command. Should have I done it, to keep versioning intact?
+
+	\item[2026-12-30 Predrag to our  {\RM}]
+Shrink *.svg page sizes to the graphics size, as I have done with \texttt{fig1\_vertex.svg}.
+Regenerate all their figs/*.pdf.
+
+
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\PCpost{2026-12-30}{Your faithful servant rest his case.}
+\end{description}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% =============================================================================
+\section{Transcription of Predrag's 2026-12-30 notes}
 \label{sec:transcription}
 % =============================================================================
 
-\subsection*{Page 1: Walkabout on a square lattice}
+%\subsection*{Page 1: Walkabout on a square lattice}
 
 \begin{quote}
 \small\emph{Note (top right):} For now, include quadratic terms into the diagonal part;
@@ -123,25 +262,25 @@ For reaction--diffusion systems, the hopping vertex is
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.64\textwidth]{figs/fig1_vertex.pdf}
-  \caption{Page~1: The reaction--diffusion hopping vertex $\Hops = \frac{a}{2}(\shift_1+\shift_1^{-1})-\shift_2$,
+  \caption{The reaction--diffusion hopping vertex $\Hops = \frac{a}{2}(\shift_1+\shift_1^{-1})-\shift_2$,
   showing spatial hops left ($L$) and right ($R$), and the unidirectional forward step up in time ($U$, dashed red).}
   \label{fig:vertex}
 \end{figure}
 
 % -----------------------------------------------------------------------------
-\subsection*{Page 2: Rooted directed tree and diagrammatic rules}
+%\subsection*{Page 2: Rooted directed tree and diagrammatic rules}
 
-All walks in the infinite square spacetime lattice $\mathbb{Z}^2$ are generated by the
+All walks in the infinite square spacetime lattice $\integers^2$ are generated by the
 rooted directed ternary tree shown in Fig.~\ref{fig:tree}, with $\#\text{walks} = 3^h$
 after $h$ hops. \PCmargin{Margin query: ``(not sure about this $\diag_{00}$ root)''.}
 Note that steps are composed right-to-left as operators: starting from the root ($z=00$),
-hopping left ($L$) and then stepping up in time ($U$) reaches node $UL$ at site $z=(-1,1)$.
+hopping left ($L$) and then stepping up in time ($U$) reaches node $UL$ at site $z=-1,1$.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.95\textwidth]{figs/fig2_rooted_tree.pdf}
-  \caption{Page~2: Rooted directed ternary tree generating all $3^h$ walks on the infinite
-  square spacetime lattice $\mathbb{Z}^2$. Left-going solid black arrows denote $\shift_1^{-1}$
+  \caption{Rooted directed ternary tree generating all $3^h$ walks on the infinite
+  square spacetime lattice $\integers^2$. Left-going solid black arrows denote $\shift_1^{-1}$
   (drawn reversed against the $\shift_1$ orientation), downward dashed red arrows denote
   $-\shift_2$, and right-going solid black arrows denote $\shift_1$.}
   \label{fig:tree}
@@ -152,13 +291,13 @@ are just real numbers, and links are lattice hops (Fig.~\ref{fig:feynman}):
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.82\textwidth]{figs/fig2b_feynman_rules.pdf}
-  \caption{Page~2: Diagrammatic rules for diagonal site vertices ($\diag_{00}^{-1}$,
+  \caption{Diagrammatic rules for diagonal site vertices ($\diag_{00}^{-1}$,
   $\diag_{-1,1}^{-1}$, \dots) and directed lattice-hop links ($\frac{a}{2}\shift_1$ and $-\shift_2$).}
   \label{fig:feynman}
 \end{figure}
 
 % -----------------------------------------------------------------------------
-\subsection*{Page 3: Folding onto the $\BravCell{2}{1}{0}$ Bravais lattice}
+%\subsection*{Page 3: Folding onto the $\BravCell{2}{1}{0}$ Bravais lattice}
 
 A steady state---all fields having the same constant value---is too simple to illustrate
 $\Tr(\Diag^{-1}\Hops)^\ell$ as a sum over rooted walks over a primitive cell $\Bcell{A}$,
@@ -172,9 +311,9 @@ walks (see \emph{ChaosBook}) of $1$ or $2$ hops (Fig.~\ref{fig:folded}).
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.64\textwidth]{figs/fig3a_folded_sketch.pdf}
-  \caption{Page~3: Handwritten sketch folding the $L$, $R$, and $U$ branches back onto the
+  \caption{Handwritten sketch folding the $L$, $R$, and $U$ branches back onto the
   origin site $00$. (See Sect.~\ref{sec:verification} and Fig.~\ref{fig:corrected} for the
-  corrected folded graphs on $\mathbb{Z}^2$, $\BravCell{2}{1}{0}$, and $\BravCell{2}{1}{1}$.)}
+  corrected folded graphs on $\integers^2$, $\BravCell{2}{1}{0}$, and $\BravCell{2}{1}{1}$.)}
   \label{fig:folded}
 \end{figure}
 
@@ -189,13 +328,13 @@ There is one, time-like, one-hop walk (rooted at $00$):
 \end{equation}
 
 % -----------------------------------------------------------------------------
-\subsection*{Page 4: Two-hop walks (as sketched in the caf\'e notes)}
+% \subsection*{Page 4: Two-hop walks (as sketched in the caf\'e notes)}
 
 Page~4 sketches six two-hop diagrams rooted at $00$ (Fig.~\ref{fig:twohop}):
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.80\textwidth]{figs/fig4_two_hop_walks.pdf}
-  \caption{Page~4: The six two-hop walk diagrams as sketched in the caf\'e notes.}
+  \caption{The six two-hop walk diagrams as sketched in the caf\'e notes.}
   \label{fig:twohop}
 \end{figure}
 
@@ -231,7 +370,7 @@ Reducing site indices modulo $L=2$, $T=1$ ($\diag_{-1,0}=\diag_{10}=\diag_{-1,1}
 % =============================================================================
 
 Checking the caf\'e calculation directly against the exact operator $\jMorb = \Diag - \Hops$
-and the Brillouin-zone integral of \texttt{arXiv:2612.43561} resolves both of Predrag's
+and the Brillouin-zone integral of  \arXiv{2612.43561} resolves both of Predrag's
 marginal queries and uncovers a striking physical consequence of the unidirectional time
 step $-\shift_2$.
 
@@ -247,10 +386,11 @@ step $-\shift_2$.
   and divides by $\vol_{\Bcell{A}}$:
   \begin{equation}
     \frac{1}{\vol_{\Bcell{A}}}\,\Tr_{\Bcell{A}}\!\big(\Diag^{-1}\Hops\big)^\ell
-    \;=\; \frac{1}{\vol_{\Bcell{A}}} \sum_{z_0 \in \Bcell{A}}
-          \big[(\Diag^{-1}\Hops)^\ell\big]_{z_0, z_0} \,.
+    \;=\; \frac{1}{\vol_{\Bcell{A}}} \sum_{z\in \Bcell{A}}
+          \big[(\Diag^{-1}\Hops)^\ell\big]_{zz} 
+  \,.
   \end{equation}
-  \textit{(Side note on \texttt{arXiv:2612.43561}: Eq.~(10) drops the explicit $1/\vol_{\Bcell{A}}$
+  \textit{(Side note on  \arXiv{2612.43561}: Eq.~(10) drops the explicit $1/\vol_{\Bcell{A}}$
   factor on the final trace-sum line, though the text on p.~3 notes the per-unit-volume normalization.)}
 
   \item \textbf{Inverse site weights:}
@@ -258,13 +398,14 @@ step $-\shift_2$.
   (as slipped in on Pages~1, 3, and~4).
 \end{enumerate}
 
-\subsection{Infinite spacetime $\mathbb{Z}^2$ vs.\ finite $\BravCell{2}{1}{0}$ torus: why temporal hops drop out of $\Lyap$}
+\subsection{Infinite spacetime $\integers^2$ vs.\ finite $\BravCell{2}{1}{0}$ torus: why temporal hops drop out of $\Lyap$}
+\label{sec:timeHops}
 
 The single most important distinction is between:
 \begin{itemize}
-  \item \textbf{Infinite spacetime $\mathbb{Z}^2$} (integrating over the first Brillouin zone $\mathcal{B}$;
-  see Eq.~(20) of \texttt{arXiv:2612.43561}), which yields the true spatiotemporal stability exponent $\Lyap_c$; and
-  \item \textbf{Finite torus $\mathbb{Z}^2 / \lattice_{\Bcell{A}}$} (identifying sites $\mod L, \mod T$,
+  \item \textbf{Infinite spacetime $\integers^2$} (integrating over the first Brillouin zone $\mathcal{B}$;
+  see Eq.~(20) of  \arXiv{2612.43561}), which yields the true spatiotemporal stability exponent $\Lyap_c$; and
+  \item \textbf{Finite torus $\integers^2 / \lattice_{\Bcell{A}}$} (identifying sites $\mod L, \mod T$,
   i.e.\ restricting perturbations to the $\mathbf{k}=0$ periodic subspace), which yields the periodic
   orbit Jacobian $\frac{1}{\vol_{\Bcell{A}}}\ln|\Det\jMorb_{\Bcell{A}}| \neq \Lyap_c$.
 \end{itemize}
@@ -281,14 +422,14 @@ in the two-site primitive-cell basis $\{00, 10\}$ is (setting $z_1 = e^{ik_1}$, 
 \end{equation}
 Integrating $\Tr\,\tilde{M}(z_1,z_2)^\ell$ over the Brillouin zone selects the constant
 term $[z_1^0 z_2^0]\,\Tr\,\tilde{M}^\ell$, i.e.\ walks whose net displacement on
-\emph{infinite} $\mathbb{Z}^2$ is $(\Delta n, \Delta \zeit) = (0,0)$.
+\emph{infinite} $\integers^2$ is $(\Delta n, \Delta \zeit) = (0,0)$.
 
 \medskip
 \noindent
-\textbf{Key theorem (vanishing of temporal hops on $\mathbb{Z}^2$):}
+\textbf{Key theorem (vanishing of temporal hops on $\integers^2$):}
 Because $\Hops = \frac{a}{2}(\shift_1 + \shift_1^{-1}) - \shift_2$ steps \emph{only forward}
 in time ($\Delta \zeit = +1$, with no $\shift_2^{-1}$), every walk containing one or more
-$U$-steps has net displacement $\Delta\zeit \ge 1 > 0$ and can \textbf{never close on $\mathbb{Z}^2$}.
+$U$-steps has net displacement $\Delta\zeit \ge 1 > 0$ and can \textbf{never close on $\integers^2$}.
 Consequently, throughout the convergent perturbative regime of~\eqref{eq:loopExpand},
 \emph{all temporal $U$-hops drop out identically from $\Lyap - \Lyap_0$!}
 Only purely spatial even-length closed walks ($\ell = 2m$) survive:
@@ -312,11 +453,11 @@ Only purely spatial even-length closed walks ($\ell = 2m$) survive:
   \end{equation}
 \end{itemize}
 This reproduces the exact Brillouin-zone integral of Sect.~VI.A, Eq.~(69) of
-\texttt{arXiv:2612.43561} identically! Diagrammatically, the vanishing of all $U$-walks on
-$\mathbb{Z}^2$ is the exact loop-expansion counterpart of Jensen's formula in $z_2 = e^{ik_2}$:
+ \arXiv{2612.43561} identically! Diagrammatically, the vanishing of all $U$-walks on
+$\integers^2$ is the exact loop-expansion counterpart of Jensen's formula in $z_2 = e^{ik_2}$:
 temporal hops do not affect $\Lyap$ until a root of $\Det\tilde{\jMorb}(k_1,z_2)=0$ crosses
 the unit circle $|z_2|=1$ (the non-perturbative stability-change thresholds in
-\texttt{arXiv:2612.43561}).
+ \arXiv{2612.43561}).
 
 \emph{Numerical check} (Ulam map $\BravCell{2}{1}{0}$ at $a = 0.1$, where
 $\ssp_{00} = 1.05349511$, $\ssp_{10} = -0.44238400$, $\diag_{00}\diag_{10} = -6.04$):
@@ -345,7 +486,7 @@ walks from $(0,0)$ lands.
   \begin{tabular}{@{}cccccc@{}}
     \toprule
     Walk & Endpoint $(\Delta n, \Delta\zeit)$ & Hop weight &
-      Closed on $\mathbb{Z}^2$? &
+      Closed on $\integers^2$? &
       Closed on $\BravCell{2}{1}{0}$? &
       Closed on $\BravCell{2}{1}{1}$? \\
     \midrule
@@ -394,11 +535,17 @@ Figure~\ref{fig:corrected} summarizes all three cases side by side.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figs/fig5_corrected_walks.pdf}
-  \caption{Comparison of closed lattice walks for (a) infinite spacetime $\mathbb{Z}^2$
+  \caption{Comparison of closed lattice walks for (a) infinite spacetime $\integers^2$
   (Brillouin-zone trace giving $\Lyap_c$ for both $\BravCell{2}{1}{0}$ and $\BravCell{2}{1}{1}$),
   (b) the finite $\BravCell{2}{1}{0}$ torus ($\mathbf{k}=0$, $S=0$), and
   (c) the finite checkerboard $\BravCell{2}{1}{1}$ torus ($\mathbf{k}=0$, $S=1$).}
   \label{fig:corrected}
 \end{figure}
+
+% =============================================================================
+\printbibliography[heading=subbibintoc,title={References}]
+% \section*{References}
+% \bibliography{bibtex/siminos}
+% =============================================================================
 
 \end{document}

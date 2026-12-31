@@ -1,0 +1,264 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{nyt/global//global/global/global}
+  \entry{CBdiffusion}{incollection}{}{}
+    \name{author}{2}{}{%
+      {{hash=AR}{%
+         family={Artuso},
+         familyi={A\bibinitperiod},
+         given={R.},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=CP}{%
+         family={Cvitanovi{\'c}},
+         familyi={C\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \name{editor}{5}{}{%
+      {{hash=CP}{%
+         family={Cvitanovi{\'c}},
+         familyi={C\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=AR}{%
+         family={Artuso},
+         familyi={A\bibinitperiod},
+         given={R.},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=MR}{%
+         family={Mainieri},
+         familyi={M\bibinitperiod},
+         given={R.},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=TG}{%
+         family={Tanner},
+         familyi={T\bibinitperiod},
+         given={G.},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=VG}{%
+         family={Vattay},
+         familyi={V\bibinitperiod},
+         given={G.},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Niels Bohr Inst.}%
+    }
+    \strng{namehash}{ARCP1}
+    \strng{fullhash}{ARCP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{booktitle}{{Chaos: Classical and Quantum}}
+    \field{title}{Deterministic diffusion}
+    \verb{url}
+    \verb https://ChaosBook.org/paper.shtml#diffusion
+    \endverb
+    \list{location}{1}{%
+      {Copenhagen}%
+    }
+    \field{year}{2025}
+  \endentry
+
+  \entry{CBappendDiff}{incollection}{}{}
+    \name{author}{2}{}{%
+      {{hash=AR}{%
+         family={Artuso},
+         familyi={A\bibinitperiod},
+         given={R.},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=CP}{%
+         family={Cvitanovi{\'c}},
+         familyi={C\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \name{editor}{5}{}{%
+      {{hash=CP}{%
+         family={Cvitanovi{\'c}},
+         familyi={C\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=AR}{%
+         family={Artuso},
+         familyi={A\bibinitperiod},
+         given={R.},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=MR}{%
+         family={Mainieri},
+         familyi={M\bibinitperiod},
+         given={R.},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=TG}{%
+         family={Tanner},
+         familyi={T\bibinitperiod},
+         given={G.},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=VG}{%
+         family={Vattay},
+         familyi={V\bibinitperiod},
+         given={G.},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Niels Bohr Inst.}%
+    }
+    \strng{namehash}{ARCP1}
+    \strng{fullhash}{ARCP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{booktitle}{{Chaos: Classical and Quantum}}
+    \field{title}{Deterministic diffusion}
+    \verb{url}
+    \verb https://ChaosBook.org/paper.shtml#appendDiff
+    \endverb
+    \list{location}{1}{%
+      {Copenhagen}%
+    }
+    \field{year}{2025}
+  \endentry
+
+  \entry{LorentzDiff}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=CP}{%
+         family={Cvitanovi\'c},
+         familyi={C\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=EJP}{%
+         family={Eckmann},
+         familyi={E\bibinitperiod},
+         given={J.-P.},
+         giveni={J\bibinithyphendelim P\bibinitperiod},
+      }}%
+      {{hash=GP}{%
+         family={Gaspard},
+         familyi={G\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CP+1}
+    \strng{fullhash}{CPEJPGP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \verb{doi}
+    \verb 10.1016/0960-0779(95)80018-C
+    \endverb
+    \field{pages}{113\bibrangedash 120}
+    \field{title}{Transport properties of the {Lorentz} gas in terms of
+  periodic orbits}
+    \field{volume}{6}
+    \field{journaltitle}{Chaos Solit. Fract.}
+    \field{year}{1995}
+  \endentry
+
+  \entry{CGS92}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=CP}{%
+         family={Cvitanovi\'c},
+         familyi={C\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=GP}{%
+         family={Gaspard},
+         familyi={G\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=ST}{%
+         family={Schreiber},
+         familyi={S\bibinitperiod},
+         given={T.},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CP+1}
+    \strng{fullhash}{CPGPST1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \verb{doi}
+    \verb 10.1063/1.165902
+    \endverb
+    \field{pages}{85\bibrangedash 90}
+    \field{title}{Investigation of the {Lorentz} gas in terms of periodic
+  orbits}
+    \field{volume}{2}
+    \field{journaltitle}{Chaos}
+    \field{year}{1992}
+  \endentry
+
+  \entry{LiChCv26}{misc}{}{}
+    \name{author}{3}{}{%
+      {{hash=LD}{%
+         family={Lippolis},
+         familyi={L\bibinitperiod},
+         given={D.},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=CB}{%
+         family={Choi},
+         familyi={C\bibinitperiod},
+         given={B.},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=CP}{%
+         family={Cvitanovi{\'c}},
+         familyi={C\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LD+1}
+    \strng{fullhash}{LDCBCP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \verb{doi}
+    \verb 10.48550/arXiv.2612.43561
+    \endverb
+    \field{title}{A spatiotemporal theory of coupled map lattices}
+    \field{year}{2026}
+  \endentry
+\enddatalist
+\endinput

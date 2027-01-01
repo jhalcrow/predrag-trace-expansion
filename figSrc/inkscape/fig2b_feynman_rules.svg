@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" role="img" aria-label="Diagrammatic rules for vertices and hopping links">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680.00 206.00" width="680.00" height="206.00" role="img" aria-label="Diagrammatic rules for vertices and hopping links">
   <defs>
     <!-- Crisp open-chevron / dart arrowheads placed mid-edge or at endpoints -->
     <pattern id="rootHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
@@ -7,6 +7,7 @@
       <line x1="0" y1="0" x2="0" y2="5" stroke="#b59a3e" stroke-width="1.1" stroke-opacity="0.55"/>
     </pattern>
   </defs>
+  <g id="cropped-content" transform="translate(-20.00,-14.00)">
   <text x="24" y="30" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="17" font-style="italic" fill="#57606a">Vertices (diagonal factors):</text>
   <line x1="66.00" y1="74.00" x2="102.00" y2="74.00" stroke="#1b1f24" stroke-width="2.0" stroke-linecap="round"/>
   <polygon points="90.42,74.00 79.78,69.82 82.25,74.00 79.78,78.18" fill="#1b1f24"/>
@@ -41,4 +42,6 @@
   <line x1="385.00" y1="198.00" x2="455.00" y2="198.00" stroke="#c62828" stroke-width="2.1" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
   <polygon points="427.70,198.00 415.94,193.38 418.67,198.00 415.94,202.62" fill="#c62828"/>
   <text x="483" y="204" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="22" fill="#1b1f24">=&#x2009;&#x2212;&#x2009;<tspan font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="600" fill="#c62828">r</tspan><tspan dy="5" font-size="13" fill="#c62828">2</tspan></text>
+
+  </g>
 </svg>

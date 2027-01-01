@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 295" width="680" height="295" role="img" aria-label="Six two-hop walk diagrams sketched on Page 4">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 607.00 260.00" width="607.00" height="260.00" role="img" aria-label="Six two-hop walk diagrams sketched on Page 4">
   <defs>
     <!-- Crisp open-chevron / dart arrowheads placed mid-edge or at endpoints -->
     <pattern id="rootHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
@@ -7,6 +7,7 @@
       <line x1="0" y1="0" x2="0" y2="5" stroke="#b59a3e" stroke-width="1.1" stroke-opacity="0.55"/>
     </pattern>
   </defs>
+  <g id="cropped-content" transform="translate(-34.50,-18.00)">
   <text x="108" y="152" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="25" fill="#1b1f24">Tr&#x2009;(&#x1D49F;<tspan dy="-9" dx="1" font-size="14">&#x2212;1</tspan><tspan dy="9" dx="1">&#x1D4A6;</tspan>)<tspan dy="-9" font-size="14">2</tspan><tspan dy="9">&#x2009;=</tspan></text>
   <path d="M 376.00 41.00 Q 317.50 12.00 259.00 41.00" fill="none" stroke="#1b1f24" stroke-width="2.1" stroke-linecap="round"/>
   <polygon points="311.80,26.50 322.44,30.68 319.97,26.50 322.44,22.32" fill="#1b1f24"/>
@@ -55,4 +56,6 @@
   <circle cx="485.00" cy="240.00" r="16.00" fill="url(#rootHatch)" stroke="#1b1f24" stroke-width="2.2"/>
   <circle cx="620.00" cy="240.00" r="16.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.1"/>
   <text x="620.00" y="245.78" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="17" font-style="italic" fill="#1b1f24">R</text>
+
+  </g>
 </svg>

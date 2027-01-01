@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 210" width="540" height="210" role="img" aria-label="Folded directed graph sketched on Page 3">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 403.00 134.00" width="403.00" height="134.00" role="img" aria-label="Folded directed graph sketched on Page 3">
   <defs>
     <!-- Crisp open-chevron / dart arrowheads placed mid-edge or at endpoints -->
     <pattern id="rootHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
@@ -7,6 +7,7 @@
       <line x1="0" y1="0" x2="0" y2="5" stroke="#b59a3e" stroke-width="1.1" stroke-opacity="0.55"/>
     </pattern>
   </defs>
+  <g id="cropped-content" transform="translate(-68.50,-35.50)">
   <path d="M 258.00 75.00 Q 182.50 14.00 107.00 75.00" fill="none" stroke="#1b1f24" stroke-width="2.3" stroke-linecap="round"/>
   <polygon points="175.60,44.50 188.48,49.56 185.49,44.50 188.48,39.44" fill="#1b1f24"/>
   <path d="M 433.00 75.00 Q 357.50 14.00 282.00 75.00" fill="none" stroke="#1b1f24" stroke-width="2.3" stroke-linecap="round"/>
@@ -26,4 +27,6 @@
   <circle cx="270.00" cy="92.00" r="21.00" fill="url(#rootHatch)" stroke="#1b1f24" stroke-width="2.4"/>
   <circle cx="445.00" cy="92.00" r="21.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.3"/>
   <text x="445.00" y="99.14" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="21" font-style="italic" fill="#1b1f24">R</text>
+
+  </g>
 </svg>

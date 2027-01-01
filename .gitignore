@@ -9,4 +9,7 @@ __pycache__/
 *.toc
 *.fls
 *.fdb_latexmk
+*.synctex.gz
+*.swp
+.DS_Store
 svg-inkscape/

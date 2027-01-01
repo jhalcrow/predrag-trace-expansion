@@ -11,15 +11,15 @@ covering the diagrammatic trace expansion of the spatiotemporal stability expone
   - **Section 1:** Faithful transcription of Pages 1–4 of the handwritten notes (including marginal queries).
   - **Section 2:** Resolution of the marginal queries and mathematical verification comparing closed lattice walks on infinite spacetime $\mathbb{Z}^2$ (Brillouin-zone stability exponent $\lambda_c$), the finite $[2\!\times\!1]_0$ torus, and the finite checkerboard $[2\!\times\!1]_1$ torus.
 - **[`index.html`](index.html)** — Browser-rendered view with MathJax and embedded SVG figures, live at **[https://jhalcrow.github.io/predrag-trace-expansion/](https://jhalcrow.github.io/predrag-trace-expansion/)**.
-- **[`generate_svgs.py`](generate_svgs.py)** — Pure-Python script that regenerates all SVG figures cleanly from scratch.
-- **`figs/`** — Standalone publication-quality SVG figures (plus vector PDF counterparts `figs/*.pdf` for zero-dependency LaTeX builds):
-  - [`fig1_vertex.svg`](figs/fig1_vertex.svg) — Page 1: Reaction–diffusion hopping vertex $\mathcal{K} = \frac{a}{2}(\mathsf{r}_1 + \mathsf{r}_1^{-1}) - \mathsf{r}_2$
-  - [`fig2_rooted_tree.svg`](figs/fig2_rooted_tree.svg) — Page 2: Rooted directed ternary walk tree ($3^h$ walks)
-  - [`fig2b_feynman_rules.svg`](figs/fig2b_feynman_rules.svg) — Page 2: Diagrammatic rules for diagonal site vertices and directed links
-  - [`fig3a_folded_sketch.svg`](figs/fig3a_folded_sketch.svg) — Page 3: Folded graph sketch
-  - [`fig3b_one_hop.svg`](figs/fig3b_one_hop.svg) — Page 3: One-hop time-like self-loop
-  - [`fig4_two_hop_walks.svg`](figs/fig4_two_hop_walks.svg) — Page 4: Six two-hop walk diagrams
-  - [`fig5_corrected_walks.svg`](figs/fig5_corrected_walks.svg) — Companion comparison: $\mathbb{Z}^2$ vs. $[2\!\times\!1]_0$ torus vs. $[2\!\times\!1]_1$ checkerboard torus
+- **[`figSrc/inkscape/generate_svgs.py`](figSrc/inkscape/generate_svgs.py)** — Pure-Python script used to generate the initial SVG figures.
+- **`figSrc/inkscape/`** — Standalone publication-quality Inkscape SVG figures (tightly cropped to graphics bounds), paired with vector PDF counterparts in **`figs/`** for zero-dependency LaTeX builds:
+  - [`fig1_vertex.svg`](figSrc/inkscape/fig1_vertex.svg) / [`vertexCML.svg`](figSrc/inkscape/vertexCML.svg) — Page 1: Reaction–diffusion hopping vertex $\mathcal{K} = \frac{a}{2}(\mathsf{r}_1 + \mathsf{r}_1^{-1}) - \mathsf{r}_2$
+  - [`fig2_rooted_tree.svg`](figSrc/inkscape/fig2_rooted_tree.svg) — Page 2: Rooted directed ternary walk tree ($3^h$ walks)
+  - [`fig2b_feynman_rules.svg`](figSrc/inkscape/fig2b_feynman_rules.svg) — Page 2: Diagrammatic rules for diagonal site vertices and directed links
+  - [`fig3a_folded_sketch.svg`](figSrc/inkscape/fig3a_folded_sketch.svg) — Page 3: Folded graph sketch
+  - [`fig3b_one_hop.svg`](figSrc/inkscape/fig3b_one_hop.svg) — Page 3: One-hop time-like self-loop
+  - [`fig4_two_hop_walks.svg`](figSrc/inkscape/fig4_two_hop_walks.svg) — Page 4: Six two-hop walk diagrams
+  - [`fig5_corrected_walks.svg`](figSrc/inkscape/fig5_corrected_walks.svg) — Companion comparison: $\mathbb{Z}^2$ vs. $[2\!\times\!1]_0$ torus vs. $[2\!\times\!1]_1$ checkerboard torus
 
 ## Key Verification Highlights
 

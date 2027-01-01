@@ -143,7 +143,7 @@
       &nbsp;
       <a href="walkabout_trace_expansion.tex" style="color:#1f4e79;font-weight:600;text-decoration:none;border:1px solid #d0d7de;padding:0.25rem 0.7rem;border-radius:6px;background:#f6f8fa;">LaTeX Source (.tex)</a>
       &nbsp;
-      <a href="https://github.com/jhalcrow/predrag-trace-expansion/tree/main/figs" style="color:#1f4e79;font-weight:600;text-decoration:none;border:1px solid #d0d7de;padding:0.25rem 0.7rem;border-radius:6px;background:#f6f8fa;">SVG Figures</a>
+      <a href="https://github.com/jhalcrow/predrag-trace-expansion/tree/main/figSrc/inkscape" style="color:#1f4e79;font-weight:600;text-decoration:none;border:1px solid #d0d7de;padding:0.25rem 0.7rem;border-radius:6px;background:#f6f8fa;">SVG Figures</a>
     </p>
   </header>
 
@@ -165,7 +165,7 @@
   </p>
   <p>For reaction&ndash;diffusion systems, the vertex is:</p>
   <figure>
-    <img src="figs/fig1_vertex.svg" alt="Hopping vertex K" style="max-width:560px;" />
+    <img src="figSrc/inkscape/fig1_vertex.svg" alt="Hopping vertex K" style="max-width:520px;" />
     <figcaption><strong>Figure 1 (Page 1).</strong> The reaction&ndash;diffusion hopping vertex $\Hops = \frac{a}{2}(\shift_1+\shift_1^{-1})-\shift_2$: hop left ($L$), hop right ($R$), and step up in time ($U$, crimson dashed).</figcaption>
   </figure>
 
@@ -176,12 +176,12 @@
     with $\#\text{walks} = 3^h$:
   </p>
   <figure>
-    <img src="figs/fig2_rooted_tree.svg" alt="Rooted directed ternary walk tree" />
+    <img src="figSrc/inkscape/fig2_rooted_tree.svg" alt="Rooted directed ternary walk tree" />
     <figcaption><strong>Figure 2 (Page 2).</strong> Rooted directed ternary tree generating all $3^h$ lattice walks. Left branches show reversed arrows ($\shift_1^{-1}$), middle crimson dashed branches show $-\shift_2$, right branches show $\shift_1$.</figcaption>
   </figure>
   <p>Here vertices are (in general) diagonal matrix blocks, but here just real numbers, and links are hops:</p>
   <figure>
-    <img src="figs/fig2b_feynman_rules.svg" alt="Diagrammatic rules for vertices and links" style="max-width:660px;" />
+    <img src="figSrc/inkscape/fig2b_feynman_rules.svg" alt="Diagrammatic rules for vertices and links" style="max-width:660px;" />
     <figcaption><strong>Figure 3 (Page 2 bottom).</strong> Diagrammatic rules: site vertices ($\diag_{00}^{-1}$, $\diag_{-1,1}^{-1}$, &hellip;) and hopping links ($\frac{a}{2}\shift_1$, $-\shift_2$).</figcaption>
   </figure>
 
@@ -190,13 +190,13 @@
     Steady state&mdash;all fields the same constant value&mdash;is too simple to illustrate $\Tr(\Diag^{-1}\Hops)^\ell$ as a sum over rooted walks over a primitive cell $\Bcell{A}$, so let's do Bravais lattice $\lattice_{\Bcell{A}} = \BravCell{2}{1}{0}$ ($L=2, T=1, S=0$) and identify lattice sites $\bmod\,L, \bmod\,T$. That ties the tree branches into closed walks (see <em>ChaosBook</em>) of 1 or 2 hops:
   </p>
   <figure>
-    <img src="figs/fig3a_folded_sketch.svg" alt="Page 3 folded graph sketch" style="max-width:500px;" />
+    <img src="figSrc/inkscape/fig3a_folded_sketch.svg" alt="Page 3 folded graph sketch" style="max-width:440px;" />
     <figcaption><strong>Figure 4 (Page 3).</strong> Handwritten folded graph sketch tying branches back to $00$ (see Section 2 &amp; Figure 6 for the exact folded graphs on $\mathbb{Z}^2$, $\BravCell{2}{1}{0}$, and $\BravCell{2}{1}{1}$).</figcaption>
   </figure>
   <p>There is one, time-like, walk:</p>
   <div class="inline-eq">
     <span>$\Tr(\Diag^{-1}\Hops) =$</span>
-    <img src="figs/fig3b_one_hop.svg" alt="One-hop time-like self-loop" style="height:64px;" />
+    <img src="figSrc/inkscape/fig3b_one_hop.svg" alt="One-hop time-like self-loop" style="height:56px;" />
     <span>$= -\diag_{00}$</span>
     <span class="margin-note">(intended: $-\diag_{00}^{-1}$; see Sect. 2)</span>
   </div>
@@ -204,7 +204,7 @@
   <h3>Page 4: Two-hop walks (as sketched in the caf&eacute; notes)</h3>
   <p>There are 6 two-hop walks sketched on Page 4:</p>
   <figure>
-    <img src="figs/fig4_two_hop_walks.svg" alt="Page 4 six two-hop diagrams" style="max-width:620px;" />
+    <img src="figSrc/inkscape/fig4_two_hop_walks.svg" alt="Page 4 six two-hop diagrams" style="max-width:600px;" />
     <figcaption><strong>Figure 5 (Page 4).</strong> Six two-hop walk diagrams as sketched in the caf&eacute; notes.</figcaption>
   </figure>
   <p>
@@ -258,7 +258,7 @@
   </table>
 
   <figure>
-    <img src="figs/fig5_corrected_walks.svg" alt="Comparison of infinite Z^2, [2x1]_0 torus, and [2x1]_1 checkerboard torus" />
+    <img src="figSrc/inkscape/fig5_corrected_walks.svg" alt="Comparison of infinite Z^2, [2x1]_0 torus, and [2x1]_1 checkerboard torus" />
     <figcaption><strong>Figure 6 (Companion verification).</strong> Side-by-side comparison of closed lattice walks on (a) infinite spacetime $\mathbb{Z}^2$ (true Brillouin-zone stability exponent $\Lyap_c$), (b) the finite $\BravCell{2}{1}{0}$ torus ($\mathbf{k}=0$, $S=0$), and (c) the finite checkerboard $\BravCell{2}{1}{1}$ torus ($\mathbf{k}=0$, $S=1$).</figcaption>
   </figure>
 </article>

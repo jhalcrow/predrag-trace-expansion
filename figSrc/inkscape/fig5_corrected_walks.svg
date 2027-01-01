@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 445" width="960" height="445" role="img" aria-label="Comparison of closed lattice walks on infinite Z^2, finite [2x1]_0 torus, and finite [2x1]_1 checkerboard torus">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 938.00 422.00" width="938.00" height="422.00" role="img" aria-label="Comparison of closed lattice walks on infinite Z^2, finite [2x1]_0 torus, and finite [2x1]_1 checkerboard torus">
   <defs>
     <!-- Crisp open-chevron / dart arrowheads placed mid-edge or at endpoints -->
     <pattern id="rootHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
@@ -7,6 +7,7 @@
       <line x1="0" y1="0" x2="0" y2="5" stroke="#b59a3e" stroke-width="1.1" stroke-opacity="0.55"/>
     </pattern>
   </defs>
+  <g id="cropped-content" transform="translate(-11.00,-11.00)">
   <rect x="16" y="16" width="300" height="412" rx="10" fill="#fafbfc" stroke="#d0d7de" stroke-width="1.4"/>
   <text x="166.0" y="44" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="14.5" fill="#1b1f24">(a) Infinite spacetime Z²</text>
   <text x="166.0" y="63" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-style="italic" font-size="13.5" fill="#57606a">Brillouin-zone trace for λ (S = 0 or 1)</text>
@@ -102,4 +103,6 @@
   <text x="794" y="352" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="13.8" fill="#1b1f24"><tspan font-style="italic">&#x2113;</tspan> = 2:&#x2002;all 9 &#x00d7; 2 = 18 walks close</text>
   <text x="794" y="384" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="14.5" font-weight="700" fill="#1b1f24">Tr = 2(<tspan font-style="italic">a</tspan> &#x2212; 1)<tspan dy="-6" font-size="10">2</tspan><tspan dy="6">/&#x2009;(</tspan><tspan font-style="italic">d</tspan><tspan dy="4" font-size="10">00</tspan><tspan dy="-4" font-style="italic">d</tspan><tspan dy="4" font-size="10">10</tspan><tspan dy="-4">)</tspan></text>
   <text x="794" y="408" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-style="italic" font-size="12.5" fill="#57606a">Here UL, LU, UR, RU do close!</text>
+
+  </g>
 </svg>

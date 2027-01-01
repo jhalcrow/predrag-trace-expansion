@@ -1,7 +1,8 @@
 % !TEX program = lualatex
 % =============================================================================
-% Walkabout on a Square Lattice: Trace Expansion of the Spatiotemporal
-% Stability Exponent for Reaction-Diffusion Coupled Map Lattices
+% walkabout_trace_expansion.tex, created by J Halcrow' Robotic master
+% Walkabout on a Square Lattice: Trace Expansion of the {\spt}
+% {\stabexp} for Reaction-Diffusion Coupled Map Lattices
 %
 % Typeset from Predrag Cvitanovic's handwritten notes (2026-12-30),
 % https://chaosbook.blogspot.com/2026/12/oh-lord-wont-you-buy-me-robot-of-my-own.html
@@ -19,7 +20,7 @@
 % arara: pdflatex : { synctex: yes }
 
 % To be incorporated into  arXiv:2612.43561v2
-% Title:  {A spatiotemporal theory of coupled map lattices}
+% Title:  {A {\spt} theory of coupled map lattices}
 % Authors:  Domenico Lippolis, Brendon Choi and Predrag Cvitanovi{\'c}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -27,7 +28,7 @@
 \newif\ifsubmission\submissionfalse     %% internal     %%
 \newif\ifblog\blogfalse %% section shared with blogCats %%
 % Toggle between draft, submission, and public versions
-%  \boyscoutfalse                         % for webpages, arXiv; search for 'arXiv'
+% \boyscoutfalse                         % for webpages %arXiv; search for 'arXiv'
 %  \submissiontrue                        % for the journal, while editing
 %  \boyscoutfalse\submissiontrue          % for the journal
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -75,49 +76,66 @@
 \definecolor{noteBorder}{HTML}{D0D7DE}
 
 
-\title{\textbf{Walkabout on a Square Lattice}\\[4pt]
-\large Trace expansion of the {\spt} {\stabexp}}
+\title{Trace formula for the {\spt} {\stabexp}}
 	%for Reaction--Diffusion Coupled Map Lattices}
 \author{Predrag Cvitanovi\'c, Jonathan Hallcrow and  {\RM}}
 	% \\[2pt]
 	% \small Handwritten caf\'e notes (2026-12-30), typeset with SVG figures and companion verification}
-\date{December 31, 2026}
+\date{\today} % {December 31, 2026}
 
 \begin{document}
 \maketitle
 
-\begin{quote}
-	\noindent
-\textit{Context:} These notes work out the diagrammatic trace (loop) expansion of the
-spatiotemporal stability exponent, Eq.~(10) of Lippolis, Choi, and Cvitanovi\'c\rf{LiChCv26}
-(\href{https://arxiv.org/abs/2612.43561}{\texttt{arXiv:2612.43561}}, Sect.~II,
+    \begin{abstract}
+% \textit{Context:} 
+This note works out the diagrammatic trace (loop) expansion of the
+{\spt} {\stabexp} \eqref{loopExpand} 
+(Eq.~(10) of Lippolis, Choi \& Cvitanovi\'c\rf{LiChCv26},
+\arXiv{2612.43561v1}, Sect.~II,
 \emph{Deterministic Field Theory}),
-\begin{equation}
-  \Lyap - \Lyap_0
-  \;=\; \frac{1}{\vol_{\Bcell{A}}}\Big(\ln|\Det\jMorb| - \ln|\Det\Diag|\Big)
-  \;=\; -\frac{1}{\vol_{\Bcell{A}}} \sum_{\ell \ge 1} \frac{1}{\ell}\,
-        \Tr\!\big(\Diag^{-1}\Hops\big)^\ell \,,
-  \label{eq:loopExpand}
-\end{equation}
+\beq
+	\Lyap - \Lyap_0
+	\;=\; \frac{1}{\vol_{\Bcell{A}}}\Big(\ln|\Det\jMorb| - \ln|\Det\Diag|\Big)
+	\;=\; -\frac{1}{\vol_{\Bcell{A}}} \sum_{\ell \ge 1} \frac{1}{\ell}\,
+	\Tr\!\big(\Diag^{-1}\Hops\big)^\ell \,,
+	 \tag{\ref{loopExpand}} %\RM's \label{eq:loopExpand}
+\eeq
 for the reaction--diffusion coupled map lattice orbit Jacobian operator
 $\jMorb = \Diag - \Hops$, with local diagonal stretching factors
 $\Diag_{z'z} = \diag_z\,\delta_{z'z}$, $\diag_{n\zeit} = -(1-a)f'(\ssp_{n\zeit})$,
 and off-diagonal hopping operator
 \begin{equation}
-  \Hops \;=\; \frac{a}{2}\big(\shift_1 + \shift_1^{-1}\big) - \shift_2 \,.
-  \label{eq:hoppingOp}
+	\Hops \;=\; \frac{a}{2}\big(\shift_1 + \shift_1^{-1}\big) - \shift_2 \,.
+	\label{eq:hoppingOp}
 \end{equation}
+	\end{abstract}
 
-\end{quote}
+    \ifboyscout\color{blue}
 \refSect{sec:RM} is a running dialog with our  {\RM}.
-\refSect{sec:transcription} was initially a faithful \LaTeX\ transcription of Pages~1--4 of 
-Predrag's
-handwritten notes (including marginal queries in red), edited since.
+	\fi\color{black}
+\refSect{sec:dft}~{\em Chaotic {field theory}} are relevant clippings from 
+\refref{LiChCv26}, nothing new here.
+\refSect{sec:walkabout} 
+    \ifboyscout\color{blue}
+was initially Sect.~{\em Transcription of Predrag's 2026-12-30 notes}
+a faithful \LaTeX\ transcription of Pages~1--4 of 
+Predrag's Ash Coffee, 
+% handwritten notes (including marginal queries in red)
+edited since. 
+Now it is 
+a presentation of the trace formula for the {\stabexp} of a {\lst}.
+	\else\color{black}
+is an example of a loop expansion of the trace formula for a  {\lst} {\stabexp}.
+	\fi\color{black}
+    \ifboyscout\color{blue}
 \refSect{sec:verification} answers the marginal queries, verifies the combinatorics
 and algebra, and reconciles the trace expansion on the infinite spacetime lattice
 $\integers^2$ against the finite-torus ($\mathbf{k}=0$) calculation and the exact
-Brillouin-zone integral of  \arXiv{2612.43561}.
+Brillouin-zone integral of \refref{LiChCv26}.
+%\arXiv{2612.43561}.
+	\fi\color{black}
 
+    \ifboyscout\color{blue}
 % =============================================================================
 \section{Chit-chat with our {\RM}}
 \label{sec:RM}
@@ -157,16 +175,21 @@ Getting it done first (we did not do it for 1+1{D} {\KS}: I did not dare tell Ma
 and in 1+3{D} would be sweet. You could tell corporate that Google is now 
 killing engineering / physics.
 
+\JHpost{2026-03-17} { 
+	{\color{black}A comment, with a sample} \JHedit{edit}. 
+	{\color{black}To turn off comments, uncomment}
+	\textbackslash{}boyscoutfalse 	{\color{black}line at the top of the file}.
+}
+
 	\item[2026-12-30 Predrag to Jonathan]
 Is the thing you got going with  our {\RM} a strictly monogamous affair, or
 you can include collaborators in live prompting?
 
 	\item[2026-12-30 Predrag to Jonathan]
 Can you add to this GitHub \\
-"Brandon H Choi" <fnsnad@gmail.com>\\
-Domenico Lippolis <domenicuzzo@gmail.com>
+Brandon H Choi fnsnad@gmail.com\\
+Domenico Lippolis domenicuzzo@gmail.com
 ?
-
 
 	\item[2026-12-30 Predrag to our  {\RM}]
 How do I cite correctly your contributions to the project in the next version,
@@ -233,36 +256,237 @@ Regenerate all their figs/*.pdf.
 \PCpost{2026-12-30}{Your faithful servant rest his case.}
 \end{description}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\else\color{black}
+% Some public blah blah
+\fi\color{black}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 
 % =============================================================================
-\section{Transcription of Predrag's 2026-12-30 notes}
-\label{sec:transcription}
+\section{\Dft} %{Chaotic {field theory}}
+\label{sec:dft} 
+% =============================================================================
+
+Let $\Xx_c=\{\ssp_{z}\}$ be a field $\ssp_{z}$ configuration that on every lattice  site $z$ satisfies
+%(for a glossary, see \refappe{sec:latDFT})
+\beq
+F[\Xx_c]_z=0
+\,,
+\label{defEq}
+\eeq
+%for example, the reaction-diffusion system \refeq{rectDifflatt} studied in this paper.
+The {\dft} $\big(\pS_{det},F\big)$ is given by system's {\ELe} $F_z$, 
+and its deterministic {\statesp} 
+\beq
+\pS_{det}=\{\Xx_c\}
+\,,
+\label{dft}
+\eeq
+the set of all solutions of {\ELe} $F$.
+{\Dft}'s probability density is a Dirac `porcupine', %,
+\beq
+p[\Xx]\,=\, \frac{1}{Z}\,\delta(F[\Xx]) 
+\,, 
+\ee{DiracDeltaExp} 
+non-vanishing only if a {\fconf} is a  solution $\Xx\in\pS_{det}$, 
+where  $Z$ is the  {\detSum} 
+%\eqref{detSumAppe} 
+normalization factor.
+
+The probability ${1}/{\left|\Det\jMorb_{c}\right|}$ 
+%\eqref{detWeight} 
+of state $\Xx_c$ 
+is given by the integral over the Dirac delta density \eqref{DiracDeltaExp},
+where the {\Hilldet}
+\( %beq 
+\Det\jMorb_{c}
+% \,, 
+\) %was ee{Hilldet}
+is the determinant of the {\jacobianOp}
+\beq 
+(\jMorb_c)_{z'z} = \frac{\delta F[\Xx_c]_{z}}{\delta \ssp_{z'}}
+\,.
+\ee{jacOrb} 
+%(for the reaction-diffusion example, see \refeq{jacobOp}).
+
+[...] the 
+per-lattice site, {\spt} \emph{\stabexp} of the state $\Xx_c$,
+%  \eqref{lnDetStabExpApp} 
+\beq
+{\Lyap}_c \,=\, \frac{1}{{\vol_{c}}} \ln |\Det\jMorb_c|
+\,,
+\ee{lstStabExp} % {manipulando0} in blogCats
+where ${\vol_{c}}$ is the 
+{lattice volume  over which the solution $\Xx_c$ is computed.}
+Predictions of a {\dft} are then encapsulated in its {\detSum}
+\beq
+Z \,=\, \sum_c \,t_c
+\,,
+\ee{detSumIntro}
+{as a sum over weights $t_c=t_c(\Xx_c)$,  
+%\eqref{lstWeight1},} 
+\beq                                                                                         
+t_c \,\propto\, {e}^{-{\vol_{c}}{\Lyap}_{c}}
+\,.
+\ee{lstWeight}
+of individual {\lsts}.
+
+[...]
+spacetime discretized systems whose {\ELe}  
+% \eqref{defEqSep}
+are separable into a local nonlinearity and non-local `lattice hops' parts,
+with  {\jacobianOps}  
+% \eqref{jacOrb} 
+of form
+\bea
+\jMorb &=&  % was \jMorb[\Xx]
+{\Diag}- {\Hops} 
+\label{jacOrbD-K}\\
+&~~& {\Diag}_{{z}{z}'} \,=\,  \diag(\ssp_c)_z\delta_{{z}{z}'}
+\,,\;\;
+{\Hops}_{{z}{z}'} = \Hops[\shift_1,\shift_2,\cdots]_{{z}{z}'}
+\,,
+\nnu
+\eea
+where $\shift_j$ {\shiftOp} 
+% \eqref{shiftOp2d}
+translates the {\fconf} by a lattice spacing in the $j$th direction, and 
+$\diag_z$ is the local, field configuration $\Xx_c$ dependent 
+stretching factor\rf{LC21,CL18} at lattice site $z$.
+
+When the local `potential energy' lattice-site term  {\Diag} dominates, one can treat 
+the `kinetic energy' coupling  to neighbors terms in {\Hops} as a  perturbation,
+\beq
+{{\jMorb}}%_{p} 
+=  \Diag(\id -\Diag^{-1}\Hops{}) %_p)
+\,.
+\ee{BotherMe}
+The $\ln\Det=\Tr\ln$ identity then expresses the {\stabexp}
+%\refeq{lstStabExp}
+as a loop expansion
+\bea
+{\Lyap}-{\Lyap}_{0} 
+&=&
+\frac{1}{\vol_{\Bcell{A}}} \Big( \ln |\Det\jMorb| - \ln |\Det\Diag|\Big) 
+\continue
+&=&
+- \sum_{\ell\geq1} \frac{1}{\ell}  \Tr \big( {\Diag}^{-1}\Hops{} \big)^\ell
+\,.
+\label{loopExpand}
+\eea
+With the `hops' term $\Hops$ in \refeq{loopExpand} set to zero, 
+single lattice site stretching factors maximize the {\stabexp}.
+[...]
+%For example, in two spacetime dimensions
+%\beq
+%\Lyap_0 = \frac{1}{\vol_\Bcell{A}}\ln|\diag_{00}\,\diag_{01}\cdots\diag_{\speriod{}\period{}}|
+%\,.
+%\ee{antiIntStab}
+Coupling to neighbors
+makes the system less unstable, and leads to rich patterns of bifurcations 
+that are the focus of this paper.
+
+[...]
+In the  `local nonlinearity' minus `lattice hops'  regrouping \eqref{jacOrbD-K}, 
+the {\jacobianOp}  $\jMorb={\Diag}-{\Hops}$ has
+the local nonlinear stretching factors
+${\Diag}_{{z}'{z}} \,=\,  \diag_{z}\, \delta_{z'z}$ on the diagonal, 
+and the non-local, off-diagonal hopping operator 
+\beq
+\diag_{n\zeit} = - (1-a)f{'}(\ssp_{n\zeit})
+\,,\quad
+\Hops{} = a\,\frac{1}{2} (\shift_{1} + \shift_{1}^{-1}) -  \shift_{2}
+\,.
+\label{jMorbMixOrd1}
+\eeq
+In the index notation,
+\bea                  
+(\jMorb_c)_{z'z}  &=& \diag(\ssp_c)_{n\zeit}\, \delta_{nn'}\delta_{\zeit\zeit'} 
+\label{jacobOp}\\                                                               
+&-&  a\,\frac{1}{2}(\delta_{n+1,n'}+\delta_{n-1,n'})\,\delta_{\zeit\zeit'}     
++ \delta_{nn'}\delta_{\zeit+1,\zeit'}
+\,.
+\nnu
+\eea
+
+The  $\big( {\Diag}^{-1}\Hops{} \big)^\ell$ term in  
+the {\stabexp} loop expansion \eqref{loopExpand}
+is given by all lattice walks generated by sequences of 
+$\shift_{1}$,
+$\shift_{1}^{-1}$,
+and 
+$\shift_{2}$
+of total number of hops $\ell$,
+with a lattice site $z$ visited by a given walk contributing a weight $\diag_z^{-1}$.%
+\rf{FieldThe}        % Predrag's 1983 {\em Field Theory} 
+The trace restricts the contributions to closed walks, and its cyclic symmetry
+contributes the per-unit-volume factor $\vol_c$ to \refeq{loopExpand}.
+
+% =============================================================================
+\subsection{Tiling the spacetime with {\lsts}}
+\label{sec:tiling}
+% =============================================================================
+
+[...]
+
+restricted to a {\pcell}, \eqref{loopExpand} reduces to
+ \beq %\RM equation
+\frac{1}{\vol_{\Bcell{A}}}\,\Tr_{\!\Bcell{A}}\!\big(\Diag^{-1}\Hops\big)^\ell
+\;=\; \frac{1}{\vol_{\Bcell{A}}} \sum_{z\in \Bcell{A}}
+\big[(\Diag^{-1}\Hops)^\ell\big]_{zz} 
+\,.
+\ee{loopExpPcell}
+
+% =============================================================================
+\subsection{Walkabout on a square lattice}
+\label{sec:walkabout}  
+% was \section{Transcription of Predrag's 2026-12-30 notes} \label{sec:transcription}
 % =============================================================================
 
 %\subsection*{Page 1: Walkabout on a square lattice}
 
-\begin{quote}
-\small\emph{Note (top right):} For now, include quadratic terms into the diagonal part;
-will replace by lattice propagators later.
-\end{quote}
+	\PC{2026-12-30}{
+For now, include quadratic terms into the diagonal part;
+will incorporate into the lattice propagators later.
+	}
+%
+This section, written in collaboration with Jonathan Halcrow, and his {\RM},
+is based on 
+Wonderings of drunken snail, Field Theory Chapter XXX,
+ChaosBook Appendix XXX,
+and 
+ChaosBook Chapter Walkabout. 
+For related descriptions of deterministic diffusion, see
+Cvitanovi\'c,  Gaspard \& Schreiber\rf{CGS92}, \arXiv{chao-dyn/9312003},
+Cvitanovi\'c, Eckmann \& Gaspard\rf{LorentzDiff}, \arXiv{chao-dyn/9312003},
+Artuso \& Cvitanovi{\'c}\rf{CBdiffusion} (\HREF{https://chaosbook.org/chapters/ChaosBook.pdf\#chapter.24}{link here}),
+and
+Artuso \& Cvitanovi{\'c}\rf{CBappendDiff} (\HREF{https://chaosbook.org/chapters/ChaosBook.pdf\#appendix.X}{link here}),
 
-A walk can start at any lattice site $z = n\zeit$. By translation invariance,
-they are all equivalent \PCmargin{? \sout{surely wrong} $\to$ within a primitive cell},
+
+
+
+A walk starts at any lattice site $z = n\zeit$ within a primitive cell,
 so in $\Tr\,\Diag^{-1}\Hops$, replace them by a rooted tree:
-\begin{equation}
+\beq
   \underbrace{V_{\Bcell{A}}}_{\text{volume of }\Bcell{A}}\;
   \underbrace{\diag_{00}}_{\text{start all walks at } z=00} \,.
-  \label{eq:p1-root}
-\end{equation}
+\ee{eq:p1-root}
 \textit{(Note: in the operator expansion $\Tr(\Diag^{-1}\Hops)^\ell$, each site contributes
 $\diag_z^{-1}$, as restored on Page~2; see also Sect.~\ref{sec:verification} regarding
 summing over all $\vol_{\Bcell{A}}$ distinct sites within $\Bcell{A}$.)}
 
-For reaction--diffusion systems, the hopping vertex is
+For reaction--diffusion systems, the hopping vertex \refeq{jMorbMixOrd1} is
+\beq
+\Hops  \,= \, \frac{a}{2} (\shift_{1} + \shift_{1}^{-1}) -  \shift_{2}
+\,.
+\label{jMorbMixOrd2}
+\eeq
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.64\textwidth]{figs/fig1_vertex.pdf}
-  \caption{The reaction--diffusion hopping vertex $\Hops = \frac{a}{2}(\shift_1+\shift_1^{-1})-\shift_2$,
+  \caption{The reaction--diffusion hopping vertex \refeq{jMorbMixOrd2},
   showing spatial hops left ($L$) and right ($R$), and the unidirectional forward step up in time ($U$, dashed red).}
   \label{fig:vertex}
 \end{figure}
@@ -299,7 +523,7 @@ are just real numbers, and links are lattice hops (Fig.~\ref{fig:feynman}):
 % -----------------------------------------------------------------------------
 %\subsection*{Page 3: Folding onto the $\BravCell{2}{1}{0}$ Bravais lattice}
 
-A steady state---all fields having the same constant value---is too simple to illustrate
+A {steady}---all fields having the same constant value---is too simple to illustrate
 $\Tr(\Diag^{-1}\Hops)^\ell$ as a sum over rooted walks over a primitive cell $\Bcell{A}$,
 so consider the Bravais lattice
 \begin{equation}
@@ -365,6 +589,19 @@ Reducing site indices modulo $L=2$, $T=1$ ($\diag_{-1,0}=\diag_{10}=\diag_{-1,1}
 \end{align}
 
 % =============================================================================
+\section{Stability of a {\spt}  {\lst}}
+\label{sec:orbJacob}
+% =============================================================================
+
+Deterministic solutions
+\(\Xx_c =\{\ssp_{00},\ssp_{01},\cdots,\ssp_{\speriod{}\period{}}\}\), 
+\refeq{defEq}, are zeros $F[\Xx_c]_z=0$ of 
+the set of $\vol_\Bcell{A}=\speriod{}\period{}$ equations,
+one per each {\pcell} lattice site $z$.
+
+[...]
+
+% =============================================================================
 \section{Companion Verification \& Answers to Marginal Queries}
 \label{sec:verification}
 % =============================================================================
@@ -377,20 +614,15 @@ step $-\shift_2$.
 \subsection{Resolution of the Page 1--2 marginal queries}
 \begin{enumerate}
   \item \textbf{Summing over the primitive cell (\emph{``within a primitive cell''} / \emph{``not sure about this $\diag_{00}$ root''}):}
-  Your red-ink instinct on Page~1 was spot on! A periodic state $\Xx_c$ on Bravais lattice
+  Your red-ink instinct on Page~1 \PCedit{re. \refeq{loopExpand}} was spot on! A periodic state $\Xx_c$ on Bravais lattice
   $\lattice_{\Bcell{A}}$ is invariant under lattice translations $\mathbf{r} \in \lattice_{\Bcell{A}}$,
   \emph{not} under translations between distinct sites inside $\Bcell{A}$ (for $\BravCell{2}{1}{0}$,
-  $\diag_{00} \neq \diag_{10}$). Therefore, in the per-site trace expansion~\eqref{eq:loopExpand},
+  $\diag_{00} \neq \diag_{10}$). 
+  Therefore, in the per-site trace expansion~\eqref{eq:loopExpand},
   one does \emph{not} multiply a single root $\diag_{00}^{-1}$ by $\vol_{\Bcell{A}}$; instead,
   one \textbf{sums over all $\vol_{\Bcell{A}} = LT$ distinct root sites $z_0 \in \Bcell{A}$}
-  and divides by $\vol_{\Bcell{A}}$:
-  \begin{equation}
-    \frac{1}{\vol_{\Bcell{A}}}\,\Tr_{\Bcell{A}}\!\big(\Diag^{-1}\Hops\big)^\ell
-    \;=\; \frac{1}{\vol_{\Bcell{A}}} \sum_{z\in \Bcell{A}}
-          \big[(\Diag^{-1}\Hops)^\ell\big]_{zz} 
-  \,.
-  \end{equation}
-  \textit{(Side note on  \arXiv{2612.43561}: Eq.~(10) drops the explicit $1/\vol_{\Bcell{A}}$
+  and divides by $\vol_{\Bcell{A}}$ in \refeq{loopExpPcell}.
+  \\ \textit{(Side note on  \arXiv{2612.43561}: Eq.~(10) drops the explicit $1/\vol_{\Bcell{A}}$
   factor on the final trace-sum line, though the text on p.~3 notes the per-unit-volume normalization.)}
 
   \item \textbf{Inverse site weights:}
@@ -404,7 +636,7 @@ step $-\shift_2$.
 The single most important distinction is between:
 \begin{itemize}
   \item \textbf{Infinite spacetime $\integers^2$} (integrating over the first Brillouin zone $\mathcal{B}$;
-  see Eq.~(20) of  \arXiv{2612.43561}), which yields the true spatiotemporal stability exponent $\Lyap_c$; and
+  see Eq.~(20) of  \arXiv{2612.43561}), which yields the true {\spt} {\stabexp} $\Lyap_c$; and
   \item \textbf{Finite torus $\integers^2 / \lattice_{\Bcell{A}}$} (identifying sites $\mod L, \mod T$,
   i.e.\ restricting perturbations to the $\mathbf{k}=0$ periodic subspace), which yields the periodic
   orbit Jacobian $\frac{1}{\vol_{\Bcell{A}}}\ln|\Det\jMorb_{\Bcell{A}}| \neq \Lyap_c$.

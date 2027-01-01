@@ -151,6 +151,35 @@
     \field{year}{2025}
   \endentry
 
+  \entry{FieldThe}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=CP}{%
+         family={Cvitanovi{\'c}},
+         familyi={C\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Nordita}%
+    }
+    \strng{namehash}{CP1}
+    \strng{fullhash}{CP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{note}{Notes prepared by E. Gyldenkerne}
+    \field{title}{{Field Theory}}
+    \verb{url}
+    \verb https://ChaosBook.org/FieldTheory
+    \endverb
+    \list{location}{1}{%
+      {Copenhagen}%
+    }
+    \field{year}{1983}
+  \endentry
+
   \entry{LorentzDiff}{article}{}{}
     \name{author}{3}{}{%
       {{hash=CP}{%
@@ -225,6 +254,68 @@
     \field{volume}{2}
     \field{journaltitle}{Chaos}
     \field{year}{1992}
+  \endentry
+
+  \entry{CL18}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=CP}{%
+         family={Cvitanovi{\'c}},
+         familyi={C\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=LH}{%
+         family={Liang},
+         familyi={L\bibinitperiod},
+         given={H.},
+         giveni={H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CPLH1}
+    \strng{fullhash}{CPLH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \verb{doi}
+    \verb 10.1063/5.0273642
+    \endverb
+    \field{pages}{023130}
+    \field{title}{A chaotic lattice field theory in two dimensions}
+    \field{volume}{36}
+    \field{journaltitle}{Chaos}
+    \field{year}{2026}
+  \endentry
+
+  \entry{LC21}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=LH}{%
+         family={Liang},
+         familyi={L\bibinitperiod},
+         given={H.},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=CP}{%
+         family={Cvitanovi{\'c}},
+         familyi={C\bibinitperiod},
+         given={P.},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LHCP1}
+    \strng{fullhash}{LHCP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \verb{doi}
+    \verb 10.1088/1751-8121/ac76f8
+    \endverb
+    \field{pages}{304002}
+    \field{title}{A chaotic lattice field theory in one dimension}
+    \field{volume}{55}
+    \field{journaltitle}{J. Phys. A}
+    \field{year}{2022}
   \endentry
 
   \entry{LiChCv26}{misc}{}{}

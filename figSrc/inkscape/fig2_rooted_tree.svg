@@ -1,134 +1,998 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 475" width="880" height="475" role="img" aria-label="Rooted directed ternary tree generating all 3^h lattice walks">
-  <defs>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 880 475"
+   width="880"
+   height="475"
+   role="img"
+   aria-label="Rooted directed ternary tree generating all 3^h lattice walks"
+   version="1.1"
+   id="svg73"
+   sodipodi:docname="fig2_rooted_tree.svg"
+   inkscape:version="1.4.2 (ebf0e940, 2025-05-08)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview73"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.94545455"
+     inkscape:cx="440"
+     inkscape:cy="237.45192"
+     inkscape:window-width="1464"
+     inkscape:window-height="1186"
+     inkscape:window-x="1439"
+     inkscape:window-y="31"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg73" />
+  <defs
+     id="defs1">
     <!-- Crisp open-chevron / dart arrowheads placed mid-edge or at endpoints -->
-    <pattern id="rootHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
-      <rect width="5" height="5" fill="#dfc774"/>
-      <line x1="0" y1="0" x2="0" y2="5" stroke="#b59a3e" stroke-width="1.1" stroke-opacity="0.55"/>
+    <pattern
+       id="rootHatch"
+       width="5"
+       height="5"
+       patternUnits="userSpaceOnUse"
+       patternTransform="rotate(28)">
+      <rect
+         width="5"
+         height="5"
+         fill="#dfc774"
+         id="rect1" />
+      <line
+         x1="0"
+         y1="0"
+         x2="0"
+         y2="5"
+         stroke="#b59a3e"
+         stroke-width="1.1"
+         stroke-opacity="0.55"
+         id="line1" />
     </pattern>
   </defs>
-  <text x="150" y="54" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="16" font-style="italic" fill="#57606a">(root at <tspan font-style="italic">z</tspan> = 00; sum over <tspan font-style="italic">z</tspan>&#x2080; &#x2208; &#x1D538;)</text>
-  <path d="M 505 48 C 488 42, 474 62, 456 58" fill="none" stroke="#1b1f24" stroke-width="1.6"/>
-  <polygon points="449.01,56.94 457.55,62.58 456.16,58.46 459.10,55.26" fill="#1b1f24"/>
-  <text x="515" y="54" text-anchor="start" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="21" fill="#1b1f24"><tspan font-style="italic">d</tspan><tspan dy="6" dx="1" font-size="13">00</tspan><tspan dy="-15" dx="-12" font-size="13">&#x2212;1</tspan></text>
-  <text x="745" y="54" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="21" fill="#1b1f24"># walks = 3<tspan dy="-8" font-size="14" font-style="italic">h</tspan></text>
-  <text x="838" y="75" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="19" fill="#57606a">1</text>
-  <text x="838" y="189" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="20" fill="#1b1f24">3</text>
-  <text x="838" y="329" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="20" fill="#1b1f24">9</text>
-  <circle cx="838" cy="365" r="2.2" fill="#1b1f24"/>
-  <circle cx="838" cy="381" r="2.2" fill="#1b1f24"/>
-  <circle cx="838" cy="397" r="2.2" fill="#1b1f24"/>
-  <line x1="406.68" y1="76.03" x2="183.32" y2="173.97" stroke="#1b1f24" stroke-width="2.2" stroke-linecap="round"/>
-  <polygon points="305.79,120.27 291.96,120.81 296.73,124.24 296.02,130.08" fill="#1b1f24"/>
-  <line x1="425.00" y1="88.00" x2="425.00" y2="162.00" stroke="#c62828" stroke-width="2.2" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
-  <polygon points="425.00,133.38 430.06,120.50 425.00,123.49 419.94,120.50" fill="#c62828"/>
-  <line x1="443.32" y1="76.03" x2="666.68" y2="173.97" stroke="#1b1f24" stroke-width="2.2" stroke-linecap="round"/>
-  <polygon points="565.79,129.73 556.02,119.92 556.73,125.76 551.96,129.19" fill="#1b1f24"/>
-  <line x1="154.89" y1="199.26" x2="93.61" y2="303.88" stroke="#1b1f24" stroke-width="2.0" stroke-linecap="round"/>
-  <polygon points="128.66,244.04 118.73,251.85 124.10,251.83 126.71,256.52" fill="#1b1f24"/>
-  <line x1="76.17" y1="341.86" x2="61.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="69.39,361.60 63.15,368.93 67.15,368.10 69.80,371.22" fill="#1b1f24"/>
-  <line x1="83.00" y1="341.00" x2="83.00" y2="390.00" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
-  <polygon points="83.00,374.22 86.52,365.26 83.00,367.34 79.48,365.26" fill="#c62828"/>
-  <line x1="89.83" y1="341.86" x2="105.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="99.73,370.68 100.15,361.06 97.50,364.17 93.49,363.35" fill="#1b1f24"/>
-  <line x1="165.00" y1="202.00" x2="165.00" y2="303.00" stroke="#c62828" stroke-width="2.0" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
-  <polygon points="165.00,260.82 169.62,249.06 165.00,251.79 160.38,249.06" fill="#c62828"/>
-  <line x1="158.17" y1="341.86" x2="143.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="151.39,361.60 145.15,368.93 149.15,368.10 151.80,371.22" fill="#1b1f24"/>
-  <line x1="165.00" y1="341.00" x2="165.00" y2="390.00" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
-  <polygon points="165.00,374.22 168.52,365.26 165.00,367.34 161.48,365.26" fill="#c62828"/>
-  <line x1="171.83" y1="341.86" x2="187.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="181.73,370.68 182.15,361.06 179.50,364.17 175.49,363.35" fill="#1b1f24"/>
-  <line x1="175.11" y1="199.26" x2="236.39" y2="303.88" stroke="#1b1f24" stroke-width="2.0" stroke-linecap="round"/>
-  <polygon points="210.16,259.10 208.20,246.61 205.59,251.31 200.23,251.28" fill="#1b1f24"/>
-  <line x1="240.17" y1="341.86" x2="225.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="233.39,361.60 227.15,368.93 231.15,368.10 233.80,371.22" fill="#1b1f24"/>
-  <line x1="247.00" y1="341.00" x2="247.00" y2="390.00" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
-  <polygon points="247.00,374.22 250.52,365.26 247.00,367.34 243.48,365.26" fill="#c62828"/>
-  <line x1="253.83" y1="341.86" x2="269.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="263.73,370.68 264.15,361.06 261.50,364.17 257.49,363.35" fill="#1b1f24"/>
-  <line x1="414.89" y1="199.26" x2="353.61" y2="303.88" stroke="#1b1f24" stroke-width="2.0" stroke-linecap="round"/>
-  <polygon points="388.66,244.04 378.73,251.85 384.10,251.83 386.71,256.52" fill="#1b1f24"/>
-  <line x1="336.17" y1="341.86" x2="321.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="329.39,361.60 323.15,368.93 327.15,368.10 329.80,371.22" fill="#1b1f24"/>
-  <line x1="343.00" y1="341.00" x2="343.00" y2="390.00" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
-  <polygon points="343.00,374.22 346.52,365.26 343.00,367.34 339.48,365.26" fill="#c62828"/>
-  <line x1="349.83" y1="341.86" x2="365.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="359.73,370.68 360.15,361.06 357.50,364.17 353.49,363.35" fill="#1b1f24"/>
-  <line x1="425.00" y1="202.00" x2="425.00" y2="303.00" stroke="#c62828" stroke-width="2.0" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
-  <polygon points="425.00,260.82 429.62,249.06 425.00,251.79 420.38,249.06" fill="#c62828"/>
-  <line x1="418.17" y1="341.86" x2="403.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="411.39,361.60 405.15,368.93 409.15,368.10 411.80,371.22" fill="#1b1f24"/>
-  <line x1="425.00" y1="341.00" x2="425.00" y2="390.00" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
-  <polygon points="425.00,374.22 428.52,365.26 425.00,367.34 421.48,365.26" fill="#c62828"/>
-  <line x1="431.83" y1="341.86" x2="447.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="441.73,370.68 442.15,361.06 439.50,364.17 435.49,363.35" fill="#1b1f24"/>
-  <line x1="435.11" y1="199.26" x2="496.39" y2="303.88" stroke="#1b1f24" stroke-width="2.0" stroke-linecap="round"/>
-  <polygon points="470.16,259.10 468.20,246.61 465.59,251.31 460.23,251.28" fill="#1b1f24"/>
-  <line x1="500.17" y1="341.86" x2="485.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="493.39,361.60 487.15,368.93 491.15,368.10 493.80,371.22" fill="#1b1f24"/>
-  <line x1="507.00" y1="341.00" x2="507.00" y2="390.00" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
-  <polygon points="507.00,374.22 510.52,365.26 507.00,367.34 503.48,365.26" fill="#c62828"/>
-  <line x1="513.83" y1="341.86" x2="529.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="523.73,370.68 524.15,361.06 521.50,364.17 517.49,363.35" fill="#1b1f24"/>
-  <line x1="674.89" y1="199.26" x2="613.61" y2="303.88" stroke="#1b1f24" stroke-width="2.0" stroke-linecap="round"/>
-  <polygon points="648.66,244.04 638.73,251.85 644.10,251.83 646.71,256.52" fill="#1b1f24"/>
-  <line x1="596.17" y1="341.86" x2="581.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="589.39,361.60 583.15,368.93 587.15,368.10 589.80,371.22" fill="#1b1f24"/>
-  <line x1="603.00" y1="341.00" x2="603.00" y2="390.00" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
-  <polygon points="603.00,374.22 606.52,365.26 603.00,367.34 599.48,365.26" fill="#c62828"/>
-  <line x1="609.83" y1="341.86" x2="625.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="619.73,370.68 620.15,361.06 617.50,364.17 613.49,363.35" fill="#1b1f24"/>
-  <line x1="685.00" y1="202.00" x2="685.00" y2="303.00" stroke="#c62828" stroke-width="2.0" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
-  <polygon points="685.00,260.82 689.62,249.06 685.00,251.79 680.38,249.06" fill="#c62828"/>
-  <line x1="678.17" y1="341.86" x2="663.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="671.39,361.60 665.15,368.93 669.15,368.10 671.80,371.22" fill="#1b1f24"/>
-  <line x1="685.00" y1="341.00" x2="685.00" y2="390.00" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
-  <polygon points="685.00,374.22 688.52,365.26 685.00,367.34 681.48,365.26" fill="#c62828"/>
-  <line x1="691.83" y1="341.86" x2="707.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="701.73,370.68 702.15,361.06 699.50,364.17 695.49,363.35" fill="#1b1f24"/>
-  <line x1="695.11" y1="199.26" x2="756.39" y2="303.88" stroke="#1b1f24" stroke-width="2.0" stroke-linecap="round"/>
-  <polygon points="730.16,259.10 728.20,246.61 725.59,251.31 720.23,251.28" fill="#1b1f24"/>
-  <line x1="760.17" y1="341.86" x2="745.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="753.39,361.60 747.15,368.93 751.15,368.10 753.80,371.22" fill="#1b1f24"/>
-  <line x1="767.00" y1="341.00" x2="767.00" y2="390.00" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
-  <polygon points="767.00,374.22 770.52,365.26 767.00,367.34 763.48,365.26" fill="#c62828"/>
-  <line x1="773.83" y1="341.86" x2="789.00" y2="386.00" stroke="#1b1f24" stroke-width="1.6" stroke-linecap="round"/>
-  <polygon points="783.73,370.68 784.15,361.06 781.50,364.17 777.49,363.35" fill="#1b1f24"/>
-  <circle cx="425.00" cy="68.00" r="20.00" fill="url(#rootHatch)" stroke="#1b1f24" stroke-width="2.3"/>
-  <circle cx="165.00" cy="182.00" r="20.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.2"/>
-  <text x="165.00" y="188.80" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="20" font-style="italic" fill="#1b1f24">L</text>
-  <circle cx="425.00" cy="182.00" r="20.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.2"/>
-  <text x="425.00" y="188.80" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="20" font-style="italic" fill="#1b1f24">U</text>
-  <circle cx="685.00" cy="182.00" r="20.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.2"/>
-  <text x="685.00" y="188.80" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="20" font-style="italic" fill="#1b1f24">R</text>
-  <ellipse cx="83.00" cy="322.00" rx="25.00" ry="19.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.0"/>
-  <text x="83.00" y="327.78" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="17" font-style="italic" fill="#1b1f24">LL</text>
-  <ellipse cx="165.00" cy="322.00" rx="25.00" ry="19.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.0"/>
-  <text x="165.00" y="327.78" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="17" font-style="italic" fill="#1b1f24">UL</text>
-  <ellipse cx="247.00" cy="322.00" rx="25.00" ry="19.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.0"/>
-  <text x="247.00" y="327.78" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="17" font-style="italic" fill="#1b1f24">RL</text>
-  <ellipse cx="343.00" cy="322.00" rx="25.00" ry="19.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.0"/>
-  <text x="343.00" y="327.78" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="17" font-style="italic" fill="#1b1f24">LU</text>
-  <ellipse cx="425.00" cy="322.00" rx="25.00" ry="19.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.0"/>
-  <text x="425.00" y="327.78" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="17" font-style="italic" fill="#1b1f24">UU</text>
-  <ellipse cx="507.00" cy="322.00" rx="25.00" ry="19.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.0"/>
-  <text x="507.00" y="327.78" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="17" font-style="italic" fill="#1b1f24">RU</text>
-  <ellipse cx="603.00" cy="322.00" rx="25.00" ry="19.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.0"/>
-  <text x="603.00" y="327.78" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="17" font-style="italic" fill="#1b1f24">LR</text>
-  <ellipse cx="685.00" cy="322.00" rx="25.00" ry="19.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.0"/>
-  <text x="685.00" y="327.78" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="17" font-style="italic" fill="#1b1f24">UR</text>
-  <ellipse cx="767.00" cy="322.00" rx="25.00" ry="19.00" fill="#ffffff" stroke="#1b1f24" stroke-width="2.0"/>
-  <text x="767.00" y="327.78" text-anchor="middle" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="17" font-style="italic" fill="#1b1f24">RR</text>
-  <line x1="75" y1="418" x2="790" y2="418" stroke="#d0d7de" stroke-width="1.1"/>
-  <line x1="125.00" y1="444.00" x2="185.00" y2="444.00" stroke="#1b1f24" stroke-width="2.0" stroke-linecap="round"/>
-  <polygon points="149.30,444.00 159.94,448.18 157.47,444.00 159.94,439.82" fill="#1b1f24"/>
-  <text x="195" y="449" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="15.5" fill="#1b1f24"><tspan font-style="italic">L</tspan>: (<tspan font-style="italic">a</tspan>/2)&#x2009;<tspan font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="600">r</tspan><tspan dy="4" font-size="11">1</tspan><tspan dy="-9" dx="-4" font-size="11">&#x2212;1</tspan></text>
-  <line x1="360.00" y1="444.00" x2="420.00" y2="444.00" stroke="#c62828" stroke-width="2.0" stroke-dasharray="6.5,5.0" stroke-linecap="round"/>
-  <polygon points="395.70,444.00 385.06,439.82 387.53,444.00 385.06,448.18" fill="#c62828"/>
-  <text x="430" y="449" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="15.5" fill="#1b1f24"><tspan font-style="italic">U</tspan>: &#x2212;&#x2009;<tspan font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="600" fill="#c62828">r</tspan><tspan dy="3" font-size="11" fill="#c62828">2</tspan></text>
-  <line x1="565.00" y1="444.00" x2="625.00" y2="444.00" stroke="#1b1f24" stroke-width="2.0" stroke-linecap="round"/>
-  <polygon points="600.70,444.00 590.06,439.82 592.53,444.00 590.06,448.18" fill="#1b1f24"/>
-  <text x="635" y="449" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="15.5" fill="#1b1f24"><tspan font-style="italic">R</tspan>: (<tspan font-style="italic">a</tspan>/2)&#x2009;<tspan font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="600">r</tspan><tspan dy="3" font-size="11">1</tspan></text>
+  <text
+     x="150"
+     y="54"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="16"
+     font-style="italic"
+     fill="#57606a"
+     id="text2">(root at <tspan
+   font-style="italic"
+   id="tspan1">z</tspan> = 00; sum over <tspan
+   font-style="italic"
+   id="tspan2">z</tspan>₀ ∈ 𝔸)</text>
+  <path
+     d="M 505 48 C 488 42, 474 62, 456 58"
+     fill="none"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     id="path2" />
+  <polygon
+     points="449.01,56.94 457.55,62.58 456.16,58.46 459.10,55.26"
+     fill="#1b1f24"
+     id="polygon2" />
+  <text
+     x="515"
+     y="54"
+     text-anchor="start"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="21"
+     fill="#1b1f24"
+     id="text5"><tspan
+       font-style="italic"
+       id="tspan3">d</tspan><tspan
+       dy="6"
+       dx="1"
+       font-size="13"
+       id="tspan4">00</tspan><tspan
+       dy="-15"
+       dx="-12"
+       font-size="13"
+       id="tspan5">−1</tspan></text>
+  <text
+     x="745"
+     y="54"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="21"
+     fill="#1b1f24"
+     id="text6"># walks = 3<tspan
+   dy="-8"
+   font-size="14"
+   font-style="italic"
+   id="tspan6">h</tspan></text>
+  <text
+     x="838"
+     y="75"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="19"
+     fill="#57606a"
+     id="text7">1</text>
+  <text
+     x="838"
+     y="189"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="20"
+     fill="#1b1f24"
+     id="text8">3</text>
+  <text
+     x="838"
+     y="329"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="20"
+     fill="#1b1f24"
+     id="text9">9</text>
+  <circle
+     cx="838"
+     cy="365"
+     r="2.2"
+     fill="#1b1f24"
+     id="circle9" />
+  <circle
+     cx="838"
+     cy="381"
+     r="2.2"
+     fill="#1b1f24"
+     id="circle10" />
+  <circle
+     cx="838"
+     cy="397"
+     r="2.2"
+     fill="#1b1f24"
+     id="circle11" />
+  <line
+     x1="406.68"
+     y1="76.03"
+     x2="183.32"
+     y2="173.97"
+     stroke="#1b1f24"
+     stroke-width="2.2"
+     stroke-linecap="round"
+     id="line11" />
+  <polygon
+     points="305.79,120.27 291.96,120.81 296.73,124.24 296.02,130.08"
+     fill="#1b1f24"
+     id="polygon11" />
+  <line
+     x1="425.00"
+     y1="88.00"
+     x2="425.00"
+     y2="162.00"
+     stroke="#c62828"
+     stroke-width="2.2"
+     stroke-dasharray="6.5,5.0"
+     stroke-linecap="round"
+     id="line12" />
+  <polygon
+     points="425.00,133.38 430.06,120.50 425.00,123.49 419.94,120.50"
+     fill="#c62828"
+     id="polygon12" />
+  <line
+     x1="443.32"
+     y1="76.03"
+     x2="666.68"
+     y2="173.97"
+     stroke="#1b1f24"
+     stroke-width="2.2"
+     stroke-linecap="round"
+     id="line13" />
+  <polygon
+     points="565.79,129.73 556.02,119.92 556.73,125.76 551.96,129.19"
+     fill="#1b1f24"
+     id="polygon13" />
+  <line
+     x1="154.89"
+     y1="199.26"
+     x2="93.61"
+     y2="303.88"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     stroke-linecap="round"
+     id="line14" />
+  <polygon
+     points="128.66,244.04 118.73,251.85 124.10,251.83 126.71,256.52"
+     fill="#1b1f24"
+     id="polygon14" />
+  <line
+     x1="76.17"
+     y1="341.86"
+     x2="61.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line15" />
+  <polygon
+     points="69.39,361.60 63.15,368.93 67.15,368.10 69.80,371.22"
+     fill="#1b1f24"
+     id="polygon15" />
+  <line
+     x1="83.00"
+     y1="341.00"
+     x2="83.00"
+     y2="390.00"
+     stroke="#c62828"
+     stroke-width="1.6"
+     stroke-dasharray="6.5,5.0"
+     stroke-linecap="round"
+     id="line16" />
+  <polygon
+     points="83.00,374.22 86.52,365.26 83.00,367.34 79.48,365.26"
+     fill="#c62828"
+     id="polygon16" />
+  <line
+     x1="89.83"
+     y1="341.86"
+     x2="105.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line17" />
+  <polygon
+     points="99.73,370.68 100.15,361.06 97.50,364.17 93.49,363.35"
+     fill="#1b1f24"
+     id="polygon17" />
+  <line
+     x1="165.00"
+     y1="202.00"
+     x2="165.00"
+     y2="303.00"
+     stroke="#c62828"
+     stroke-width="2.0"
+     stroke-dasharray="6.5,5.0"
+     stroke-linecap="round"
+     id="line18" />
+  <polygon
+     points="165.00,260.82 169.62,249.06 165.00,251.79 160.38,249.06"
+     fill="#c62828"
+     id="polygon18" />
+  <line
+     x1="158.17"
+     y1="341.86"
+     x2="143.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line19" />
+  <polygon
+     points="151.39,361.60 145.15,368.93 149.15,368.10 151.80,371.22"
+     fill="#1b1f24"
+     id="polygon19" />
+  <line
+     x1="165.00"
+     y1="341.00"
+     x2="165.00"
+     y2="390.00"
+     stroke="#c62828"
+     stroke-width="1.6"
+     stroke-dasharray="6.5,5.0"
+     stroke-linecap="round"
+     id="line20" />
+  <polygon
+     points="165.00,374.22 168.52,365.26 165.00,367.34 161.48,365.26"
+     fill="#c62828"
+     id="polygon20" />
+  <line
+     x1="171.83"
+     y1="341.86"
+     x2="187.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line21" />
+  <polygon
+     points="181.73,370.68 182.15,361.06 179.50,364.17 175.49,363.35"
+     fill="#1b1f24"
+     id="polygon21" />
+  <line
+     x1="175.11"
+     y1="199.26"
+     x2="236.39"
+     y2="303.88"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     stroke-linecap="round"
+     id="line22" />
+  <polygon
+     points="210.16,259.10 208.20,246.61 205.59,251.31 200.23,251.28"
+     fill="#1b1f24"
+     id="polygon22" />
+  <line
+     x1="240.17"
+     y1="341.86"
+     x2="225.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line23" />
+  <polygon
+     points="233.39,361.60 227.15,368.93 231.15,368.10 233.80,371.22"
+     fill="#1b1f24"
+     id="polygon23" />
+  <line
+     x1="247.00"
+     y1="341.00"
+     x2="247.00"
+     y2="390.00"
+     stroke="#c62828"
+     stroke-width="1.6"
+     stroke-dasharray="6.5,5.0"
+     stroke-linecap="round"
+     id="line24" />
+  <polygon
+     points="247.00,374.22 250.52,365.26 247.00,367.34 243.48,365.26"
+     fill="#c62828"
+     id="polygon24" />
+  <line
+     x1="253.83"
+     y1="341.86"
+     x2="269.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line25" />
+  <polygon
+     points="263.73,370.68 264.15,361.06 261.50,364.17 257.49,363.35"
+     fill="#1b1f24"
+     id="polygon25" />
+  <line
+     x1="414.89"
+     y1="199.26"
+     x2="353.61"
+     y2="303.88"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     stroke-linecap="round"
+     id="line26" />
+  <polygon
+     points="388.66,244.04 378.73,251.85 384.10,251.83 386.71,256.52"
+     fill="#1b1f24"
+     id="polygon26" />
+  <line
+     x1="336.17"
+     y1="341.86"
+     x2="321.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line27" />
+  <polygon
+     points="329.39,361.60 323.15,368.93 327.15,368.10 329.80,371.22"
+     fill="#1b1f24"
+     id="polygon27" />
+  <line
+     x1="343.00"
+     y1="341.00"
+     x2="343.00"
+     y2="390.00"
+     stroke="#c62828"
+     stroke-width="1.6"
+     stroke-dasharray="6.5,5.0"
+     stroke-linecap="round"
+     id="line28" />
+  <polygon
+     points="343.00,374.22 346.52,365.26 343.00,367.34 339.48,365.26"
+     fill="#c62828"
+     id="polygon28" />
+  <line
+     x1="349.83"
+     y1="341.86"
+     x2="365.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line29" />
+  <polygon
+     points="359.73,370.68 360.15,361.06 357.50,364.17 353.49,363.35"
+     fill="#1b1f24"
+     id="polygon29" />
+  <line
+     x1="425.00"
+     y1="202.00"
+     x2="425.00"
+     y2="303.00"
+     stroke="#c62828"
+     stroke-width="2.0"
+     stroke-dasharray="6.5,5.0"
+     stroke-linecap="round"
+     id="line30" />
+  <polygon
+     points="425.00,260.82 429.62,249.06 425.00,251.79 420.38,249.06"
+     fill="#c62828"
+     id="polygon30" />
+  <line
+     x1="418.17"
+     y1="341.86"
+     x2="403.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line31" />
+  <polygon
+     points="411.39,361.60 405.15,368.93 409.15,368.10 411.80,371.22"
+     fill="#1b1f24"
+     id="polygon31" />
+  <line
+     x1="425.00"
+     y1="341.00"
+     x2="425.00"
+     y2="390.00"
+     stroke="#c62828"
+     stroke-width="1.6"
+     stroke-dasharray="6.5,5.0"
+     stroke-linecap="round"
+     id="line32" />
+  <polygon
+     points="425.00,374.22 428.52,365.26 425.00,367.34 421.48,365.26"
+     fill="#c62828"
+     id="polygon32" />
+  <line
+     x1="431.83"
+     y1="341.86"
+     x2="447.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line33" />
+  <polygon
+     points="441.73,370.68 442.15,361.06 439.50,364.17 435.49,363.35"
+     fill="#1b1f24"
+     id="polygon33" />
+  <line
+     x1="435.11"
+     y1="199.26"
+     x2="496.39"
+     y2="303.88"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     stroke-linecap="round"
+     id="line34" />
+  <polygon
+     points="470.16,259.10 468.20,246.61 465.59,251.31 460.23,251.28"
+     fill="#1b1f24"
+     id="polygon34" />
+  <line
+     x1="500.17"
+     y1="341.86"
+     x2="485.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line35" />
+  <polygon
+     points="493.39,361.60 487.15,368.93 491.15,368.10 493.80,371.22"
+     fill="#1b1f24"
+     id="polygon35" />
+  <line
+     x1="507.00"
+     y1="341.00"
+     x2="507.00"
+     y2="390.00"
+     stroke="#c62828"
+     stroke-width="1.6"
+     stroke-dasharray="6.5,5.0"
+     stroke-linecap="round"
+     id="line36" />
+  <polygon
+     points="507.00,374.22 510.52,365.26 507.00,367.34 503.48,365.26"
+     fill="#c62828"
+     id="polygon36" />
+  <line
+     x1="513.83"
+     y1="341.86"
+     x2="529.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line37" />
+  <polygon
+     points="523.73,370.68 524.15,361.06 521.50,364.17 517.49,363.35"
+     fill="#1b1f24"
+     id="polygon37" />
+  <line
+     x1="674.89"
+     y1="199.26"
+     x2="613.61"
+     y2="303.88"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     stroke-linecap="round"
+     id="line38" />
+  <polygon
+     points="648.66,244.04 638.73,251.85 644.10,251.83 646.71,256.52"
+     fill="#1b1f24"
+     id="polygon38" />
+  <line
+     x1="596.17"
+     y1="341.86"
+     x2="581.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line39" />
+  <polygon
+     points="589.39,361.60 583.15,368.93 587.15,368.10 589.80,371.22"
+     fill="#1b1f24"
+     id="polygon39" />
+  <line
+     x1="603.00"
+     y1="341.00"
+     x2="603.00"
+     y2="390.00"
+     stroke="#c62828"
+     stroke-width="1.6"
+     stroke-dasharray="6.5,5.0"
+     stroke-linecap="round"
+     id="line40" />
+  <polygon
+     points="603.00,374.22 606.52,365.26 603.00,367.34 599.48,365.26"
+     fill="#c62828"
+     id="polygon40" />
+  <line
+     x1="609.83"
+     y1="341.86"
+     x2="625.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line41" />
+  <polygon
+     points="619.73,370.68 620.15,361.06 617.50,364.17 613.49,363.35"
+     fill="#1b1f24"
+     id="polygon41" />
+  <line
+     x1="685.00"
+     y1="202.00"
+     x2="685.00"
+     y2="303.00"
+     stroke="#c62828"
+     stroke-width="2.0"
+     stroke-dasharray="6.5,5.0"
+     stroke-linecap="round"
+     id="line42" />
+  <polygon
+     points="685.00,260.82 689.62,249.06 685.00,251.79 680.38,249.06"
+     fill="#c62828"
+     id="polygon42" />
+  <line
+     x1="678.17"
+     y1="341.86"
+     x2="663.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line43" />
+  <polygon
+     points="671.39,361.60 665.15,368.93 669.15,368.10 671.80,371.22"
+     fill="#1b1f24"
+     id="polygon43" />
+  <line
+     x1="685.00"
+     y1="341.00"
+     x2="685.00"
+     y2="390.00"
+     stroke="#c62828"
+     stroke-width="1.6"
+     stroke-dasharray="6.5,5.0"
+     stroke-linecap="round"
+     id="line44" />
+  <polygon
+     points="685.00,374.22 688.52,365.26 685.00,367.34 681.48,365.26"
+     fill="#c62828"
+     id="polygon44" />
+  <line
+     x1="691.83"
+     y1="341.86"
+     x2="707.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line45" />
+  <polygon
+     points="701.73,370.68 702.15,361.06 699.50,364.17 695.49,363.35"
+     fill="#1b1f24"
+     id="polygon45" />
+  <line
+     x1="695.11"
+     y1="199.26"
+     x2="756.39"
+     y2="303.88"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     stroke-linecap="round"
+     id="line46" />
+  <polygon
+     points="730.16,259.10 728.20,246.61 725.59,251.31 720.23,251.28"
+     fill="#1b1f24"
+     id="polygon46" />
+  <line
+     x1="760.17"
+     y1="341.86"
+     x2="745.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line47" />
+  <polygon
+     points="753.39,361.60 747.15,368.93 751.15,368.10 753.80,371.22"
+     fill="#1b1f24"
+     id="polygon47" />
+  <line
+     x1="767.00"
+     y1="341.00"
+     x2="767.00"
+     y2="390.00"
+     stroke="#c62828"
+     stroke-width="1.6"
+     stroke-dasharray="6.5,5.0"
+     stroke-linecap="round"
+     id="line48" />
+  <polygon
+     points="767.00,374.22 770.52,365.26 767.00,367.34 763.48,365.26"
+     fill="#c62828"
+     id="polygon48" />
+  <line
+     x1="773.83"
+     y1="341.86"
+     x2="789.00"
+     y2="386.00"
+     stroke="#1b1f24"
+     stroke-width="1.6"
+     stroke-linecap="round"
+     id="line49" />
+  <polygon
+     points="783.73,370.68 784.15,361.06 781.50,364.17 777.49,363.35"
+     fill="#1b1f24"
+     id="polygon49" />
+  <circle
+     cx="425.00"
+     cy="68.00"
+     r="20.00"
+     fill="url(#rootHatch)"
+     stroke="#1b1f24"
+     stroke-width="2.3"
+     id="circle49" />
+  <circle
+     cx="165.00"
+     cy="182.00"
+     r="20.00"
+     fill="#ffffff"
+     stroke="#1b1f24"
+     stroke-width="2.2"
+     id="circle50" />
+  <text
+     x="165.00"
+     y="188.80"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="20"
+     font-style="italic"
+     fill="#1b1f24"
+     id="text50">L</text>
+  <circle
+     cx="425.00"
+     cy="182.00"
+     r="20.00"
+     fill="#ffffff"
+     stroke="#1b1f24"
+     stroke-width="2.2"
+     id="circle51" />
+  <text
+     x="425.00"
+     y="188.80"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="20"
+     font-style="italic"
+     fill="#1b1f24"
+     id="text51">U</text>
+  <circle
+     cx="685.00"
+     cy="182.00"
+     r="20.00"
+     fill="#ffffff"
+     stroke="#1b1f24"
+     stroke-width="2.2"
+     id="circle52" />
+  <text
+     x="685.00"
+     y="188.80"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="20"
+     font-style="italic"
+     fill="#1b1f24"
+     id="text52">R</text>
+  <ellipse
+     cx="83.00"
+     cy="322.00"
+     rx="25.00"
+     ry="19.00"
+     fill="#ffffff"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     id="ellipse52" />
+  <text
+     x="83.00"
+     y="327.78"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="17"
+     font-style="italic"
+     fill="#1b1f24"
+     id="text53">LL</text>
+  <ellipse
+     cx="165.00"
+     cy="322.00"
+     rx="25.00"
+     ry="19.00"
+     fill="#ffffff"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     id="ellipse53" />
+  <text
+     x="165.00"
+     y="327.78"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="17"
+     font-style="italic"
+     fill="#1b1f24"
+     id="text54">UL</text>
+  <ellipse
+     cx="247.00"
+     cy="322.00"
+     rx="25.00"
+     ry="19.00"
+     fill="#ffffff"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     id="ellipse54" />
+  <text
+     x="247.00"
+     y="327.78"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="17"
+     font-style="italic"
+     fill="#1b1f24"
+     id="text55">RL</text>
+  <ellipse
+     cx="343.00"
+     cy="322.00"
+     rx="25.00"
+     ry="19.00"
+     fill="#ffffff"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     id="ellipse55" />
+  <text
+     x="343.00"
+     y="327.78"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="17"
+     font-style="italic"
+     fill="#1b1f24"
+     id="text56">LU</text>
+  <ellipse
+     cx="425.00"
+     cy="322.00"
+     rx="25.00"
+     ry="19.00"
+     fill="#ffffff"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     id="ellipse56" />
+  <text
+     x="425.00"
+     y="327.78"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="17"
+     font-style="italic"
+     fill="#1b1f24"
+     id="text57">UU</text>
+  <ellipse
+     cx="507.00"
+     cy="322.00"
+     rx="25.00"
+     ry="19.00"
+     fill="#ffffff"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     id="ellipse57" />
+  <text
+     x="507.00"
+     y="327.78"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="17"
+     font-style="italic"
+     fill="#1b1f24"
+     id="text58">RU</text>
+  <ellipse
+     cx="603.00"
+     cy="322.00"
+     rx="25.00"
+     ry="19.00"
+     fill="#ffffff"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     id="ellipse58" />
+  <text
+     x="603.00"
+     y="327.78"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="17"
+     font-style="italic"
+     fill="#1b1f24"
+     id="text59">LR</text>
+  <ellipse
+     cx="685.00"
+     cy="322.00"
+     rx="25.00"
+     ry="19.00"
+     fill="#ffffff"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     id="ellipse59" />
+  <text
+     x="685.00"
+     y="327.78"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="17"
+     font-style="italic"
+     fill="#1b1f24"
+     id="text60">UR</text>
+  <ellipse
+     cx="767.00"
+     cy="322.00"
+     rx="25.00"
+     ry="19.00"
+     fill="#ffffff"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     id="ellipse60" />
+  <text
+     x="767.00"
+     y="327.78"
+     text-anchor="middle"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="17"
+     font-style="italic"
+     fill="#1b1f24"
+     id="text61">RR</text>
+  <line
+     x1="75"
+     y1="418"
+     x2="790"
+     y2="418"
+     stroke="#d0d7de"
+     stroke-width="1.1"
+     id="line61" />
+  <line
+     x1="125.00"
+     y1="444.00"
+     x2="185.00"
+     y2="444.00"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     stroke-linecap="round"
+     id="line62" />
+  <polygon
+     points="149.30,444.00 159.94,448.18 157.47,444.00 159.94,439.82"
+     fill="#1b1f24"
+     id="polygon62" />
+  <text
+     x="195"
+     y="449"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="15.5"
+     fill="#1b1f24"
+     id="text66"><tspan
+   font-style="italic"
+   id="tspan62">L</tspan>: (<tspan
+   font-style="italic"
+   id="tspan63">a</tspan>/2) <tspan
+   font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+   font-weight="600"
+   id="tspan64">r</tspan><tspan
+   dy="4"
+   font-size="11"
+   id="tspan65">1</tspan><tspan
+   dy="-9"
+   dx="-4"
+   font-size="11"
+   id="tspan66">−1</tspan></text>
+  <line
+     x1="360.00"
+     y1="444.00"
+     x2="420.00"
+     y2="444.00"
+     stroke="#c62828"
+     stroke-width="2.0"
+     stroke-dasharray="6.5,5.0"
+     stroke-linecap="round"
+     id="line66" />
+  <polygon
+     points="395.70,444.00 385.06,439.82 387.53,444.00 385.06,448.18"
+     fill="#c62828"
+     id="polygon66" />
+  <text
+     x="430"
+     y="449"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="15.5"
+     fill="#1b1f24"
+     id="text69"><tspan
+   font-style="italic"
+   id="tspan67">U</tspan>: − <tspan
+   font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+   font-weight="600"
+   fill="#c62828"
+   id="tspan68">r</tspan><tspan
+   dy="3"
+   font-size="11"
+   fill="#c62828"
+   id="tspan69">2</tspan></text>
+  <line
+     x1="565.00"
+     y1="444.00"
+     x2="625.00"
+     y2="444.00"
+     stroke="#1b1f24"
+     stroke-width="2.0"
+     stroke-linecap="round"
+     id="line69" />
+  <polygon
+     points="600.70,444.00 590.06,439.82 592.53,444.00 590.06,448.18"
+     fill="#1b1f24"
+     id="polygon69" />
+  <text
+     x="635"
+     y="449"
+     font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif"
+     font-size="15.5"
+     fill="#1b1f24"
+     id="text73"><tspan
+   font-style="italic"
+   id="tspan70">R</tspan>: (<tspan
+   font-style="italic"
+   id="tspan71">a</tspan>/2) <tspan
+   font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+   font-weight="600"
+   id="tspan72">r</tspan><tspan
+   dy="3"
+   font-size="11"
+   id="tspan73">1</tspan></text>
 </svg>

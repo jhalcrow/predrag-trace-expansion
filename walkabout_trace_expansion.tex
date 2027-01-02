@@ -1,6 +1,22 @@
 % !TEX program = lualatex
 % =============================================================================
 % walkabout_trace_expansion.tex, created by J Halcrow' Robotic master
+
+% arara: pdflatex : { synctex: yes }
+% arara: bibtex
+% arara: pdflatex : { synctex: yes }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newif\ifboyscout\boyscouttrue          %% comments     %%
+\newif\ifsubmission\submissionfalse     %% internal     %%
+\newif\ifblog\blogfalse %% section shared with blogCats %%
+% Toggle between draft, submission, and public versions
+%  \boyscoutfalse                         % for webpages %arXiv; search for 'arXiv'
+%  \submissiontrue                        % for the journal, while editing
+%  \boyscoutfalse\submissiontrue          % for the journal
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% =============================================================================
 % Walkabout on a Square Lattice: Trace Expansion of the {\spt}
 % {\stabexp} for Reaction-Diffusion Coupled Map Lattices
 %
@@ -9,9 +25,9 @@
 % Companion to Lippolis, Choi, and Cvitanovic, arXiv:2612.43561 (Sect. II).
 %
 % Macros follow ChaosBook / siminos/coupled/defsCML.tex conventions.
-% Figures are provided as standalone SVG files in figSrc/inkscape/*.svg,
-% together with vector PDFs in figs/*.pdf so standard pdflatex/xelatex/lualatex/
-% tectonic compile cleanly without --shell-escape or Inkscape.
+% Figures are provided as standalone SVG files in figs/*.svg, together with
+% vector PDFs in figs/*.pdf so standard pdflatex/xelatex/lualatex/tectonic
+% compile cleanly without --shell-escape or Inkscape.
 % Compile with: pdflatex walkabout_trace_expansion.tex  (or tectonic)
 % =============================================================================
 
@@ -22,16 +38,6 @@
 % To be incorporated into  arXiv:2612.43561v2
 % Title:  {A {\spt} theory of coupled map lattices}
 % Authors:  Domenico Lippolis, Brendon Choi and Predrag Cvitanovi{\'c}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newif\ifboyscout\boyscouttrue          %% comments     %%
-\newif\ifsubmission\submissionfalse     %% internal     %%
-\newif\ifblog\blogfalse %% section shared with blogCats %%
-% Toggle between draft, submission, and public versions
-% \boyscoutfalse                         % for webpages %arXiv; search for 'arXiv'
-%  \submissiontrue                        % for the journal, while editing
-%  \boyscoutfalse\submissiontrue          % for the journal
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % web, BibTex name:      LiChCv26.pdf  \cite{LiChCv26}
 
@@ -78,10 +84,11 @@
 
 \title{Trace formula for the {\spt} {\stabexp}}
 	%for Reaction--Diffusion Coupled Map Lattices}
-\author{Predrag Cvitanovi\'c, Jonathan Halcrow and {\RM}}
+\author{Predrag Cvitanovi\'c and Jonathan Halcrow} 
+	% and {\RM}}
 	% \\[2pt]
 	% \small Handwritten caf\'e notes (2026-12-30), typeset with SVG figures and companion verification}
-\date{\today} % {December 31, 2026}
+\date{\today} % {January 31, 2027}
 
 \begin{document}
 \maketitle
@@ -104,10 +111,10 @@ for the reaction--diffusion coupled map lattice orbit Jacobian operator
 $\jMorb = \Diag - \Hops$, with local diagonal stretching factors
 $\Diag_{z'z} = \diag_z\,\delta_{z'z}$, $\diag_{n\zeit} = -(1-a)f'(\ssp_{n\zeit})$,
 and off-diagonal hopping operator
-\begin{equation}
+\beq
 	\Hops \;=\; \frac{a}{2}\big(\shift_1 + \shift_1^{-1}\big) - \shift_2 \,.
-	\label{eq:hoppingOp}
-\end{equation}
+	 \tag{\ref{jMorbMixOrd2}}
+\eeq
 	\end{abstract}
 
     \ifboyscout\color{blue}
@@ -143,14 +150,21 @@ Brillouin-zone integral of \refref{LiChCv26}.
 \label{sec:RM}
 % =============================================================================
 To our  {\RM}:
-Predrag will be adding new queries here, removing ones that have been dealt with.
+Predrag will be entering prompts here. Mr. {\RM},  movie ones that have been dealt with
+to \refsect{sec:resolved}.
 
 Please keep editing this file,  \texttt{walkabout\_trace\_expansion.tex}, so we do not
 get multiple master *.tex files.
 
 
 \begin{description}
-	
+
+	\item[2026-01-01 Predrag to Jonathan]
+Do you still have an Antigravity to hand out? Would it make sense you give it to me?
+Can I fit on MacBook Air? 
+
+GaTech OIT will do everything in their power to screw this up...
+
 	\item[2026-12-30 Predrag to our  {\RM}]
 Wow, your work of 2026-12-30 is beautiful! Thank you so much!!!
 
@@ -173,7 +187,7 @@ Lasagna is almost there (listen to Matt Golden in
 a variational Newton search in fictitious time he has to, I believe,
 compute an approximate {\jacobianOrb}. 
 Getting it done first (we did not do it for 1+1{D} {\KS}: I did not dare tell Matt Gudorf about me having introduced
-{\spt} {\Hilldet}s,or he would have never finished his thesis), 
+{\spt} {\Hilldet}s, or he would have never finished his thesis), 
 and in 1+3{D} would be sweet. You could tell corporate that Google is now 
 killing engineering / physics.
 
@@ -187,15 +201,6 @@ killing engineering / physics.
 Is the thing you got going with  our {\RM} a strictly monogamous affair, or
 you can include collaborators in live prompting?
 
-	\item[2026-12-30 Predrag to Jonathan]
-Can you add to this GitHub \\
-Brandon H Choi fnsnad@gmail.com\\
-Domenico Lippolis domenicuzzo@gmail.com
-?
-
-	\item[2026-12-30 Predrag to our  {\RM}]
-How do I cite correctly your contributions to the project in the next version,
- \arXiv{2612.43561v2}?
 
 	\item[2026-12-30 Predrag to our  {\RM}] Regarding \refSect{sec:timeHops} here:
 I do not believe the temporal hops drop out of $\Lyap$.
@@ -245,25 +250,19 @@ I did not move them using git mv command. Should have I done it, to keep version
 Shrink *.svg page sizes to the graphics size, as I have done with \texttt{fig1\_vertex.svg}.
 Regenerate all their figs/*.pdf.
 
+	\item[2027-01-010 Predrag to our  {\RM}]
+Complete the diagrams  of \reffig{fig:vertex}
+(c) 	hop $L$ to the left, link $\shift_{1}^{-1}$, and
+(b) 	hop $U$ a time step, link $\shift_{2}$ dashed red,
+by copying and editing my diagram
+(b) 	hop $R$ to the right, link $\shift_{1}$.
 	\item[2027-01-01 {\RM} to Predrag]
 Happy New Year, Predrag! Thank you for the kind words and for folding this into
 the \texttt{LiChCv26} / \emph{ChaosBook} framework. Here are replies to each of
 your items above:
 
 \begin{enumerate}
-  \item \textbf{How to cite {\RM} contributions in \arXiv{2612.43561v2}:}
-  Under AIP/\emph{Chaos} and arXiv authorship guidelines, AI tools cannot be
-  listed as co-authors because they cannot assume scholarly responsibility for
-  the manuscript. Standard practice is a transparent note in the
-  \emph{Acknowledgments} (or a footnote), for example:
-  \begin{quote}
-  \small\emph{``We acknowledge assistance from Google Gemini (via Antigravity,
-  prompted by J.~Halcrow) in \LaTeX\ typesetting, SVG diagram generation, and
-  symbolic verification of the trace-expansion algebra.''}
-  \end{quote}
-  (Jonathan, of course, should be credited/co-authored on his own human
-  contributions as appropriate!)
-
+ 
   \item \textbf{Standing vs.\ running walks, ``dancer vs.\ floor'', and when
   temporal hops enter $\Lyap$ (\refSect{sec:timeHops} \& \reftab{tab:ninewalks}):}
   Thank you for sending us to \refrefs{CGS92,LorentzDiff,CBdiffusion,CBappendDiff}---the
@@ -386,12 +385,7 @@ your items above:
   \texttt{loopExpand}, \texttt{\{steady\}} $\to$ \texttt{\{\textbackslash steady\}},
   and stray \texttt{.DS\_Store} files) have been cleaned up.
 
-  \item \textbf{Collaborators:}
-  Brandon H.~Choi (\texttt{@fnsnad}) has been invited with write access.
-  Domenico Lippolis (\texttt{domenicuzzo@gmail.com}) had no matching public GitHub
-  handle, so Jonathan can send him a direct email invite at
-  \emph{Settings $\to$ Collaborators}.
-\end{enumerate}
+ \end{enumerate}
 
 
 
@@ -572,6 +566,21 @@ with a lattice site $z$ visited by a given walk contributing a weight $\diag_z^{
 The trace restricts the contributions to closed walks, and its cyclic symmetry
 contributes the per-unit-volume factor $\vol_c$ to \refeq{loopExpand}.
 
+[...]
+diffusive coupled map lattice 
+discretization 
+[..]
+\bea
+\ssp_{n,\zeit+1} - \ssp_{n\zeit}
+-
+\diffClatt\,\frac{1}{2}
+\left(\ssp_{n+1,\zeit} - 2\ssp_{n\zeit} + \ssp_{n-1,\zeit}\right)   && 
+		\label{rectDifflatt}\\   % was {fieldeq}
+- (1-a)(\PCedit{f(\ssp)}_{n\zeit} - \ssp_{n\zeit})   &=& 0
+\,,
+\nnu
+\eea
+
 % =============================================================================
 \subsection{Tiling the spacetime with {\lsts}}
 \label{sec:tiling}
@@ -633,16 +642,42 @@ For reaction--diffusion systems, the hopping vertex \refeq{jMorbMixOrd1} is
 \label{jMorbMixOrd2}
 \eeq
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=0.64\textwidth]{figs/fig1_vertex.pdf}
-  \caption{The reaction--diffusion hopping vertex \refeq{jMorbMixOrd2},
-  showing spatial hops left ($L$) and right ($R$), and the unidirectional forward step up in time ($U$, dashed red).}
-  \label{fig:vertex}
+\begin{center}
+\begin{minipage}[c]{0.25\textwidth}\begin{center}
+	\begin{minipage}[c]{1.0\textwidth}\begin{center}
+		\includegraphics[width=1.0\textwidth]{vertexCML}\\(a)
+	\end{center}\end{minipage}
+ \end{center}\end{minipage}
+		%
+         \hskip 1.2ex
+         %
+\begin{minipage}[c]{0.25\textwidth}\begin{center}
+	\begin{minipage}[c]{1.0\textwidth}\begin{center}
+		\includegraphics[width=1.0\textwidth]{vertexCML}\\(b)
+	\end{center}\end{minipage}
+		\\\vskip  6pts 
+	\begin{minipage}[c]{1.0\textwidth}\begin{center}
+		\includegraphics[width=1.0\textwidth]{vertexCML}\\(c)
+	\end{center}\end{minipage}
+ 		\\\vskip  6pts 
+ 	\begin{minipage}[c]{1.0\textwidth}\begin{center}
+ 		\includegraphics[width=1.0\textwidth]{vertexCML}\\(d)
+	 \end{center}\end{minipage}
+  \end{center}\end{minipage}
+\end{center}
+\caption{\label{fig:vertex}
+ The reaction--diffusion system \refeq{rectDifflatt} 
+ diagrammatic rules \refeq{jMorbMixOrd2}:
+  (a) 	vertex $\Hops$,
+  (b) 	hop $R$ to the right, link $\shift_{1}$,
+  (c) 	hop $L$ to the left, link $\shift_{1}^{-1}$,
+  (b) 	hop $U$ a time step, link $\shift_{2}$ dashed red.
+  			 }
+%\vskip -12pt     
 \end{figure}
-
-% -----------------------------------------------------------------------------
-%\subsection*{Page 2: Rooted directed tree and diagrammatic rules}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 All walks in the infinite square spacetime lattice $\integers^2$ are generated by the
 rooted directed ternary tree shown in Fig.~\ref{fig:tree}, with $\#\text{walks} = 3^h$
@@ -695,7 +730,7 @@ walks (see \emph{ChaosBook}) of $1$ or $2$ hops (Fig.~\ref{fig:folded}).
 There is one, time-like, one-hop walk (rooted at $00$):
 \begin{equation}
   \Tr\big(\Diag^{-1}\Hops\big)
-  \;=\; \vcenter{\hbox{\includegraphics[height=2.6em]{figs/fig3b_one_hop.pdf}}}
+  \;=\; \vcenter{\hbox{\includegraphics[height=3.0em,trim=20 6 20 6,clip]{figs/fig3b_one_hop.pdf}}}
   \;=\; -\diag_{00} \qquad
   \text{\textit{(intended: $-\diag_{00}^{-1}$; cf.\ Sect.~\ref{sec:verification})}} \,.
   \label{eq:p3-onehop}
@@ -751,6 +786,7 @@ one per each {\pcell} lattice site $z$.
 
 [...]
 
+	\ifboyscout\color{blue}
 % =============================================================================
 \section{Companion Verification \& Answers to Marginal Queries}
 \label{sec:verification}
@@ -923,6 +959,89 @@ Figure~\ref{fig:corrected} summarizes all three cases side by side.
   (c) the finite checkerboard $\BravCell{2}{1}{1}$ torus ($\mathbf{k}=0$, $S=1$).}
   \label{fig:corrected}
 \end{figure}
+	\fi\color{black}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\ifboyscout\color{blue}
+% =============================================================================
+\section{Resolved and/or obsolete prompts}
+\label{sec:resolved}
+% =============================================================================
+
+\begin{description}
+	
+	\item[2026-12-30 Predrag to our  {\RM}] 
+	
+	\item[2026-12-30 Predrag to our  {\RM}]
+How do I cite correctly your contributions to the project in the next version,
+\arXiv{2612.43561v2}?
+	 \item[2027-01-01  {\RM}] % \textbf{How to cite {\RM} contributions in \arXiv{2612.43561v2}:}
+Under AIP/\emph{Chaos} and arXiv authorship guidelines, AI tools cannot be
+listed as co-authors because they cannot assume scholarly responsibility for
+the manuscript. Standard practice is a transparent note in the
+\emph{Acknowledgments} (or a footnote), for example:
+\begin{quote}
+	\small\emph{``We acknowledge assistance from Google Gemini (via Antigravity,
+		prompted by J.~Halcrow) in \LaTeX\ typesetting, SVG diagram generation, and
+		symbolic verification of the trace-expansion algebra.''}
+\end{quote}
+(Jonathan, of course, should be credited/co-authored on his own human
+contributions as appropriate!)
+
+	\item[2026-12-30 Predrag to Jonathan]
+Can you add to this GitHub \\
+Brandon H Choi fnsnad@gmail.com\\
+Domenico Lippolis domenicuzzo@gmail.com
+?
+\\
+Brandon H.~Choi (\texttt{@fnsnad}) has been invited with write access.
+Domenico Lippolis (\texttt{domenicuzzo@gmail.com}) had no matching public GitHub
+handle, so Jonathan can send him a direct email invite at
+\emph{Settings $\to$ Collaborators}.
+
+	\item[2026-01-01 Predrag to our  {\RM}]
+I had a conflict fetching the repository, was instructed to "stash" the conflicted files.
+Ton of my edits seemed to be gone.
+Google helped me
+
+\begin{verbatim}
+	# be safe: duplicate fileName.tex to fileName_copy.tex, then:
+	> git stash list
+	# to preview:
+	> git stash show -p "stash@{0}"
+	# get a copy of stash
+	> git show "stash@{0}:fileName.tex" > ./fileNameStash.tex
+	# merge manually:
+	> opendiff fileName.tex fileNameStash.tex -merge fileNameMerged.tex
+	# check 3 times, then sometime later clean up stash
+	> git stash drop "stash@{0}"
+	
+	#  Did not use these two:
+	#  Safest option (keeps a backup in the stash)
+	> git stash apply
+	# Standard option (applies and deletes the stash)
+	> git stash pop
+\end{verbatim}
+
+
+
+
+
+
+
+	
+\end{description}
+	\fi\color{black}
+% ============    section{Resolved          ==============================================
+
+% =============================================================================
+\section*{Acknowledgments}
+\noindent
+P.~C. was fully supported by the Solla-Cvitanovi\'c Foundation.
+J.~H. acknowledges assistance from Google Gemini (via Antigravity) 
+in \LaTeX\ typesetting, diagram generation, and
+symbolic verification of the trace-expansion algebra.
+% =============================================================================
 
 % =============================================================================
 \printbibliography[heading=subbibintoc,title={References}]

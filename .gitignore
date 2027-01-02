@@ -9,7 +9,10 @@ __pycache__/
 *.toc
 *.fls
 *.fdb_latexmk
-*.synctex.gz
+*.synctex*
 *.swp
+*Notes.bib
 .DS_Store
 svg-inkscape/
+
+walkabout_trace_expansion.pdf

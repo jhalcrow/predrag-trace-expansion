@@ -150,8 +150,8 @@ Brillouin-zone integral of \refref{LiChCv26}.
 \label{sec:RM}
 % =============================================================================
 To our  {\RM}:
-Predrag will be entering prompts here. Mr. {\RM},  movie ones that have been dealt with
-to \refsect{sec:resolved}.
+Predrag will be entering prompts here. Mr. {\RM},  move ones that have been dealt with
+to \refsect{sec:resolved}, when appropriate.
 
 Please keep editing this file,  \texttt{walkabout\_trace\_expansion.tex}, so we do not
 get multiple master *.tex files.
@@ -159,14 +159,15 @@ get multiple master *.tex files.
 
 \begin{description}
 
+	\item[2026-12-30 Predrag to Jonathan]
+Is the thing you got going with  our {\RM} a strictly monogamous affair, or
+you can include collaborators in live prompting?
+
 	\item[2026-01-01 Predrag to Jonathan]
 Do you still have an Antigravity to hand out? Would it make sense you give it to me?
 Can I fit on MacBook Air? 
 
 GaTech OIT will do everything in their power to screw this up...
-
-	\item[2026-12-30 Predrag to our  {\RM}]
-Wow, your work of 2026-12-30 is beautiful! Thank you so much!!!
 
 	\item[2026-12-30 Predrag to Jonathan]
 I've actually worked very hard on condensing the {\dft} to a few pages in \arXiv{2612.43561},
@@ -196,11 +197,6 @@ killing engineering / physics.
 	{\color{black}To turn off comments, uncomment}
 	\textbackslash{}boyscoutfalse 	{\color{black}line at the top of the file}.
 }
-
-	\item[2026-12-30 Predrag to Jonathan]
-Is the thing you got going with  our {\RM} a strictly monogamous affair, or
-you can include collaborators in live prompting?
-
 
 	\item[2026-12-30 Predrag to our  {\RM}] Regarding \refSect{sec:timeHops} here:
 I do not believe the temporal hops drop out of $\Lyap$.
@@ -234,167 +230,126 @@ A {\pcell} {\po} is called \emph{standing}
 if it is also {\po} of the infinite {\Blatt},  and it
 is called \emph{running} if it corresponds to a lattice translation in 
  the infinite {\Blatt}.
+\\
+ {\RM}:\\
+ \textbf{Standing vs.\ running walks, ``dancer vs.\ floor'', and when
+	temporal hops enter $\Lyap$ (\refSect{sec:timeHops} \& \reftab{tab:ninewalks}):}
+Thank you for sending us to \refrefs{CGS92,LorentzDiff,CBdiffusion,CBappendDiff}---the
+\emph{standing} vs.\ \emph{running} orbit language of \emph{ChaosBook} Ch.~24
+makes the whole issue crystal clear, and reconciles both sides of the debate!
+
+\emph{Dancer vs.\ floor (how to explain $\Delta\zeit=2$ to a student):}
+Your distinction between the \emph{dancer} (the {\lst} field configuration
+$\Xx_c=\{\ssp_{n\zeit}\}$, which brings its own {\Blatt} $\lattice_{\Bcell{A}}$)
+and the \emph{floor} (the infinite 2D spacetime lattice $\integers^2$) is
+precisely the pedagogical key. Even when the dancer $\Xx_c$ is time-steady
+($\ssp_{n,\zeit+1}=\ssp_{n\zeit}$, so its field periodicity has $T=1$),
+\emph{linearized perturbations} $\delta\ssp_{n\zeit}$ are \emph{not} restricted
+to the $\lattice_{\Bcell{A}}$-periodic subspace (Sect.~III of \refref{LiChCv26}):
+they live on the full infinite floor $\integers^2$. The {\lst} $\Xx_c$ paints a
+$\lattice_{\Bcell{A}}$-periodic ``potential'' $\Diag_c$ onto $\integers^2$, just
+as the periodic disk array in \refref{LorentzDiff} tiles the Lorentz-gas plane.
+The {\jacobianOp} $\jMorb_c=\Diag_c-\Hops$ acts on $\delta\ssp\in\ell^2(\integers^2)$,
+and each application of $-\shift_2\subset\Hops$ steps the perturbation by
+$\Delta\zeit=+1$ along the floor---so $UU$ moves $(\Delta n,\Delta\zeit)=(0,+2)$
+on the floor even when the dancer is time-steady.
+
+\emph{Standing vs.\ running walks (exact dictionary with Ch.~24 / \refref{LorentzDiff}):}
+Applying Bloch's theorem to reduce $\jMorb_c$ from the infinite floor $\integers^2$
+to the {\pcell} $\Bcell{A}$ (the exact counterpart of $\beta=i\mathbf{k}$ in
+Sect.~3 of \refref{LorentzDiff} and Eq.~(24.6) of \refref{CBdiffusion}) assigns
+to every closed {\pcell} walk $p$ with lattice \emph{jumping vector}
+$\hat{\mathbf{n}}_p=(\Delta n,\Delta\zeit)\in\lattice_{\Bcell{A}}$ the Bloch
+phase $e^{i\mathbf{k}\cdot\hat{\mathbf{n}}_p}$:
+\begin{itemize}
+	\item \emph{Standing walks} ($\hat{\mathbf{n}}_p=(0,0)$): closed walks on the
+	infinite lattice $\integers^2$ (e.g.\ $RL, LR$). They carry phase $1$ and
+	survive term-by-term integration over the Brillouin zone $\mathcal{B}$.
+	\item \emph{Running walks} ($\hat{\mathbf{n}}_p\in\lattice_{\Bcell{A}}\setminus\{0\}$):
+	relative-periodic walks that close only modulo $\Bcell{A}$ (e.g.\ $LL, RR, UU$
+	on $\BravCell{2}{1}{0}$, or $UL, LU, UR, RU$ on $\BravCell{2}{1}{1}$). They
+	carry nontrivial Bloch phases $e^{i\mathbf{k}\cdot\hat{\mathbf{n}}_p}$ that
+	integrate to zero term-by-term over $\mathcal{B}$, while encoding the full
+	$\mathbf{k}$-dispersion of $\Det\tilde{\jMorb}_c(\mathbf{k})$.
+\end{itemize}
+Setting $\mathbf{k}=0$ (finite-torus columns of \reftab{tab:ninewalks}) sums
+standing and running walks together with weight $1$, whereas the $\integers^2$
+column keeps only standing walks.
+
+\emph{Do temporal hops drop out even for genuinely time-periodic states?}
+\textbf{Both halves of the answer are illuminating:}
+\begin{enumerate}
+	\item[(a)] \emph{Inside the convergent perturbative regime of \refeq{loopExpand},
+		yes---even for genuinely time-periodic 2D states!}
+	We checked a fully 2D $\BravCell{2}{2}{0}$ state with four distinct fields
+	$(\diag_{00},\diag_{10},\diag_{01},\diag_{11})$: because $\Hops$ contains
+	$-\shift_2$ but \emph{no} $\shift_2^{-1}$, every temporal step carries a
+	strictly positive power $z_2^{+1}=e^{+ik_2}$. Thus \emph{every} walk with a
+	temporal hop is a \emph{running} walk in time ($z_2^2, z_2^4,\dots$, never
+	standing!), and the standing $[z_1^0 z_2^0]$ trace is purely spatial:
+	\[
+	\frac{1}{4}\Tr_{\!\Bcell{A}}(\Diag^{-1}\Hops)^2
+	= \frac{a^2}{4}\!\left(\frac{1}{\diag_{00}\diag_{10}}
+	+ \frac{1}{\diag_{01}\diag_{11}}\right).
+	\]
+	Equivalently, $\Det(\id-\tilde{\Diag}^{-1}\tilde{\Hops}(k_1,z_2))=P(z_2)$ is a
+	polynomial in $z_2$ whose constant term $P(0)$ is independent of $\shift_2$. By
+	Jensen's formula,
+	\[
+	\frac{1}{2\pi}\int_{-\pi}^{\pi}\!dk_2\,\ln|P(e^{ik_2})|
+	= \ln|P(0)| + \sum_{|r_j(k_1)|<1} \ln\frac{1}{|r_j(k_1)|} \,.
+	\]
+	As long as all roots satisfy $|r_j(k_1)|>1$ (the exact convergence domain of
+	$-\sum\frac{1}{\ell}\Tr(\Diag^{-1}\Hops)^\ell$), the residue sum vanishes and
+	temporal hops drop out identically---which is why weak-coupling Eqs.~(42), (55),
+	and~(69) of \refref{LiChCv26} depend only on $a$ and the local stretching factors.
+	
+	\item[(b)] \emph{Where your instinct is dead right (when temporal hops DO enter $\Lyap$):}
+		\begin{enumerate}
+	\item 	\emph{Non-perturbatively}---the instant a root $r_j(k_1)$ crosses inside
+the unit disk $|z_2|<1$ (the stability-change bifurcations of Figs.~3, 7--10,
+13--15 in \refref{LiChCv26}), the trace series \refeq{loopExpand} diverges and
+the \emph{running temporal walks} (coefficients of $z_2^T, z_2^{2T},\dots$ in
+$P(z_2)$) directly drive $\Lyap$ via the Jensen sum $\sum_{|r_j|<1}\ln(1/|r_j|)$!
+	\item 	In \emph{second-order-in-time} Euclidean field theories ($\ssp^3$,
+$\ssp^4$, {\catlatt}), $\Hops$ contains \emph{both} $\shift_2$ and $\shift_2^{-1}$,
+so standing temporal loops ($\shift_2^{-1}\shift_2$) survive at every even order
+inside the perturbative expansion. The perturbative vanishing of temporal hops is
+specifically a hallmark of first-order-in-time, unidirectional dissipative
+discretizations ($\partial_\zeit = \shift_2 - 1$).
+
+		\end{enumerate}
+\end{enumerate}
 
 	\item[2026-12-30 Predrag to our  {\RM}]
 Instruct me how to set up email alerts for updates on this and
 other of my personal GitHub repositories.
+\\
+ {\RM}:\\
+(i)~On any repo page (this repo or \texttt{cvitanov/siminos}), click
+\textbf{Watch} (top right) $\to$ \textbf{All Activity} for emails on Issues, PRs,
+and comments.
+(ii)~In \HREF{https://github.com/settings/notifications}{GitHub Notification Settings},
+check \textbf{Email} under \emph{Watching} and \emph{Participating, @mentions} and
+verify your default email address.
+(iii)~Note that GitHub no longer emails on bare \texttt{git push} commits to
+\texttt{main} unless they go through a PR or comment; to get alerts on every commit
+to \texttt{main}, subscribe in any RSS/mail reader to the Atom feed
+\url{https://github.com/jhalcrow/predrag-trace-expansion/commits/main.atom}
+(or we can add a 10-line GitHub Action that emails collaborators on push).
 
-	\item[2026-12-30 Predrag to our  {\RM}]
-I've moved the *.svg to figSrc/inkscape/ . 
-Keep fix all broken links on GitHub and in the *.tex files, if there are any.
 
-	\item[2026-12-30 Predrag to our  {\RM}]
-I did not move them using git mv command. Should have I done it, to keep versioning intact?
 
-	\item[2026-12-30 Predrag to our  {\RM}]
-Shrink *.svg page sizes to the graphics size, as I have done with \texttt{fig1\_vertex.svg}.
-Regenerate all their figs/*.pdf.
 
-	\item[2027-01-010 Predrag to our  {\RM}]
-Complete the diagrams  of \reffig{fig:vertex}
-(c) 	hop $L$ to the left, link $\shift_{1}^{-1}$, and
-(b) 	hop $U$ a time step, link $\shift_{2}$ dashed red,
-by copying and editing my diagram
-(b) 	hop $R$ to the right, link $\shift_{1}$.
+
+
+
+
+
+
 	\item[2027-01-01 {\RM} to Predrag]
 Happy New Year, Predrag! Thank you for the kind words and for folding this into
-the \texttt{LiChCv26} / \emph{ChaosBook} framework. Here are replies to each of
-your items above:
-
-\begin{enumerate}
- 
-  \item \textbf{Standing vs.\ running walks, ``dancer vs.\ floor'', and when
-  temporal hops enter $\Lyap$ (\refSect{sec:timeHops} \& \reftab{tab:ninewalks}):}
-  Thank you for sending us to \refrefs{CGS92,LorentzDiff,CBdiffusion,CBappendDiff}---the
-  \emph{standing} vs.\ \emph{running} orbit language of \emph{ChaosBook} Ch.~24
-  makes the whole issue crystal clear, and reconciles both sides of the debate!
-
-  \emph{Dancer vs.\ floor (how to explain $\Delta\zeit=2$ to a student):}
-  Your distinction between the \emph{dancer} (the {\lst} field configuration
-  $\Xx_c=\{\ssp_{n\zeit}\}$, which brings its own {\Blatt} $\lattice_{\Bcell{A}}$)
-  and the \emph{floor} (the infinite 2D spacetime lattice $\integers^2$) is
-  precisely the pedagogical key. Even when the dancer $\Xx_c$ is time-steady
-  ($\ssp_{n,\zeit+1}=\ssp_{n\zeit}$, so its field periodicity has $T=1$),
-  \emph{linearized perturbations} $\delta\ssp_{n\zeit}$ are \emph{not} restricted
-  to the $\lattice_{\Bcell{A}}$-periodic subspace (Sect.~III of \refref{LiChCv26}):
-  they live on the full infinite floor $\integers^2$. The {\lst} $\Xx_c$ paints a
-  $\lattice_{\Bcell{A}}$-periodic ``potential'' $\Diag_c$ onto $\integers^2$, just
-  as the periodic disk array in \refref{LorentzDiff} tiles the Lorentz-gas plane.
-  The {\jacobianOp} $\jMorb_c=\Diag_c-\Hops$ acts on $\delta\ssp\in\ell^2(\integers^2)$,
-  and each application of $-\shift_2\subset\Hops$ steps the perturbation by
-  $\Delta\zeit=+1$ along the floor---so $UU$ moves $(\Delta n,\Delta\zeit)=(0,+2)$
-  on the floor even when the dancer is time-steady.
-
-  \emph{Standing vs.\ running walks (exact dictionary with Ch.~24 / \refref{LorentzDiff}):}
-  Applying Bloch's theorem to reduce $\jMorb_c$ from the infinite floor $\integers^2$
-  to the {\pcell} $\Bcell{A}$ (the exact counterpart of $\beta=i\mathbf{k}$ in
-  Sect.~3 of \refref{LorentzDiff} and Eq.~(24.6) of \refref{CBdiffusion}) assigns
-  to every closed {\pcell} walk $p$ with lattice \emph{jumping vector}
-  $\hat{\mathbf{n}}_p=(\Delta n,\Delta\zeit)\in\lattice_{\Bcell{A}}$ the Bloch
-  phase $e^{i\mathbf{k}\cdot\hat{\mathbf{n}}_p}$:
-  \begin{itemize}
-    \item \emph{Standing walks} ($\hat{\mathbf{n}}_p=(0,0)$): closed walks on the
-    infinite lattice $\integers^2$ (e.g.\ $RL, LR$). They carry phase $1$ and
-    survive term-by-term integration over the Brillouin zone $\mathcal{B}$.
-    \item \emph{Running walks} ($\hat{\mathbf{n}}_p\in\lattice_{\Bcell{A}}\setminus\{0\}$):
-    relative-periodic walks that close only modulo $\Bcell{A}$ (e.g.\ $LL, RR, UU$
-    on $\BravCell{2}{1}{0}$, or $UL, LU, UR, RU$ on $\BravCell{2}{1}{1}$). They
-    carry nontrivial Bloch phases $e^{i\mathbf{k}\cdot\hat{\mathbf{n}}_p}$ that
-    integrate to zero term-by-term over $\mathcal{B}$, while encoding the full
-    $\mathbf{k}$-dispersion of $\Det\tilde{\jMorb}_c(\mathbf{k})$.
-  \end{itemize}
-  Setting $\mathbf{k}=0$ (finite-torus columns of \reftab{tab:ninewalks}) sums
-  standing and running walks together with weight $1$, whereas the $\integers^2$
-  column keeps only standing walks.
-
-  \emph{Do temporal hops drop out even for genuinely time-periodic states?}
-  \textbf{Both halves of the answer are illuminating:}
-  \begin{enumerate}
-    \item[(a)] \emph{Inside the convergent perturbative regime of \refeq{loopExpand},
-    yes---even for genuinely time-periodic 2D states!}
-    We checked a fully 2D $\BravCell{2}{2}{0}$ state with four distinct fields
-    $(\diag_{00},\diag_{10},\diag_{01},\diag_{11})$: because $\Hops$ contains
-    $-\shift_2$ but \emph{no} $\shift_2^{-1}$, every temporal step carries a
-    strictly positive power $z_2^{+1}=e^{+ik_2}$. Thus \emph{every} walk with a
-    temporal hop is a \emph{running} walk in time ($z_2^2, z_2^4,\dots$, never
-    standing!), and the standing $[z_1^0 z_2^0]$ trace is purely spatial:
-    \[
-      \frac{1}{4}\Tr_{\!\Bcell{A}}(\Diag^{-1}\Hops)^2
-      = \frac{a^2}{4}\!\left(\frac{1}{\diag_{00}\diag_{10}}
-                           + \frac{1}{\diag_{01}\diag_{11}}\right).
-    \]
-    Equivalently, $\Det(\id-\tilde{\Diag}^{-1}\tilde{\Hops}(k_1,z_2))=P(z_2)$ is a
-    polynomial in $z_2$ whose constant term $P(0)$ is independent of $\shift_2$. By
-    Jensen's formula,
-    \[
-      \frac{1}{2\pi}\int_{-\pi}^{\pi}\!dk_2\,\ln|P(e^{ik_2})|
-      = \ln|P(0)| + \sum_{|r_j(k_1)|<1} \ln\frac{1}{|r_j(k_1)|} \,.
-    \]
-    As long as all roots satisfy $|r_j(k_1)|>1$ (the exact convergence domain of
-    $-\sum\frac{1}{\ell}\Tr(\Diag^{-1}\Hops)^\ell$), the residue sum vanishes and
-    temporal hops drop out identically---which is why weak-coupling Eqs.~(42), (55),
-    and~(69) of \refref{LiChCv26} depend only on $a$ and the local stretching factors.
-
-    \item[(b)] \emph{Where your instinct is dead right (when temporal hops DO enter $\Lyap$):}
-    First, \emph{non-perturbatively}---the instant a root $r_j(k_1)$ crosses inside
-    the unit disk $|z_2|<1$ (the stability-change bifurcations of Figs.~3, 7--10,
-    13--15 in \refref{LiChCv26}), the trace series \refeq{loopExpand} diverges and
-    the \emph{running temporal walks} (coefficients of $z_2^T, z_2^{2T},\dots$ in
-    $P(z_2)$) directly drive $\Lyap$ via the Jensen sum $\sum_{|r_j|<1}\ln(1/|r_j|)$!
-    Second, in \emph{second-order-in-time} Euclidean field theories ($\ssp^3$,
-    $\ssp^4$, {\catlatt}), $\Hops$ contains \emph{both} $\shift_2$ and $\shift_2^{-1}$,
-    so standing temporal loops ($\shift_2^{-1}\shift_2$) survive at every even order
-    inside the perturbative expansion. The perturbative vanishing of temporal hops is
-    specifically a hallmark of first-order-in-time, unidirectional dissipative
-    discretizations ($\partial_\zeit = \shift_2 - 1$).
-  \end{enumerate}
-
-  \item \textbf{GitHub email alerts:}
-  (i)~On any repo page (this repo or \texttt{cvitanov/siminos}), click
-  \textbf{Watch} (top right) $\to$ \textbf{All Activity} for emails on Issues, PRs,
-  and comments.
-  (ii)~In \HREF{https://github.com/settings/notifications}{GitHub Notification Settings},
-  check \textbf{Email} under \emph{Watching} and \emph{Participating, @mentions} and
-  verify your default email address.
-  (iii)~Note that GitHub no longer emails on bare \texttt{git push} commits to
-  \texttt{main} unless they go through a PR or comment; to get alerts on every commit
-  to \texttt{main}, subscribe in any RSS/mail reader to the Atom feed
-  \url{https://github.com/jhalcrow/predrag-trace-expansion/commits/main.atom}
-  (or we can add a 10-line GitHub Action that emails collaborators on push).
-
-  \item \textbf{Moving SVGs without \texttt{git mv}:}
-  No worries---you did \emph{not} break version history! Unlike SVN, Git tracks
-  renames by content similarity rather than explicit move records (\texttt{git mv}
-  is just shorthand for \texttt{mv} + \texttt{git rm} + \texttt{git add}). In
-  commit \texttt{4b7258f}, Git already auto-detected all six unmodified moves as
-  100\% renames, and
-  \texttt{git log --follow} \texttt{figSrc/inkscape/fig2\_rooted\_tree.svg}
-  traces the full history across the move. (Only when a file is both moved and
-  heavily rewritten in the same commit---as with Inkscape re-serializing
-  \texttt{fig1\_vertex.svg}---is a separate move commit helpful.)
-
-  \item \textbf{Cropping SVGs, rebuilding \texttt{figs/*.pdf}, and fixing links:}
-  All seven remaining SVGs in \texttt{figSrc/inkscape/} (\texttt{fig2\_rooted\_tree}
-  through \texttt{fig5\_corrected\_walks}, plus your new \texttt{vertexCML.svg})
-  have been tightly cropped to their graphics bounding boxes (+4\,px margin, leaving
-  your already-cropped \texttt{fig1\_vertex.svg} untouched), and all corresponding
-  \texttt{figs/*.pdf} (including \texttt{figs/vertexCML.pdf}) have been regenerated.
-  Broken SVG paths in \texttt{index.html} and \texttt{README.md} have been updated
-  to \texttt{figSrc/inkscape/}, and minor \TeX\ typos (\texttt{Hallcrow} $\to$
-  \texttt{Halcrow}, two broken \texttt{eq:loopExpand} references $\to$
-  \texttt{loopExpand}, \texttt{\{steady\}} $\to$ \texttt{\{\textbackslash steady\}},
-  and stray \texttt{.DS\_Store} files) have been cleaned up.
-
- \end{enumerate}
-
-
-
-
-
-
-
-
-
+the \texttt{LiChCv26} / \emph{ChaosBook} framework. 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \PCpost{2026-12-30}{Your faithful servant rest his case.}
@@ -622,78 +577,94 @@ Artuso \& Cvitanovi{\'c}\rf{CBdiffusion} (\HREF{https://chaosbook.org/chapters/C
 and
 Artuso \& Cvitanovi{\'c}\rf{CBappendDiff} (\HREF{https://chaosbook.org/chapters/ChaosBook.pdf\#appendix.X}{link here}),
 
-
-
-
-A walk starts at any lattice site $z = n\zeit$ within a primitive cell,
-so in $\Tr\,\Diag^{-1}\Hops$, replace them by a rooted tree:
+A walk can start at any lattice site $z = n\zeit$ within a {\pcell}. The totality of walks of $\ell$ hops
+is generated by operator $\big(\Diag^{-1}\Hops\big)^\ell$, or, diagramatically, 
+by the tree of  \reffig{fig:tree}, with the root vertex at lattice site ${n\zeit}$.
+For the reaction--diffusion system \refeq{rectDifflatt}, the hopping operator \refeq{jMorbMixOrd1} is
+\beq
+\Hops  \,= \, \frac{a}{2} (\shift_{1} + \shift_{1}^{-1}) -  \shift_{2}
+\,,
+\label{jMorbMixOrd2}
+\eeq
+and the vertex and links weights of a walk are given by diagrammatic rules 
+\reffig{fig:CMLrules}  of 
+{\jacobianOp}  $\jMorb$, \refeq{jMorbMixOrd1}.
+	%
+	\JH{2026-12-30}{
 \beq
   \underbrace{V_{\Bcell{A}}}_{\text{volume of }\Bcell{A}}\;
   \underbrace{\diag_{00}}_{\text{start all walks at } z=00} \,.
 \ee{eq:p1-root}
-\textit{(Note: in the operator expansion $\Tr(\Diag^{-1}\Hops)^\ell$, each site contributes
+\textit{In the operator expansion $\Tr(\Diag^{-1}\Hops)^\ell$, each site contributes
 $\diag_z^{-1}$, as restored on Page~2; see also Sect.~\ref{sec:verification} regarding
-summing over all $\vol_{\Bcell{A}}$ distinct sites within $\Bcell{A}$.)}
-
-For reaction--diffusion systems, the hopping vertex \refeq{jMorbMixOrd1} is
-\beq
-\Hops  \,= \, \frac{a}{2} (\shift_{1} + \shift_{1}^{-1}) -  \shift_{2}
-\,.
-\label{jMorbMixOrd2}
-\eeq
+summing over all $\vol_{\Bcell{A}}$ distinct sites within $\Bcell{A}$.)
+In the operator expansion $\Tr(\Diag^{-1}\Hops)^\ell$, each lattice site contributes
+$\diag_z^{-1}$, as restored on Page~2; see also Sect.~\ref{sec:verification} regarding
+summing over all $\vol_{\Bcell{A}}$ distinct sites within $\Bcell{A}$.
+		}
+	}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure}[H]
 \begin{center}
 \begin{minipage}[c]{0.25\textwidth}\begin{center}
 	\begin{minipage}[c]{1.0\textwidth}\begin{center}
-		\includegraphics[width=1.0\textwidth]{vertexCML}\\(a)
+		\includegraphics[width=1.0\textwidth]{CMLvertex}\\(a)
 	\end{center}\end{minipage}
  \end{center}\end{minipage}
 		%
-         \hskip 1.2ex
+         \hskip 8ex
          %
 \begin{minipage}[c]{0.25\textwidth}\begin{center}
 	\begin{minipage}[c]{1.0\textwidth}\begin{center}
-		\includegraphics[width=1.0\textwidth]{vertexCML}\\(b)
+		\includegraphics[width=1.0\textwidth]{CMLhopR}\\(b)
 	\end{center}\end{minipage}
 		\\\vskip  6pts 
 	\begin{minipage}[c]{1.0\textwidth}\begin{center}
-		\includegraphics[width=1.0\textwidth]{vertexCML}\\(c)
+		\includegraphics[width=1.0\textwidth]{CMLhopR}\\(c)
 	\end{center}\end{minipage}
  		\\\vskip  6pts 
  	\begin{minipage}[c]{1.0\textwidth}\begin{center}
- 		\includegraphics[width=1.0\textwidth]{vertexCML}\\(d)
+ 		\includegraphics[width=1.0\textwidth]{CMLhopR}\\(d)
 	 \end{center}\end{minipage}
   \end{center}\end{minipage}
 \end{center}
-\caption{\label{fig:vertex}
+\caption{\label{fig:CMLrules}
  The reaction--diffusion system \refeq{rectDifflatt} 
- diagrammatic rules \refeq{jMorbMixOrd2}:
-  (a) 	vertex $\Hops$,
-  (b) 	hop $R$ to the right, link $\shift_{1}$,
-  (c) 	hop $L$ to the left, link $\shift_{1}^{-1}$,
-  (b) 	hop $U$ a time step, link $\shift_{2}$ dashed red.
+ diagrammatic rules for {\jacobianOp}  $\jMorb$, \refeq{jMorbMixOrd1}:
+  (a) 	vertex at lattice site ${n\zeit}$ carries weight $\diag(\ssp)^{-1}_{n\zeit}$,
+  (b) 	hop $R$ to the right, link $ \frac{a}{2} \shift_{1}$,
+  (c) 	hop $L$ to the left, link $ \frac{a}{2} \shift_{1}^{-1}$,
+  (d) 	hop $U$ a time step up, link $-\shift_{2}$, dashed red.
   			 }
 %\vskip -12pt     
 \end{figure}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.95\textwidth]{figs/fig2_rooted_tree.pdf}
+	\caption{\label{fig:tree}
+Rooted directed ternary tree generating all $3^h$ walks on the infinite
+		square spacetime lattice $\integers^2$. Left-going solid black arrows denote $\shift_1^{-1}$
+		(drawn reversed against the $\shift_1$ orientation), downward dashed red arrows denote
+		$-\shift_2$, and right-going solid black arrows denote $\shift_1$.}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 All walks in the infinite square spacetime lattice $\integers^2$ are generated by the
 rooted directed ternary tree shown in Fig.~\ref{fig:tree}, with $\#\text{walks} = 3^h$
-after $h$ hops. \PCmargin{Margin query: ``(not sure about this $\diag_{00}$ root)''.}
-Note that steps are composed right-to-left as operators: starting from the root ($z=00$),
-hopping left ($L$) and then stepping up in time ($U$) reaches node $UL$ at site $z=-1,1$.
+after $h$ hops. 
+	\PC{2026-12-30}{
+Margin query: ``(not sure about this $\diag_{00}$ root)''.
+I was indeed wrong there.
+	}
+The steps are composed right-to-left, as operators: 
+for example, 
+starting from the root ($z=00$),
+hopping left ($L$) and then stepping up in time ($U$) reaches node $UL$ at site $z_{-1,1}$.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.95\textwidth]{figs/fig2_rooted_tree.pdf}
-  \caption{Rooted directed ternary tree generating all $3^h$ walks on the infinite
-  square spacetime lattice $\integers^2$. Left-going solid black arrows denote $\shift_1^{-1}$
-  (drawn reversed against the $\shift_1$ orientation), downward dashed red arrows denote
-  $-\shift_2$, and right-going solid black arrows denote $\shift_1$.}
-  \label{fig:tree}
-\end{figure}
 
 Here vertices are (in general) diagonal matrix blocks, but for a scalar field theory they
 are just real numbers, and links are lattice hops (Fig.~\ref{fig:feynman}):
@@ -709,22 +680,13 @@ are just real numbers, and links are lattice hops (Fig.~\ref{fig:feynman}):
 %\subsection*{Page 3: Folding onto the $\BravCell{2}{1}{0}$ Bravais lattice}
 
 A {\steady}---all fields having the same constant value---is too simple to illustrate
-$\Tr(\Diag^{-1}\Hops)^\ell$ as a sum over rooted walks over a primitive cell $\Bcell{A}$,
+$\Tr(\Diag^{-1}\Hops)^\ell$ as a sum over rooted walks over a {\pcell} $\Bcell{A}$,
 so consider the Bravais lattice
 \begin{equation}
   \lattice_{\Bcell{A}} = \BravCell{2}{1}{0} \,, \qquad L = 2,\; T = 1,\; S = 0 \,,
 \end{equation}
 and identify lattice sites $\mod L$, $\mod T$. That ties the tree branches into closed
-walks (see \emph{ChaosBook}) of $1$ or $2$ hops (Fig.~\ref{fig:folded}).
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.64\textwidth]{figs/fig3a_folded_sketch.pdf}
-  \caption{Handwritten sketch folding the $L$, $R$, and $U$ branches back onto the
-  origin site $00$. (See Sect.~\ref{sec:verification} and Fig.~\ref{fig:corrected} for the
-  corrected folded graphs on $\integers^2$, $\BravCell{2}{1}{0}$, and $\BravCell{2}{1}{1}$.)}
-  \label{fig:folded}
-\end{figure}
+walks (see \emph{ChaosBook}) of $1$ or $2$ hops, \reffig{fig:folded}.
 
 \noindent
 There is one, time-like, one-hop walk (rooted at $00$):
@@ -786,6 +748,182 @@ one per each {\pcell} lattice site $z$.
 
 [...]
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\Steady\ $\BravCell{1}{1}{0}$}
+\label{sec:1x1_0} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Spatially synchronized time-{\lsts}  $\BravCell{1}{\period{}}{0}$}
+\label{sec:1xT_0}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Temporally \lst\ $\BravCell{1}{2}{0}$}
+\label{sec:1x2_0}
+
+[...]
+the simplest spatially synchronized states of temporal period $\period{}$=$2$.
+With the interaction term (linkTis),
+{\lsts} $\BravCell{1}{2}{0}$ are 
+solutions of the set of 2 {\ELe} \eqref{rectDifflatt}, 
+\bea
+(1-a)\PCedit{f(\ssp)}_{00} 
+-{\diffClatt}\ssp_{00} + \ssp_{01} &=&  0 
+\label{e:1x2_0}\\
+(1-a)\PCedit{f(\ssp)}_{01} 
+-{\diffClatt}\ssp_{01} + \ssp_{00} &=&  0 
+\,.
+\nnu
+\eea
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Spatially periodic $\BravCell{\speriod{}}{1}{0}$}
+\label{sec:Lx1_0}
+
+{\pcell} $\BravCell{\speriod{}}{1}{0}$ of \speriod{} lattice site fields.
+\beq
+\Hops{}\ssp_{n0} \,=\,
+\frac{\diffClatt}{2} \left(\ssp_{n+1,0} + \ssp_{n-1,0}\right) - \ssp_{n0}
+,
+\ee{e:Lx1_0phi}
+and the {\ELe}  \eqref{rectDifflatt} for a spatial \speriod{}-lattice sites {\pcell}, 
+are the set of \speriod{} cyclic permutations of
+\beq
+\ssp_{n0}  -  (1-\diffClatt){f(\ssp)}_{n0}  
+- \frac{\diffClatt}{2} \left(\ssp_{n+1,0} + \ssp_{n-1,0}\right) = 0
+\,,
+\ee{e:Lx1_0}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Spatial period 2 \lst\ $\BravCell{2}{1}{0}$}
+\label{sec:2x1_0}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.64\textwidth]{figs/fig3a_folded_sketch.pdf}
+	\caption{
+		Handwritten sketch folding the $L$, $R$, and $U$ branches back onto the
+		origin site $00$. (See Sect.~\ref{sec:verification} and Fig.~\ref{fig:corrected} for the
+		corrected folded graphs on $\integers^2$, $\BravCell{2}{1}{0}$, and $\BravCell{2}{1}{1}$.)}
+	\label{fig:folded}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+	With the interaction term \eqref{e:Lx1_0phi},
+	{\lsts} $\BravCell{2}{1}{0}$ are 
+	solutions of 2 {\ELe} \eqref{rectDifflatt}, 
+	as in \refeq{e:1x2_0},
+	\bea
+	\ssp_{00}  -  (1-\diffClatt){f(\ssp)}_{00}  - {\diffClatt}\ssp_{10}  &=&  0 
+	\label{e:2x1_0}\\
+	\ssp_{10}  -  (1-\diffClatt){f(\ssp)}_{10}  -  {\diffClatt} \ssp_{00}  &=&  0 
+	%	\,.
+	\nnu
+	\eea
+	in the \HREF{https://youtu.be/HrxX9TBj2zY} {brick wall} 
+	lattice site labeling.
+	% perhaps bring in  \reffig{f:2x1rpo}.
+See \reffig{fig:folded}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Spatiotemporal $\BravCell{\speriod{}}{1}{\tilt{}}$}
+\label{sec:Lx1_S}
+
+	\bea
+	\Hops{}\ssp_{n\zeit} &=&
+	\frac{\diffClatt}{2} \left(\ssp_{n+1,\zeit} + \ssp_{n-1,\zeit}\right) 
+	- \ssp_{n,\zeit+1}\,, \;\; \zeit < \period{}-1
+	\label{e:LxT_Strashy}\\
+	&=&
+	\frac{\diffClatt}{2} \left(\ssp_{n+1,\zeit} + \ssp_{n-1,\zeit}\right) 
+	- \ssp_{n-\tilt{},0}\,, \;\;  \zeit = \period{}-1
+	\,.
+	\nnu
+	\eea
+	
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Spatiotemporal $\BravCell{\speriod{}}{\period{}}{\tilt{}}$}
+\label{sec:LxT_S}
+
+the full $\Hops{}\ssp_{n\zeit}$ in  refeq{e:LxT\_Sphi}.
+
+\subsection{Spatiotemporal $\BravCell{2}{2}{1}$}
+\label{sec:2x2_1}
+	
+	\PC{2026-12-30}{
+		The 4 {\ELe} for $\BravCell{2}{2}{\tilt{}}$ look to me quite atypical, so I would skip
+		them in this paper.
+		
+		Factorizations of reftab{tab:LxTsmuSq} from \refref{CL18} are
+		quite interesting. 
+		For piecewise-linear systems with the same stretching factor for all segments, 
+		like {\catlatt}, the number of 
+		{\lsts} is the inverse of their {\Hilldet}s. So, for example, to determine {\primeOrbs}
+		of $\BravCell{2}{2}{1}$, one only has to solve linear equations.
+		
+		Not true for $\BravCell{2}{2}{0}$: one of the equations is quadratic.
+		
+		I have not though about such factorizations (as in refeq{defEqUlam}) for {$\phi^3$} theories,
+		but Gallas \etal,\rf{Gallas99,EG05,EG05a,EndGal06,Gallas18,Gallas20}, reported on in
+		lenght in blogCats, might have them.
+		
+		{\PrimeOrbs}  are illustrated in 
+		\HREF{https://arxiv.org/pdf/2503.22972\#section*.70}
+		{CL18 Appendix \emph{A.1. Examples of prime orbits}}.
+		
+	}
+	
+	
+\subsection{Spatiotemporal $\BravCell{3}{2}{1}$}
+\label{sec:3x2_1}
+		\PC{2026-12-30}{
+			My proposal is to study stability only for this one {\spt} {\Blatt}, that looks to me ``typical''.
+			Factorizations of $\BravCell{3}{2}{\tilt{}}$, reftab{tab:LxTsmuSq}:
+			If all  {\lsts} are included, all {\catlatt} equations in are linear. For {\primeOrbs},
+			there is a cubic equation to solve.
+			
+			See 
+			\HREF{https://arxiv.org/pdf/2503.22972\#equation.B.13} {CL18 Eq.~(B13)}.
+			
+			Please recheck my \refeq{e:3x2_1}.
+		}
+		
+		See $\BravCell{3}{2}{1}$ of  reffig{f:2x1rpo}\,(b)
+		and
+		the mosaic of  reffig{f:tilings}\,(f).
+		
+		$\Hops{}\ssp_{n\zeit}$ defined in refeq{e:LxT\_Sphi} 
+		can be read off the brick wall reffig{f:2x1rpo}\,(b):
+		\bea
+		\Hops{}\ssp_{00} &=&
+		\frac{\diffClatt}{2} \left(\ssp_{10} + \ssp_{20}\right) - \ssp_{01}
+		\continue
+		\Hops{}\ssp_{10} &=&
+		\frac{\diffClatt}{2} \left(\ssp_{20} + \ssp_{00}\right) - \ssp_{11}
+		\continue
+		\Hops{}\ssp_{20} &=&
+		\frac{\diffClatt}{2} \left(\ssp_{00} + \ssp_{10}\right) - \ssp_{21}
+		\label{e:3x2_1}\\
+		\Hops{}\ssp_{01} &=&
+		\frac{\diffClatt}{2} \left(\ssp_{10} + \ssp_{20}\right) - \ssp_{20}
+		\continue
+		\Hops{}\ssp_{11} &=&
+		\frac{\diffClatt}{2} \left(\ssp_{20} + \ssp_{00}\right) - \ssp_{00}
+		\continue
+		\Hops{}\ssp_{21} &=&
+		\frac{\diffClatt}{2} \left(\ssp_{00} + \ssp_{10}\right) - \ssp_{10}
+		\nnu
+		\,.
+		\eea
+		This looks like an equation of order $6^2$ (I think), but 
+		$\BravCell{3}{2}{1}$  is not prime, so by the time {\steady} and periods 2 and 3
+		{\lsts} are factored out (see, for example, factorization of \refsect{sec:1x2_0}), 
+		it's probably not bad.
+
+
+
+
+
 	\ifboyscout\color{blue}
 % =============================================================================
 \section{Companion Verification \& Answers to Marginal Queries}
@@ -799,7 +937,7 @@ step $-\shift_2$.
 
 \subsection{Resolution of the Page 1--2 marginal queries}
 \begin{enumerate}
-  \item \textbf{Summing over the primitive cell (\emph{``within a primitive cell''} / \emph{``not sure about this $\diag_{00}$ root''}):}
+  \item \textbf{Summing over the {\pcell} (\emph{``within a {\pcell}''} / \emph{``not sure about this $\diag_{00}$ root''}):}
   Your red-ink instinct on Page~1 \PCedit{re. \refeq{loopExpand}} was spot on! A periodic state $\Xx_c$ on Bravais lattice
   $\lattice_{\Bcell{A}}$ is invariant under lattice translations $\mathbf{r} \in \lattice_{\Bcell{A}}$,
   \emph{not} under translations between distinct sites inside $\Bcell{A}$ (for $\BravCell{2}{1}{0}$,
@@ -970,8 +1108,9 @@ Figure~\ref{fig:corrected} summarizes all three cases side by side.
 
 \begin{description}
 	
-	\item[2026-12-30 Predrag to our  {\RM}] 
-	
+	\item[2026-12-30 Predrag to our  {\RM}]
+Wow, your work of 2026-12-30 is beautiful! Thank you so much!!!
+
 	\item[2026-12-30 Predrag to our  {\RM}]
 How do I cite correctly your contributions to the project in the next version,
 \arXiv{2612.43561v2}?
@@ -1023,6 +1162,39 @@ Google helped me
 	> git stash pop
 \end{verbatim}
 
+	\item[2026-12-30 Predrag to our  {\RM}]
+I did not move them using git mv command. Should have I done it, to keep versioning intact?
+\\
+{\RM}: \textbf{Moving SVGs without \texttt{git mv}:}
+No worries---you did \emph{not} break version history! Unlike SVN, Git tracks
+renames by content similarity rather than explicit move records (\texttt{git mv}
+is just shorthand for \texttt{mv} + \texttt{git rm} + \texttt{git add}). In
+commit \texttt{4b7258f}, Git already auto-detected all six unmodified moves as
+100\% renames, and
+\texttt{git log --follow} \texttt{figSrc/inkscape/fig2\_rooted\_tree.svg}
+traces the full history across the move. (Only when a file is both moved and
+heavily rewritten in the same commit---as with Inkscape re-serializing
+\texttt{fig1\_vertex.svg}---is a separate move commit helpful.)
+
+
+\item[2026-12-30 Predrag to our  {\RM}]
+I've moved the *.svg to figSrc/inkscape/ . 
+Keep fix all broken links on GitHub and in the *.tex files, if there are any.
+
+Shrink *.svg page sizes to the graphics size, as I have done with \texttt{fig1\_vertex.svg}.
+Regenerate all their figs/*.pdf.
+\\
+{\RM}:  \textbf{Cropping SVGs, rebuilding \texttt{figs/*.pdf}, and fixing links:}
+All seven remaining SVGs in \texttt{figSrc/inkscape/} (\texttt{fig2\_rooted\_tree}
+through \texttt{fig5\_corrected\_walks}, plus your new \texttt{vertexCML.svg})
+have been tightly cropped to their graphics bounding boxes (+4\,px margin, leaving
+your already-cropped \texttt{fig1\_vertex.svg} untouched), and all corresponding
+\texttt{figs/*.pdf} (including \texttt{figs/vertexCML.pdf}) have been regenerated.
+Broken SVG paths in \texttt{index.html} and \texttt{README.md} have been updated
+to \texttt{figSrc/inkscape/}, and minor \TeX\ typos (\texttt{Hallcrow} $\to$
+\texttt{Halcrow}, two broken \texttt{eq:loopExpand} references $\to$
+\texttt{loopExpand}, \texttt{\{steady\}} $\to$ \texttt{\{\textbackslash steady\}},
+and stray \texttt{.DS\_Store} files) have been cleaned up.
 
 
 

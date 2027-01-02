@@ -287,6 +287,184 @@
     \field{year}{2026}
   \endentry
 
+  \entry{EG05a}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=EA}{%
+         family={Endler},
+         familyi={E\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=GJAC}{%
+         family={Gallas},
+         familyi={G\bibinitperiod},
+         given={J.\bibnamedelima A.\bibnamedelima C.},
+         giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim
+  C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{EAGJAC1}
+    \strng{fullhash}{EAGJAC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{E}
+    \field{sortinithash}{E}
+    \verb{doi}
+    \verb 10.1016/j.physleta.2006.04.042
+    \endverb
+    \field{pages}{1\bibrangedash 7}
+    \field{title}{Conjugacy classes and chiral doublets in the {H{\'e}non
+  Hamiltonian} repeller}
+    \field{volume}{356}
+    \field{journaltitle}{Phys. Lett. A}
+    \field{year}{2006}
+  \endentry
+
+  \entry{EG05}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=EA}{%
+         family={Endler},
+         familyi={E\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=GJAC}{%
+         family={Gallas},
+         familyi={G\bibinitperiod},
+         given={J.\bibnamedelima A.\bibnamedelima C.},
+         giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim
+  C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{EAGJAC1}
+    \strng{fullhash}{EAGJAC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{E}
+    \field{sortinithash}{E}
+    \verb{doi}
+    \verb 10.1016/j.physleta.2006.01.031
+    \endverb
+    \field{pages}{124\bibrangedash 128}
+    \field{title}{Reductions and simplifications of orbital sums in a
+  {Hamiltonian} repeller}
+    \field{volume}{352}
+    \field{journaltitle}{Phys. Lett. A}
+    \field{year}{2006}
+  \endentry
+
+  \entry{EndGal06}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=EA}{%
+         family={Endler},
+         familyi={E\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=GJAC}{%
+         family={Gallas},
+         familyi={G\bibinitperiod},
+         given={J.\bibnamedelima A.\bibnamedelima C.},
+         giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim
+  C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{EAGJAC1}
+    \strng{fullhash}{EAGJAC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{E}
+    \field{sortinithash}{E}
+    \verb{doi}
+    \verb 10.1016/j.physleta.2006.01.031
+    \endverb
+    \field{pages}{124\bibrangedash 128}
+    \field{title}{Reductions and simplifications of orbital sums in a
+  {Hamiltonian} repeller}
+    \field{volume}{352}
+    \field{journaltitle}{Phys. Lett. A}
+    \field{year}{2006}
+  \endentry
+
+  \entry{Gallas99}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=GJAC}{%
+         family={Gallas},
+         familyi={G\bibinitperiod},
+         given={J.\bibnamedelima A.\bibnamedelima C.},
+         giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim
+  C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GJAC1}
+    \strng{fullhash}{GJAC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \verb{doi}
+    \verb 10.1209/epl/i1999-00438-4
+    \endverb
+    \field{pages}{649\bibrangedash 655}
+    \field{title}{Nonlinear dependencies between sets of periodic orbits}
+    \field{volume}{47}
+    \field{journaltitle}{Europhysics Lett.}
+    \field{year}{1999}
+  \endentry
+
+  \entry{Gallas18}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=GJAC}{%
+         family={Gallas},
+         familyi={G\bibinitperiod},
+         given={J.\bibnamedelima A.\bibnamedelima C.},
+         giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim
+  C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GJAC1}
+    \strng{fullhash}{GJAC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \verb{doi}
+    \verb 10.1142/s0129183118500821
+    \endverb
+    \field{pages}{1850082}
+    \field{title}{Equivalence among orbital equations of polynomial maps}
+    \field{volume}{29}
+    \field{journaltitle}{Int. J. Modern Phys. C}
+    \field{year}{2018}
+  \endentry
+
+  \entry{Gallas20}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=GJAC}{%
+         family={Gallas},
+         familyi={G\bibinitperiod},
+         given={J.\bibnamedelima A.\bibnamedelima C.},
+         giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim
+  C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GJAC1}
+    \strng{fullhash}{GJAC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \verb{doi}
+    \verb 10.1142/s0129183120501004
+    \endverb
+    \field{pages}{2050100}
+    \field{title}{Orbital carriers and inheritance in discrete-time quadratic
+  dynamics}
+    \field{volume}{31}
+    \field{journaltitle}{Int. J. Modern Phys. C}
+    \field{year}{2020}
+  \endentry
+
   \entry{LC21}{article}{}{}
     \name{author}{2}{}{%
       {{hash=LH}{%
